@@ -10,6 +10,12 @@ import { a1_03 } from "./lessons/a1/a1-03";
 import { a1_04 } from "./lessons/a1/a1-04";
 import { a1_05 } from "./lessons/a1/a1-05";
 import { a1_06 } from "./lessons/a1/a1-06";
+import { a1_07 } from "./lessons/a1/a1-07";
+import { a1_08 } from "./lessons/a1/a1-08";
+import { a1_09 } from "./lessons/a1/a1-09";
+import { a1_10 } from "./lessons/a1/a1-10";
+import { a1_11 } from "./lessons/a1/a1-11";
+import { a1_12 } from "./lessons/a1/a1-12";
 import { levels } from "./levels";
 import { phrasePacks } from "./phrases";
 import { reference } from "./reference";
@@ -21,6 +27,7 @@ import type { Card, Lesson, LevelId, LevelTest } from "./types";
 const lessonList: Lesson[] = [
   ...[a0_01, a0_02, a0_03, a0_04, a0_05, a0_06],
   ...[a1_01, a1_02, a1_03, a1_04, a1_05, a1_06],
+  ...[a1_07, a1_08, a1_09, a1_10, a1_11, a1_12],
 ];
 const testList: LevelTest[] = [a0Test];
 

@@ -21,7 +21,7 @@ The interface and all explanations are in Ukrainian.
 | **Level tests** | A final test per level with a pass mark and a list of lessons to repeat |
 
 Course map: 85 lessons across A0, A1, A2 and B1 (`src/content/levels.ts`).
-Currently written: level A0 (6 lessons + final test) and the first unit of A1 (6 lessons). Planned lessons are shown as "у розробці".
+Currently written: level A0 (6 lessons + final test) and the first two units of A1 (12 lessons). Planned lessons are shown as "у розробці".
 
 ## Run
 
