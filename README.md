@@ -15,6 +15,7 @@ The interface and all explanations are in Ukrainian.
 | **Checking** | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes |
 | **AI tutor (optional)** | OpenRouter reviews free writing and explains a mistake in more detail |
 | **Flashcards** | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day) |
+| **Word packs** | Thematic vocabulary on top of lesson words (200 words for A1 so far); a pack can be added to the flashcard deck |
 | **Phrasebook** | Ready-made phrases by situation (stand-up, calls, code review, small talk); a pack can be added to the flashcard deck |
 | **Tenses** | One card per tense: forms, uses, markers, typical mistakes, contrast with Ukrainian, a short drill; plus "which of the two" tables |
 | **Reference** | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions |
@@ -60,6 +61,7 @@ src/
     lessons/<level>/  one file per lesson
     tests/            final test per level
     tenses.ts         tense guide and contrasts
+    words.ts          thematic word packs
     phrases.ts        phrasebook packs
     reference.ts      "learn by heart" tables
     index.ts          registry + derived lookups
@@ -103,7 +105,8 @@ practice (writing with feedback), and vocabulary review driven by how well each 
 is remembered.
 
 Vocabulary target: the Oxford 3000 puts about 900 words at A1, 800 at A2 and 700 at B1.
-Lessons alone give roughly 12 words each, so thematic word packs are planned on top of them.
+Lessons alone give roughly 12 words each, so thematic word packs are added on top of them;
+a content test guarantees that no word is repeated between lessons and packs.
 
 - Grammar order follows the CEFR progression used by mainstream coursebooks
   (English File, Essential Grammar in Use / English Grammar in Use) and the British Council

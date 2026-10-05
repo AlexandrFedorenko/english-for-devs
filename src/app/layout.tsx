@@ -12,6 +12,7 @@ const nav = [
   { href: "/course", label: "Курс" },
   { href: "/cards", label: "Картки" },
   { href: "/tenses", label: "Часи" },
+  { href: "/words", label: "Слова" },
   { href: "/phrases", label: "Фрази" },
   { href: "/reference", label: "Правила" },
 ];

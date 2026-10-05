@@ -61,7 +61,11 @@ export default async function CardsPage() {
                       <td className="en px-3 py-2 text-base font-semibold">{c.en}</td>
                       <td className="px-3 py-2">{c.uk}</td>
                       <td className="px-3 py-2 font-mono text-xs text-muted">
-                        {c.source.startsWith("ph-") ? "фрази" : c.source.toUpperCase()}
+                        {c.source.startsWith("ph-")
+                          ? "фрази"
+                          : c.source.startsWith("w-")
+                            ? "слова"
+                            : c.source.toUpperCase()}
                       </td>
                       <td className="px-3 py-2 text-muted">{STATE_LABEL[d.state]}</td>
                       <td className="px-3 py-2 text-muted">

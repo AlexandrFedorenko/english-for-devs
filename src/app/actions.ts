@@ -5,7 +5,7 @@ import { z } from "zod";
 import { getLesson } from "@/content";
 import { AiError, explainMistake, reviewWriting, type WritingReview } from "@/lib/ai";
 import {
-  addPhrasePack,
+  addPack,
   completeLesson,
   getReviewQueue,
   rateCard,
@@ -44,8 +44,8 @@ export async function finishLesson(lessonId: string, score: number): Promise<voi
   revalidatePath("/", "layout");
 }
 
-export async function learnPhrasePack(packId: string): Promise<void> {
-  addPhrasePack(z.string().max(40).parse(packId));
+export async function learnPack(packId: string): Promise<void> {
+  addPack(z.string().max(40).parse(packId));
   revalidatePath("/", "layout");
 }
 

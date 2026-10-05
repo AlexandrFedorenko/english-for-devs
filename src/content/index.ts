@@ -22,6 +22,7 @@ import { reference } from "./reference";
 import { tenseContrasts, tenses } from "./tenses";
 import { a0Test } from "./tests/a0";
 import type { Card, Lesson, LevelId, LevelTest } from "./types";
+import { wordPacks } from "./words";
 
 /** Register new lessons and tests here; everything else is derived. */
 const lessonList: Lesson[] = [
@@ -31,7 +32,7 @@ const lessonList: Lesson[] = [
 ];
 const testList: LevelTest[] = [a0Test];
 
-export { levels, phrasePacks, reference, tenseContrasts, tenses };
+export { levels, phrasePacks, reference, tenseContrasts, tenses, wordPacks };
 
 export const lessons: ReadonlyMap<string, Lesson> = new Map(lessonList.map((x) => [x.id, x]));
 export const tests: ReadonlyMap<LevelId, LevelTest> = new Map(testList.map((x) => [x.level, x]));
@@ -41,12 +42,13 @@ export const courseOrder: string[] = levels.flatMap((lv) =>
   lv.units.flatMap((u) => u.lessons.map((p) => p.id)),
 );
 
-/** A flashcard plus where it comes from: a lesson id or a phrase pack id. */
+/** A flashcard plus where it comes from: a lesson id, a phrase pack id or a word pack id. */
 export type DeckCard = Card & { source: string };
 
-/** Every flashcard in the app: lesson vocabulary and phrasebook entries. */
+/** Every flashcard in the app: lesson vocabulary, word packs and phrasebook entries. */
 export const cards: ReadonlyMap<string, DeckCard> = new Map([
   ...lessonList.flatMap((ls) => ls.cards.map((c) => [c.id, { ...c, source: ls.id }] as const)),
+  ...wordPacks.flatMap((pack) => pack.words.map((c) => [c.id, { ...c, source: pack.id }] as const)),
   ...phrasePacks.flatMap((pack) =>
     pack.phrases.map(
       (p) =>
@@ -102,5 +104,19 @@ export const lexicon: ReadonlySet<string> = (() => {
     add(ls.reading.text);
   }
   for (const pack of phrasePacks) pack.phrases.forEach((p) => add(p.en));
+  for (const pack of wordPacks) {
+    for (const c of pack.words) {
+      add(c.en);
+      add(c.example);
+    }
+  }
   return words;
 })();
+
+/** Card ids of a phrase or word pack, or undefined for an unknown pack. */
+export function packCardIds(packId: string): string[] | undefined {
+  return (
+    phrasePacks.find((p) => p.id === packId)?.phrases.map((p) => p.id) ??
+    wordPacks.find((p) => p.id === packId)?.words.map((c) => c.id)
+  );
+}

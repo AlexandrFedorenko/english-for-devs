@@ -11,6 +11,7 @@ import {
   tenseContrasts,
   tenses,
   tests,
+  wordPacks,
 } from "./index";
 import {
   LessonSchema,
@@ -20,6 +21,7 @@ import {
   ReferenceSectionSchema,
   TenseContrastSchema,
   TenseSchema,
+  WordPackSchema,
 } from "./types";
 
 /**
@@ -89,7 +91,8 @@ describe("cards", () => {
   it("have globally unique ids", () => {
     const fromLessons = [...lessons.values()].reduce((n, l) => n + l.cards.length, 0);
     const fromPhrases = phrasePacks.reduce((n, p) => n + p.phrases.length, 0);
-    expect(cards.size).toBe(fromLessons + fromPhrases);
+    const fromWords = wordPacks.reduce((n, p) => n + p.words.length, 0);
+    expect(cards.size).toBe(fromLessons + fromPhrases + fromWords);
   });
 });
 
@@ -157,6 +160,31 @@ describe("tenses", () => {
           }
         }
       }
+    }
+  });
+});
+
+describe("word packs", () => {
+  it("match the schema, prefix ids with the pack id and have a usable cloze", () => {
+    for (const pack of wordPacks) {
+      WordPackSchema.parse(pack);
+      for (const c of pack.words) {
+        expect(c.id.startsWith(`${pack.id}:`), c.id).toBe(true);
+        expect(c.example.toLowerCase(), c.id).toContain(c.en.toLowerCase());
+      }
+    }
+  });
+
+  it("never repeat a word that is already a lesson card or in another pack", () => {
+    const seen = new Map<string, string>();
+    const all = [
+      ...[...lessons.values()].flatMap((l) => l.cards),
+      ...wordPacks.flatMap((p) => p.words),
+    ];
+    for (const c of all) {
+      const key = c.en.toLowerCase();
+      expect(seen.get(key), `"${c.en}" is in both ${seen.get(key)} and ${c.id}`).toBeUndefined();
+      seen.set(key, c.id);
     }
   });
 });

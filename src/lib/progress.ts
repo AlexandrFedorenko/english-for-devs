@@ -1,5 +1,5 @@
 import "server-only";
-import { cards as allCards, courseOrder, lessons, phrasePacks } from "@/content";
+import { cards as allCards, courseOrder, lessons, packCardIds } from "@/content";
 import { dayKey, streak } from "./dates";
 import { db } from "./db";
 import {
@@ -165,18 +165,18 @@ export function getDeck(): DeckEntry[] {
     }));
 }
 
-/** Adds every phrase of a pack to the deck; already added phrases are kept as they are. */
-export function addPhrasePack(packId: string) {
-  const pack = phrasePacks.find((p) => p.id === packId);
-  if (!pack) throw new Error(`Unknown phrase pack: ${packId}`);
+/** Adds every card of a phrase or word pack to the deck; cards already there are kept as they are. */
+export function addPack(packId: string) {
+  const ids = packCardIds(packId);
+  if (!ids) throw new Error(`Unknown pack: ${packId}`);
   const now = new Date();
   db.transaction(() => {
     const insert = db.prepare(
       "INSERT OR IGNORE INTO card_state (card_id, due, state, fsrs, created_at) VALUES (?, ?, ?, ?, ?)",
     );
-    for (const phrase of pack.phrases) {
+    for (const id of ids) {
       const fresh = newCard(now);
-      insert.run(phrase.id, iso(fresh.due), fresh.state, serialize(fresh), iso(now));
+      insert.run(id, iso(fresh.due), fresh.state, serialize(fresh), iso(now));
     }
   })();
 }

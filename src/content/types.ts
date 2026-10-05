@@ -41,6 +41,17 @@ export const PhrasePackSchema = z.object({
 });
 export type PhrasePack = z.infer<typeof PhrasePackSchema>;
 
+/* ------------------------------ Word packs ---------------------------- */
+
+export const WordPackSchema = z.object({
+  id: z.string().regex(/^w-[a-z-]+$/),
+  level: LevelId,
+  title: z.string(),
+  description: z.string(),
+  words: z.array(CardSchema).min(10),
+});
+export type WordPack = z.infer<typeof WordPackSchema>;
+
 /* ------------------------------ Exercises ----------------------------- */
 
 /**
