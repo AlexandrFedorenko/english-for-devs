@@ -1,0 +1,84 @@
+import { connection } from "next/server";
+import { CardReview } from "@/components/CardReview";
+import { cards } from "@/content";
+import { getDeck, getReviewQueue } from "@/lib/progress";
+import { formatInterval, State } from "@/lib/srs";
+
+export const metadata = { title: "Картки · Help English" };
+
+const STATE_LABEL: Record<number, string> = {
+  [State.New]: "нова",
+  [State.Learning]: "вивчається",
+  [State.Review]: "у повторенні",
+  [State.Relearning]: "вивчається знову",
+};
+
+export default async function CardsPage() {
+  await connection();
+  const queue = getReviewQueue();
+  const deck = getDeck();
+  // Server component: reading the clock once per request is intended.
+  const now = new Date().getTime();
+
+  return (
+    <div className="space-y-10">
+      <div>
+        <h1 className="text-3xl font-semibold">Картки</h1>
+        <p className="mt-2 max-w-2xl text-muted">
+          Спершу згадай слово сам, і лише тоді відкривай відповідь. Розклад будує алгоритм FSRS: що
+          впевненіше ти згадуєш слово, то рідше воно повертається.
+        </p>
+      </div>
+
+      <div className="mx-auto max-w-2xl">
+        <CardReview initialQueue={queue} cards={Object.fromEntries(cards)} />
+      </div>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold">Уся колода · {deck.length}</h2>
+        {deck.length === 0 ? (
+          <p className="text-muted">
+            Колода порожня. Заверши перший урок, і його слова з&apos;являться тут.
+          </p>
+        ) : (
+          <div className="card overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="bg-accent-soft">
+                  <th className="px-3 py-2">Слово</th>
+                  <th className="px-3 py-2">Переклад</th>
+                  <th className="px-3 py-2">Урок</th>
+                  <th className="px-3 py-2">Стан</th>
+                  <th className="px-3 py-2">Наступний показ</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deck.map((d) => {
+                  const c = cards.get(d.id)!;
+                  const ms = new Date(d.due).getTime() - now;
+                  return (
+                    <tr key={d.id} className="border-t border-line">
+                      <td className="en px-3 py-2 text-base font-semibold">{c.en}</td>
+                      <td className="px-3 py-2">{c.uk}</td>
+                      <td className="px-3 py-2 font-mono text-xs text-muted">
+                        {c.lessonId.toUpperCase()}
+                      </td>
+                      <td className="px-3 py-2 text-muted">{STATE_LABEL[d.state]}</td>
+                      <td className="px-3 py-2 text-muted">
+                        {d.state === State.New
+                          ? "у черзі"
+                          : ms <= 0
+                            ? "зараз"
+                            : `через ${formatInterval(ms)}`}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

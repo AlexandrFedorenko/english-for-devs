@@ -1,0 +1,100 @@
+import { describe, expect, it } from "vitest";
+import { checkText } from "@/lib/check";
+import { cards, courseOrder, lessons, levels, lexicon, reference, tests } from "./index";
+import { LessonSchema, LevelSchema, LevelTestSchema, ReferenceSectionSchema } from "./types";
+
+/**
+ * Content is data written by hand, so it gets the same treatment as code:
+ * these tests catch broken lessons before a learner does.
+ */
+
+describe("syllabus", () => {
+  it("matches the schema and has unique lesson ids", () => {
+    levels.forEach((l) => LevelSchema.parse(l));
+    expect(new Set(courseOrder).size).toBe(courseOrder.length);
+  });
+  it("lists every written lesson", () => {
+    for (const id of lessons.keys()) expect(courseOrder).toContain(id);
+  });
+});
+
+describe.each([...lessons.values()])("lesson $id", (lesson) => {
+  it("matches the schema", () => {
+    LessonSchema.parse(lesson);
+  });
+
+  it("has unique exercise ids", () => {
+    const ids = lesson.exercises.map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("has cards with a correct id prefix and a usable cloze", () => {
+    for (const c of lesson.cards) {
+      expect(c.id.startsWith(`${lesson.id}:`)).toBe(true);
+      expect(c.example.toLowerCase()).toContain(c.en.toLowerCase());
+    }
+  });
+
+  it("has choice answers within range", () => {
+    for (const ex of [...lesson.exercises, ...lesson.reading.questions]) {
+      if (ex.type !== "choice") continue;
+      expect(ex.answer).toBeLessThan(ex.options.length);
+      for (const k of Object.keys(ex.wrong ?? {})) expect(Number(k)).not.toBe(ex.answer);
+    }
+  });
+
+  it("accepts its own answers and rejects its own listed mistakes", () => {
+    for (const ex of lesson.exercises) {
+      if (ex.type !== "gap" && ex.type !== "translate") continue;
+      for (const a of ex.answers) {
+        expect(checkText(a, { ...ex, lexicon }).verdict, `${ex.id}: ${a}`).toBe("correct");
+      }
+      for (const m of ex.mistakes ?? []) {
+        for (const wrong of m.match) {
+          const r = checkText(wrong, { ...ex, lexicon });
+          expect(r.verdict, `${ex.id}: ${wrong}`).toBe("wrong");
+          expect(r.why).toBe(m.why);
+        }
+      }
+    }
+  });
+
+  it("has gap prompts with exactly one blank", () => {
+    for (const ex of lesson.exercises) {
+      if (ex.type === "gap") expect(ex.prompt.split("___")).toHaveLength(2);
+    }
+  });
+});
+
+describe("cards", () => {
+  it("have globally unique ids", () => {
+    const total = [...lessons.values()].reduce((n, l) => n + l.cards.length, 0);
+    expect(cards.size).toBe(total);
+  });
+});
+
+describe.each([...tests.values()])("test $level", (test) => {
+  it("matches the schema and points at real lessons", () => {
+    LevelTestSchema.parse(test);
+    for (const q of test.questions) expect(lessons.has(q.topic), q.id).toBe(true);
+  });
+  it("accepts its own answers and rejects its own listed mistakes", () => {
+    for (const q of test.questions) {
+      if (q.type === "choice") continue;
+      for (const a of q.answers)
+        expect(checkText(a, { ...q, lexicon }).verdict, q.id).toBe("correct");
+      for (const m of q.mistakes ?? []) {
+        for (const wrong of m.match) {
+          expect(checkText(wrong, { ...q, lexicon }).verdict, `${q.id}: ${wrong}`).toBe("wrong");
+        }
+      }
+    }
+  });
+});
+
+describe("reference", () => {
+  it("matches the schema with unique ids", () => {
+    reference.forEach((s) => ReferenceSectionSchema.parse(s));
+    expect(new Set(reference.map((s) => s.id)).size).toBe(reference.length);
+  });
+});

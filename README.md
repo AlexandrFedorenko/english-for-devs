@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Help English
 
-## Getting Started
+A personal, local-first English course for Ukrainian speakers (A0 → B1) with an IT bias.
+One place for the daily 20–30 minutes: a rule, exercises with instant checking, flashcards
+with spaced repetition, reading, a ready-made speaking prompt and listening links.
 
-First, run the development server:
+The interface and all explanations are in Ukrainian.
+
+## What is inside
+
+| Area | What it does |
+| --- | --- |
+| **Lessons** | Five steps: rule → exercises → words → reading → speaking & listening |
+| **Exercises** | Multiple choice, gap fill, sentence building, translation, dictation, free writing |
+| **Checking** | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes |
+| **AI tutor (optional)** | OpenRouter reviews free writing and explains a mistake in more detail |
+| **Flashcards** | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day) |
+| **Reference** | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions |
+| **Level tests** | A final test per level with a pass mark and a list of lessons to repeat |
+
+Course map: 78 lessons across A0, A1, A2 and B1 (`src/content/levels.ts`).
+Currently written: level A0 (6 lessons + final test). Planned lessons are shown as "у розробці".
+
+## Run
+
+Requires Node 22+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env   # optional: add an OpenRouter key for AI review
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Or with Docker:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+docker compose up --build   # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Progress is stored in one SQLite file, `data/app.db` (git-ignored). Copy it to back up; delete it to start over.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` / `build` / `start` | Next.js |
+| `npm run check` | lint + typecheck + tests |
+| `npm run test` | unit tests and content validation |
+| `npm run format` | Prettier |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  content/            learning material as typed data (versioned in git)
+    types.ts          Zod schemas: Lesson, Exercise, Card, LevelTest…
+    levels.ts         full course map A0–B1
+    lessons/<level>/  one file per lesson
+    tests/            final test per level
+    reference.ts      "learn by heart" tables
+    index.ts          registry + derived lookups
+  lib/
+    check.ts          answer checking (pure, unit-tested)
+    srs.ts            FSRS scheduling wrapper
+    db.ts             SQLite connection + migrations
+    progress.ts       all reads/writes of personal progress
+    ai.ts             OpenRouter client (optional)
+  app/                routes and server actions
+  components/         lesson player, exercise views, card review, test runner
+```
 
-## Deploy on Vercel
+Design decisions:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Content is code.** Lessons are TypeScript objects validated by Zod, so a broken lesson fails
+  `npm test` instead of failing in front of the learner. Tests also assert that every exercise
+  accepts its own answers and rejects its own listed mistakes.
+- **Progress is data.** Only personal state lives in SQLite; the two never mix, so content can be
+  updated with `git pull` without touching progress.
+- **Rules first, AI second.** Everything with a known answer is checked locally and instantly.
+  The model is used only where rules cannot judge (free writing) and is never required.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Adding a lesson
+
+1. Copy an existing file in `src/content/lessons/`, keep the id from `levels.ts` (e.g. `a1-01`).
+2. Register it in `src/content/index.ts`.
+3. Run `npm test` — the content tests will point at anything inconsistent.
+
+For gap and translation exercises, list predictable wrong answers in `mistakes` with a short
+reason: that is what makes feedback specific instead of just "wrong".
+
+## Method
+
+- Grammar order follows the CEFR progression used by mainstream coursebooks
+  (English File, Essential Grammar in Use / English Grammar in Use) and the British Council
+  level syllabus; vocabulary is biased towards everyday IT work.
+- Explanations contrast English with Ukrainian where learners predictably transfer the wrong
+  pattern (missing *to be*, articles, word order in questions, *свій*).
+- Flashcards test production (Ukrainian → English) inside a sentence, one target per card.
+- Wrong exercises come back once at the end of the set.
+- Listening links point to graded material with transcripts (British Council LearnEnglish, ELLLO).

@@ -1,69 +1,125 @@
-import Image from "next/image";
+import Link from "next/link";
+import { connection } from "next/server";
+import { getLesson, lessons, levels } from "@/content";
+import { getLessonProgress, getNextLessonId, getReviewQueue, getStreak } from "@/lib/progress";
 
-export default function Home() {
+export default async function Home() {
+  await connection();
+  const progress = getLessonProgress();
+  const queue = getReviewQueue();
+  const streak = getStreak();
+  const nextId = getNextLessonId();
+  const next = nextId ? getLesson(nextId) : undefined;
+  const today = new Intl.DateTimeFormat("uk-UA", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(new Date());
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="space-y-10">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="eyebrow">{today}</div>
+          <h1 className="text-3xl font-semibold">План на сьогодні</h1>
+        </div>
+        <div className="text-right">
+          <div className="text-3xl font-semibold tabular-nums">{streak}</div>
+          <div className="eyebrow">днів поспіль</div>
+        </div>
+      </div>
+
+      <ol className="space-y-3">
+        <li className="card flex flex-wrap items-center justify-between gap-4 p-5">
+          <div>
+            <div className="eyebrow">1 · Повторення · 5 хв</div>
+            <p className="text-lg font-semibold">
+              {queue.length > 0 ? `Карток до повторення: ${queue.length}` : "Картки повторено"}
+            </p>
+            <p className="text-sm text-muted">
+              Починай із карток: спершу згадати старе, потім братися за нове.
+            </p>
+          </div>
+          <Link href="/cards" className={`btn ${queue.length > 0 ? "btn-primary" : ""}`}>
+            {queue.length > 0 ? "Повторити" : "Відкрити картки"}
+          </Link>
+        </li>
+
+        <li className="card flex flex-wrap items-center justify-between gap-4 p-5">
+          {next ? (
+            <>
+              <div className="max-w-xl">
+                <div className="eyebrow">
+                  2 · Урок {next.id.toUpperCase()} · {next.minutes} хв
+                </div>
+                <p className="en text-2xl font-semibold">{next.title}</p>
+                <p className="text-sm text-muted">{next.goal}</p>
+              </div>
+              <Link href={`/lesson/${next.id}`} className="btn btn-primary">
+                Почати урок
+              </Link>
+            </>
+          ) : (
+            <div>
+              <div className="eyebrow">2 · Урок</div>
+              <p className="text-lg font-semibold">Усі доступні уроки пройдено</p>
+              <p className="text-sm text-muted">
+                Пройди тест рівня на сторінці курсу й повторюй картки, поки готуються наступні
+                уроки.
+              </p>
+            </div>
+          )}
+        </li>
+
+        <li className="card p-5">
+          <div className="eyebrow">3 · Жива практика</div>
+          <p className="text-lg font-semibold">Скажи вголос те, що вивчив</p>
+          <p className="text-sm text-muted">
+            На останньому кроці кожного уроку є готовий промпт для голосової розмови з ChatGPT. На
+            живому занятті чи мітингу спробуй ужити хоча б одну конструкцію з сьогоднішнього уроку.
           </p>
+        </li>
+      </ol>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold">Прогрес за рівнями</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {levels.map((lv) => {
+            const all = lv.units.flatMap((u) => u.lessons);
+            const done = all.filter((p) => progress.has(p.id)).length;
+            const written = all.filter((p) => lessons.has(p.id)).length;
+            return (
+              <Link
+                key={lv.id}
+                href={`/course#${lv.id}`}
+                className="card block p-4 hover:border-accent"
+              >
+                <div className="flex items-baseline justify-between">
+                  <span className="font-semibold">
+                    {lv.code} · {lv.title}
+                  </span>
+                  <span className="text-sm tabular-nums text-muted">
+                    {done} / {all.length}
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
+                  <div
+                    className="h-full bg-accent"
+                    style={{ width: `${(done / all.length) * 100}%` }}
+                  />
+                </div>
+                <p className="mt-2 text-xs text-muted">
+                  {written === all.length
+                    ? "Усі уроки готові"
+                    : written === 0
+                      ? "Програму складено, уроки в розробці"
+                      : `Готово уроків: ${written} з ${all.length}`}
+                </p>
+              </Link>
+            );
+          })}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
     </div>
   );
 }

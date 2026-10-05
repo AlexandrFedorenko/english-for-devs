@@ -1,0 +1,154 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState, useTransition } from "react";
+import { gradeCard } from "@/app/actions";
+import type { Card } from "@/content/types";
+import { checkText } from "@/lib/check";
+import type { ReviewItem } from "@/lib/progress";
+import { speak, SpeakButton } from "./Speak";
+
+const GRADES = [
+  { grade: 1, label: "Не згадав", cls: "hover:border-bad" },
+  { grade: 2, label: "Важко", cls: "hover:border-warn" },
+  { grade: 3, label: "Згадав", cls: "hover:border-good" },
+  { grade: 4, label: "Легко", cls: "hover:border-good" },
+] as const;
+
+/** Hides the target word inside its example sentence. */
+function cloze(card: Card): string {
+  const i = card.example.toLowerCase().indexOf(card.en.toLowerCase());
+  if (i < 0) return card.example;
+  return `${card.example.slice(0, i)}_____${card.example.slice(i + card.en.length)}`;
+}
+
+export function CardReview({
+  initialQueue,
+  cards,
+}: {
+  initialQueue: ReviewItem[];
+  cards: Record<string, Card>;
+}) {
+  const [queue, setQueue] = useState(initialQueue);
+  const [revealed, setRevealed] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [reviewed, setReviewed] = useState(0);
+  const [pending, start] = useTransition();
+
+  const item = queue[0];
+  const card = item ? cards[item.id] : undefined;
+
+  useEffect(() => {
+    if (revealed && card) speak(card.en);
+  }, [revealed, card]);
+
+  if (!item || !card) {
+    return (
+      <div className="card space-y-3 p-8 text-center">
+        <div className="eyebrow">На сьогодні все</div>
+        <p className="text-2xl font-semibold">
+          {reviewed > 0 ? `Повторено карток: ${reviewed}` : "Немає карток до повторення"}
+        </p>
+        <p className="text-muted">
+          Нові картки з&apos;являються після завершення уроку — не більше 10 нових на день, щоб
+          черга повторень не росла.
+        </p>
+        <Link href="/" className="btn">
+          На головну
+        </Link>
+      </div>
+    );
+  }
+
+  const verdict = typed.trim() ? checkText(typed, { answers: [card.en] }).verdict : null;
+
+  const rate = (grade: number) =>
+    start(async () => {
+      const next = await gradeCard(card.id, grade);
+      setQueue(next);
+      setRevealed(false);
+      setTyped("");
+      setReviewed((n) => n + 1);
+    });
+
+  return (
+    <div className="space-y-4">
+      <div className="flex justify-between text-sm text-muted">
+        <span>Залишилось: {queue.length}</span>
+        {item.isNew && <span className="font-medium text-accent">нова картка</span>}
+      </div>
+
+      <div className="card space-y-5 p-6 sm:p-8">
+        <div>
+          <div className="eyebrow">Як це англійською?</div>
+          <p className="mt-1 text-2xl font-semibold">{card.uk}</p>
+        </div>
+        <div className="border-l-2 border-line pl-4">
+          <p className="en text-xl">{revealed ? card.example : cloze(card)}</p>
+          <p className="text-sm text-muted">{card.exampleUk}</p>
+        </div>
+
+        {!revealed ? (
+          <form
+            className="space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setRevealed(true);
+            }}
+          >
+            <input
+              autoFocus
+              key={card.id}
+              className="input"
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              placeholder="Впиши слово або згадай подумки"
+              aria-label="Слово англійською"
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+            />
+            <button className="btn btn-primary">Показати відповідь</button>
+          </form>
+        ) : (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="en text-3xl font-semibold">{card.en}</span>
+              {card.ipa && <span className="font-mono text-muted">/{card.ipa}/</span>}
+              <SpeakButton text={`${card.en}. ${card.example}`} />
+            </div>
+            {verdict && (
+              <p className={verdict === "wrong" ? "text-bad" : "text-good"}>
+                {verdict === "correct" && "Ти написав правильно."}
+                {verdict === "typo" && `Майже: перевір правопис. Ти написав «${typed}».`}
+                {verdict === "wrong" && `Ти написав «${typed}».`}
+              </p>
+            )}
+            {card.note && <p className="text-sm text-muted">{card.note}</p>}
+            <div>
+              <p className="mb-2 text-sm text-muted">
+                Оціни чесно, наскільки легко згадалося. Від цього залежить, коли картка повернеться.
+              </p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {GRADES.map((g) => (
+                  <button
+                    key={g.grade}
+                    type="button"
+                    disabled={pending}
+                    onClick={() => rate(g.grade)}
+                    className={`btn flex-col gap-0 py-3 ${g.cls}`}
+                  >
+                    <span>{g.label}</span>
+                    <span className="text-xs font-normal text-muted">
+                      через {item.intervals[g.grade]}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

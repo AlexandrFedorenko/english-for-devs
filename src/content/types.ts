@@ -1,0 +1,214 @@
+import { z } from "zod";
+
+/** CEFR-aligned level ids. A0 is a short "starter" level before A1. */
+export const levelIds = ["a0", "a1", "a2", "b1"] as const;
+export const LevelId = z.enum(levelIds);
+export type LevelId = z.infer<typeof LevelId>;
+
+/* ----------------------------- Flashcards ----------------------------- */
+
+export const CardSchema = z.object({
+  /** Globally unique, stable id: "<lessonId>:<slug>". Progress is keyed by it. */
+  id: z.string().min(3),
+  en: z.string().min(1),
+  uk: z.string().min(1),
+  /** Simplified pronunciation hint (IPA). */
+  ipa: z.string().optional(),
+  /** Example sentence that contains `en` exactly once (used as a cloze). */
+  example: z.string().min(1),
+  exampleUk: z.string().min(1),
+  /** Memory hook: association, false friend warning, collocation. */
+  note: z.string().optional(),
+});
+export type Card = z.infer<typeof CardSchema>;
+
+/* ------------------------------ Exercises ----------------------------- */
+
+/**
+ * A predictable wrong answer with a targeted explanation.
+ * This is how the app explains *why* an answer is wrong without AI.
+ */
+export const MistakeSchema = z.object({
+  match: z.array(z.string().min(1)).min(1),
+  why: z.string().min(1),
+});
+export type Mistake = z.infer<typeof MistakeSchema>;
+
+const base = { id: z.string().min(1), explain: z.string().min(1) };
+
+export const ChoiceExercise = z.object({
+  ...base,
+  type: z.literal("choice"),
+  prompt: z.string(),
+  options: z.array(z.string()).min(2),
+  answer: z.number().int().nonnegative(),
+  /** Optional per-option explanations keyed by option index. */
+  wrong: z.record(z.string(), z.string()).optional(),
+});
+
+export const GapExercise = z.object({
+  ...base,
+  type: z.literal("gap"),
+  /** Sentence with a single `___` placeholder. */
+  prompt: z.string().includes("___"),
+  hint: z.string().optional(),
+  answers: z.array(z.string().min(1)).min(1),
+  mistakes: z.array(MistakeSchema).optional(),
+});
+
+export const BuildExercise = z.object({
+  ...base,
+  type: z.literal("build"),
+  promptUk: z.string(),
+  /** Target sentence; its words are shuffled into tiles. */
+  answer: z.string(),
+  /** Extra distractor tiles. */
+  extra: z.array(z.string()).optional(),
+  alt: z.array(z.string()).optional(),
+});
+
+export const TranslateExercise = z.object({
+  ...base,
+  type: z.literal("translate"),
+  promptUk: z.string(),
+  answers: z.array(z.string().min(1)).min(1),
+  mistakes: z.array(MistakeSchema).optional(),
+});
+
+export const DictationExercise = z.object({
+  ...base,
+  type: z.literal("dictation"),
+  /** Sentence read aloud by the browser's speech synthesis. */
+  text: z.string(),
+});
+
+export const WriteExercise = z.object({
+  ...base,
+  type: z.literal("write"),
+  task: z.string(),
+  minWords: z.number().int().positive(),
+  sample: z.string(),
+});
+
+export const ExerciseSchema = z.discriminatedUnion("type", [
+  ChoiceExercise,
+  GapExercise,
+  BuildExercise,
+  TranslateExercise,
+  DictationExercise,
+  WriteExercise,
+]);
+export type Exercise = z.infer<typeof ExerciseSchema>;
+export type ChoiceExercise = z.infer<typeof ChoiceExercise>;
+export type GapExercise = z.infer<typeof GapExercise>;
+export type BuildExercise = z.infer<typeof BuildExercise>;
+export type TranslateExercise = z.infer<typeof TranslateExercise>;
+export type DictationExercise = z.infer<typeof DictationExercise>;
+export type WriteExercise = z.infer<typeof WriteExercise>;
+
+/* ------------------------------- Theory ------------------------------- */
+
+const Example = z.object({ en: z.string(), uk: z.string() });
+
+export const BlockSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("h"), text: z.string() }),
+  z.object({ type: z.literal("p"), text: z.string() }),
+  z.object({ type: z.literal("tip"), text: z.string() }),
+  z.object({ type: z.literal("warn"), text: z.string() }),
+  z.object({ type: z.literal("examples"), items: z.array(Example).min(1) }),
+  z.object({
+    type: z.literal("table"),
+    head: z.array(z.string()),
+    rows: z.array(z.array(z.string())),
+  }),
+]);
+export type Block = z.infer<typeof BlockSchema>;
+
+/* ------------------------------- Lesson ------------------------------- */
+
+export const LessonSchema = z.object({
+  id: z.string().regex(/^[a-z0-9]+-\d{2}$/),
+  level: LevelId,
+  title: z.string(),
+  /** What the learner can do after the lesson ("can-do" statement). */
+  goal: z.string(),
+  minutes: z.number().int().min(10).max(40),
+  grammar: z.string(),
+  vocabulary: z.string(),
+  theory: z.array(BlockSchema).min(1),
+  exercises: z.array(ExerciseSchema).min(6),
+  cards: z.array(CardSchema).min(6),
+  reading: z.object({
+    title: z.string(),
+    text: z.string(),
+    glossary: z.array(z.object({ en: z.string(), uk: z.string() })).optional(),
+    questions: z.array(ChoiceExercise).min(2),
+  }),
+  speaking: z.object({
+    topic: z.string(),
+    /** Ready-to-paste prompt for ChatGPT voice mode. */
+    prompt: z.string(),
+    phrases: z.array(Example).min(3),
+  }),
+  listening: z
+    .array(
+      z.object({
+        title: z.string(),
+        url: z.url(),
+        source: z.string(),
+        note: z.string(),
+      }),
+    )
+    .min(1),
+});
+export type Lesson = z.infer<typeof LessonSchema>;
+
+/* ------------------------------ Syllabus ------------------------------ */
+
+export const PlannedLessonSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  grammar: z.string(),
+  vocabulary: z.string(),
+});
+export type PlannedLesson = z.infer<typeof PlannedLessonSchema>;
+
+export const LevelSchema = z.object({
+  id: LevelId,
+  code: z.string(),
+  title: z.string(),
+  description: z.string(),
+  /** What passing the final test of this level means. */
+  outcome: z.string(),
+  units: z.array(z.object({ title: z.string(), lessons: z.array(PlannedLessonSchema) })),
+});
+export type Level = z.infer<typeof LevelSchema>;
+
+/* ----------------------------- Level test ----------------------------- */
+
+export const LevelTestSchema = z.object({
+  level: LevelId,
+  passPercent: z.number().min(50).max(100),
+  questions: z
+    .array(
+      z.discriminatedUnion("type", [
+        ChoiceExercise.extend({ topic: z.string() }),
+        GapExercise.extend({ topic: z.string() }),
+        TranslateExercise.extend({ topic: z.string() }),
+      ]),
+    )
+    .min(10),
+});
+export type LevelTest = z.infer<typeof LevelTestSchema>;
+export type TestQuestion = LevelTest["questions"][number];
+
+/* ------------------------------ Reference ----------------------------- */
+
+export const ReferenceSectionSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  level: LevelId,
+  summary: z.string(),
+  blocks: z.array(BlockSchema),
+});
+export type ReferenceSection = z.infer<typeof ReferenceSectionSchema>;

@@ -1,0 +1,92 @@
+import type { ReactNode } from "react";
+import type { Block } from "@/content/types";
+
+/** Minimal inline markup used in lesson texts: **bold** and ~~wrong form~~. */
+export function Rich({ text }: { text: string }): ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*|~~[^~]+~~)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith("~~")) {
+      return (
+        <s key={i} className="text-bad decoration-bad">
+          {part.slice(2, -2)}
+        </s>
+      );
+    }
+    return part;
+  });
+}
+
+export function Blocks({ blocks }: { blocks: Block[] }) {
+  return (
+    <div className="space-y-4">
+      {blocks.map((b, i) => {
+        switch (b.type) {
+          case "h":
+            return (
+              <h3 key={i} className="pt-3 text-lg font-semibold">
+                {b.text}
+              </h3>
+            );
+          case "p":
+            return (
+              <p key={i}>
+                <Rich text={b.text} />
+              </p>
+            );
+          case "tip":
+          case "warn":
+            return (
+              <div
+                key={i}
+                className={`rounded-lg border-l-4 px-4 py-3 ${
+                  b.type === "tip" ? "border-accent bg-accent-soft" : "border-warn bg-warn-soft"
+                }`}
+              >
+                <div className="eyebrow mb-1 text-ink">{b.type === "tip" ? "Порада" : "Увага"}</div>
+                <Rich text={b.text} />
+              </div>
+            );
+          case "examples":
+            return (
+              <ul key={i} className="space-y-2 border-l-2 border-line pl-4">
+                {b.items.map((ex) => (
+                  <li key={ex.en}>
+                    <div className="en text-lg">{ex.en}</div>
+                    <div className="text-sm text-muted">{ex.uk}</div>
+                  </li>
+                ))}
+              </ul>
+            );
+          case "table":
+            return (
+              <div key={i} className="overflow-x-auto rounded-lg border border-line">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="bg-accent-soft">
+                      {b.head.map((h, k) => (
+                        <th key={k} className="px-3 py-2 font-semibold">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {b.rows.map((row, r) => (
+                      <tr key={r} className="border-t border-line align-top">
+                        {row.map((cell, c) => (
+                          <td key={c} className="px-3 py-2">
+                            <Rich text={cell} />
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+        }
+      })}
+    </div>
+  );
+}

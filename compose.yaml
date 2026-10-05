@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      # Progress lives in ./data on the host: easy to back up, survives rebuilds.
+      - ./data:/data
+    restart: unless-stopped

@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #f5f2ea;
+  --surface: #fffdf8;
+  --ink: #1c2320;
+  --muted: #5f6a64;
+  --line: #ddd7c8;
+  --accent: #1d6b52;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcebe3;
+  --good: #1d6b52;
+  --good-soft: #dcebe3;
+  --bad: #a8321f;
+  --bad-soft: #f6dfd9;
+  --warn: #8a5a00;
+  --warn-soft: #f5e8c8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #141816;
+    --surface: #1c2220;
+    --ink: #e9ece6;
+    --muted: #9aa69f;
+    --line: #2f3834;
+    --accent: #6fcba6;
+    --accent-ink: #0d1512;
+    --accent-soft: #20362d;
+    --good: #6fcba6;
+    --good-soft: #20362d;
+    --bad: #f0907c;
+    --bad-soft: #3b211c;
+    --warn: #e6bd5c;
+    --warn-soft: #382e15;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  /* English study text is set in a serif so it reads as "the language", apart from UI chrome. */
+  --font-en: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-accent-ink hover:opacity-90;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 font-en text-lg outline-none focus:border-accent;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+  .en {
+    @apply font-en;
+  }
 }
