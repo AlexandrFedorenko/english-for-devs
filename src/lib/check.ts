@@ -59,6 +59,15 @@ export function normalize(input: string): string {
     .trim();
 }
 
+/** Lowercase letters and digits only: ignores apostrophes and punctuation. */
+function bare(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function levenshtein(a: string, b: string): number {
   if (a === b) return 0;
   if (!a.length) return b.length;
@@ -150,6 +159,12 @@ export function checkText(input: string, opts: CheckOptions): CheckResult {
     if (m.match.map(normalize).includes(typed)) {
       return { verdict: "wrong", expected, why: m.why };
     }
+  }
+
+  // A missing apostrophe ("didnt", "Im") is a spelling slip, not a grammar error.
+  // Authored mistakes were checked above, so pairs like its / it's stay strict.
+  if (!opts.strict && opts.answers.some((ans) => bare(ans) === bare(input))) {
+    return { verdict: "typo", expected };
   }
 
   const typedWords = typed.split(" ").filter(Boolean);

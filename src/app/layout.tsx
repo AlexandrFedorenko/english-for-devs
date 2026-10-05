@@ -11,6 +11,7 @@ const nav = [
   { href: "/", label: "Сьогодні" },
   { href: "/course", label: "Курс" },
   { href: "/cards", label: "Картки" },
+  { href: "/phrases", label: "Фрази" },
   { href: "/reference", label: "Довідник" },
 ];
 

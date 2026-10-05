@@ -47,7 +47,7 @@ export default async function CardsPage() {
                 <tr className="bg-accent-soft">
                   <th className="px-3 py-2">Слово</th>
                   <th className="px-3 py-2">Переклад</th>
-                  <th className="px-3 py-2">Урок</th>
+                  <th className="px-3 py-2">Звідки</th>
                   <th className="px-3 py-2">Стан</th>
                   <th className="px-3 py-2">Наступний показ</th>
                 </tr>
@@ -61,7 +61,7 @@ export default async function CardsPage() {
                       <td className="en px-3 py-2 text-base font-semibold">{c.en}</td>
                       <td className="px-3 py-2">{c.uk}</td>
                       <td className="px-3 py-2 font-mono text-xs text-muted">
-                        {c.lessonId.toUpperCase()}
+                        {c.source.startsWith("ph-") ? "фрази" : c.source.toUpperCase()}
                       </td>
                       <td className="px-3 py-2 text-muted">{STATE_LABEL[d.state]}</td>
                       <td className="px-3 py-2 text-muted">

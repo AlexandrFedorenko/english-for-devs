@@ -75,6 +75,16 @@ describe("checkText", () => {
   it("does not accept a wrong verb form as a typo", () => {
     expect(checkText("She work", { answers: ["She works"], lexicon }).verdict).toBe("wrong");
   });
+  it("treats a missing apostrophe as a typo", () => {
+    expect(
+      checkText("sorry i didnt catch that", { answers: ["Sorry, I didn't catch that."] }).verdict,
+    ).toBe("typo");
+    expect(checkText("Im a developer", opts).verdict).toBe("typo");
+  });
+  it("keeps apostrophe pairs strict when the mistake is authored", () => {
+    const r = checkText("it's", { answers: ["its"], mistakes: [{ match: ["it's"], why: "x" }] });
+    expect(r.verdict).toBe("wrong");
+  });
   it("can be strict", () => {
     expect(checkText("develper", { answers: ["developer"], strict: true }).verdict).toBe("wrong");
   });

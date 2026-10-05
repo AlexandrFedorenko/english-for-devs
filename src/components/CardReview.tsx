@@ -50,8 +50,8 @@ export function CardReview({
           {reviewed > 0 ? `Повторено карток: ${reviewed}` : "Немає карток до повторення"}
         </p>
         <p className="text-muted">
-          Нові картки з&apos;являються після завершення уроку — не більше 10 нових на день, щоб
-          черга повторень не росла.
+          Нові картки з&apos;являються після завершення уроку або коли додаєш набір у розділі
+          «Фрази» — не більше 10 нових на день, щоб черга повторень не росла.
         </p>
         <Link href="/" className="btn">
           На головну
@@ -83,10 +83,13 @@ export function CardReview({
           <div className="eyebrow">Як це англійською?</div>
           <p className="mt-1 text-2xl font-semibold">{card.uk}</p>
         </div>
-        <div className="border-l-2 border-line pl-4">
-          <p className="en text-xl">{revealed ? card.example : cloze(card)}</p>
-          <p className="text-sm text-muted">{card.exampleUk}</p>
-        </div>
+        {/* A phrase card has no separate example: the phrase itself is recalled. */}
+        {card.example !== card.en && (
+          <div className="border-l-2 border-line pl-4">
+            <p className="en text-xl">{revealed ? card.example : cloze(card)}</p>
+            <p className="text-sm text-muted">{card.exampleUk}</p>
+          </div>
+        )}
 
         {!revealed ? (
           <form
@@ -102,7 +105,7 @@ export function CardReview({
               className="input"
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
-              placeholder="Впиши слово або згадай подумки"
+              placeholder="Впиши відповідь або згадай подумки"
               aria-label="Слово англійською"
               autoComplete="off"
               autoCapitalize="off"
@@ -115,7 +118,9 @@ export function CardReview({
             <div className="flex flex-wrap items-center gap-3">
               <span className="en text-3xl font-semibold">{card.en}</span>
               {card.ipa && <span className="font-mono text-muted">/{card.ipa}/</span>}
-              <SpeakButton text={`${card.en}. ${card.example}`} />
+              <SpeakButton
+                text={card.example === card.en ? card.en : `${card.en}. ${card.example}`}
+              />
             </div>
             {verdict && (
               <p className={verdict === "wrong" ? "text-bad" : "text-good"}>

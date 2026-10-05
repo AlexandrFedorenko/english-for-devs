@@ -4,16 +4,26 @@ import { a0_03 } from "./lessons/a0/a0-03";
 import { a0_04 } from "./lessons/a0/a0-04";
 import { a0_05 } from "./lessons/a0/a0-05";
 import { a0_06 } from "./lessons/a0/a0-06";
+import { a1_01 } from "./lessons/a1/a1-01";
+import { a1_02 } from "./lessons/a1/a1-02";
+import { a1_03 } from "./lessons/a1/a1-03";
+import { a1_04 } from "./lessons/a1/a1-04";
+import { a1_05 } from "./lessons/a1/a1-05";
+import { a1_06 } from "./lessons/a1/a1-06";
 import { levels } from "./levels";
+import { phrasePacks } from "./phrases";
 import { reference } from "./reference";
 import { a0Test } from "./tests/a0";
 import type { Card, Lesson, LevelId, LevelTest } from "./types";
 
 /** Register new lessons and tests here; everything else is derived. */
-const lessonList: Lesson[] = [a0_01, a0_02, a0_03, a0_04, a0_05, a0_06];
+const lessonList: Lesson[] = [
+  ...[a0_01, a0_02, a0_03, a0_04, a0_05, a0_06],
+  ...[a1_01, a1_02, a1_03, a1_04, a1_05, a1_06],
+];
 const testList: LevelTest[] = [a0Test];
 
-export { levels, reference };
+export { levels, phrasePacks, reference };
 
 export const lessons: ReadonlyMap<string, Lesson> = new Map(lessonList.map((x) => [x.id, x]));
 export const tests: ReadonlyMap<LevelId, LevelTest> = new Map(testList.map((x) => [x.level, x]));
@@ -23,9 +33,31 @@ export const courseOrder: string[] = levels.flatMap((lv) =>
   lv.units.flatMap((u) => u.lessons.map((p) => p.id)),
 );
 
-export const cards: ReadonlyMap<string, Card & { lessonId: string }> = new Map(
-  lessonList.flatMap((ls) => ls.cards.map((c) => [c.id, { ...c, lessonId: ls.id }] as const)),
-);
+/** A flashcard plus where it comes from: a lesson id or a phrase pack id. */
+export type DeckCard = Card & { source: string };
+
+/** Every flashcard in the app: lesson vocabulary and phrasebook entries. */
+export const cards: ReadonlyMap<string, DeckCard> = new Map([
+  ...lessonList.flatMap((ls) => ls.cards.map((c) => [c.id, { ...c, source: ls.id }] as const)),
+  ...phrasePacks.flatMap((pack) =>
+    pack.phrases.map(
+      (p) =>
+        [
+          p.id,
+          // A phrase is its own example: the whole chunk is what gets recalled.
+          {
+            id: p.id,
+            en: p.en,
+            uk: p.uk,
+            example: p.en,
+            exampleUk: p.uk,
+            note: p.note,
+            source: pack.id,
+          },
+        ] as const,
+    ),
+  ),
+]);
 
 export function getLesson(id: string): Lesson | undefined {
   return lessons.get(id);
@@ -61,5 +93,6 @@ export const lexicon: ReadonlySet<string> = (() => {
     }
     add(ls.reading.text);
   }
+  for (const pack of phrasePacks) pack.phrases.forEach((p) => add(p.en));
   return words;
 })();

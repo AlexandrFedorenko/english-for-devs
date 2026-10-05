@@ -22,6 +22,25 @@ export const CardSchema = z.object({
 });
 export type Card = z.infer<typeof CardSchema>;
 
+/* ------------------------------ Phrasebook ---------------------------- */
+
+export const PhraseSchema = z.object({
+  /** "<packId>:<slug>" — doubles as the flashcard id. */
+  id: z.string().min(3),
+  en: z.string().min(1),
+  uk: z.string().min(1),
+  note: z.string().optional(),
+});
+export type Phrase = z.infer<typeof PhraseSchema>;
+
+export const PhrasePackSchema = z.object({
+  id: z.string().regex(/^ph-[a-z]+$/),
+  title: z.string(),
+  situation: z.string(),
+  phrases: z.array(PhraseSchema).min(5),
+});
+export type PhrasePack = z.infer<typeof PhrasePackSchema>;
+
 /* ------------------------------ Exercises ----------------------------- */
 
 /**

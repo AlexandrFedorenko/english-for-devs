@@ -15,11 +15,12 @@ The interface and all explanations are in Ukrainian.
 | **Checking** | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes |
 | **AI tutor (optional)** | OpenRouter reviews free writing and explains a mistake in more detail |
 | **Flashcards** | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day) |
+| **Phrasebook** | Ready-made phrases by situation (stand-up, calls, code review, small talk); a pack can be added to the flashcard deck |
 | **Reference** | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions |
 | **Level tests** | A final test per level with a pass mark and a list of lessons to repeat |
 
 Course map: 78 lessons across A0, A1, A2 and B1 (`src/content/levels.ts`).
-Currently written: level A0 (6 lessons + final test). Planned lessons are shown as "у розробці".
+Currently written: level A0 (6 lessons + final test) and the first unit of A1 (6 lessons). Planned lessons are shown as "у розробці".
 
 ## Run
 
@@ -57,6 +58,7 @@ src/
     levels.ts         full course map A0–B1
     lessons/<level>/  one file per lesson
     tests/            final test per level
+    phrases.ts        phrasebook packs
     reference.ts      "learn by heart" tables
     index.ts          registry + derived lookups
   lib/

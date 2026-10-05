@@ -1,7 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { checkText } from "@/lib/check";
-import { cards, courseOrder, lessons, levels, lexicon, reference, tests } from "./index";
-import { LessonSchema, LevelSchema, LevelTestSchema, ReferenceSectionSchema } from "./types";
+import {
+  cards,
+  courseOrder,
+  lessons,
+  levels,
+  lexicon,
+  phrasePacks,
+  reference,
+  tests,
+} from "./index";
+import {
+  LessonSchema,
+  LevelSchema,
+  LevelTestSchema,
+  PhrasePackSchema,
+  ReferenceSectionSchema,
+} from "./types";
 
 /**
  * Content is data written by hand, so it gets the same treatment as code:
@@ -68,8 +83,9 @@ describe.each([...lessons.values()])("lesson $id", (lesson) => {
 
 describe("cards", () => {
   it("have globally unique ids", () => {
-    const total = [...lessons.values()].reduce((n, l) => n + l.cards.length, 0);
-    expect(cards.size).toBe(total);
+    const fromLessons = [...lessons.values()].reduce((n, l) => n + l.cards.length, 0);
+    const fromPhrases = phrasePacks.reduce((n, p) => n + p.phrases.length, 0);
+    expect(cards.size).toBe(fromLessons + fromPhrases);
   });
 });
 
@@ -96,5 +112,14 @@ describe("reference", () => {
   it("matches the schema with unique ids", () => {
     reference.forEach((s) => ReferenceSectionSchema.parse(s));
     expect(new Set(reference.map((s) => s.id)).size).toBe(reference.length);
+  });
+});
+
+describe("phrasebook", () => {
+  it("matches the schema and prefixes phrase ids with the pack id", () => {
+    for (const pack of phrasePacks) {
+      PhrasePackSchema.parse(pack);
+      for (const p of pack.phrases) expect(p.id.startsWith(`${pack.id}:`), p.id).toBe(true);
+    }
   });
 });
