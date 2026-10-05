@@ -13,6 +13,7 @@ import { a1_06 } from "./lessons/a1/a1-06";
 import { levels } from "./levels";
 import { phrasePacks } from "./phrases";
 import { reference } from "./reference";
+import { tenseContrasts, tenses } from "./tenses";
 import { a0Test } from "./tests/a0";
 import type { Card, Lesson, LevelId, LevelTest } from "./types";
 
@@ -23,7 +24,7 @@ const lessonList: Lesson[] = [
 ];
 const testList: LevelTest[] = [a0Test];
 
-export { levels, phrasePacks, reference };
+export { levels, phrasePacks, reference, tenseContrasts, tenses };
 
 export const lessons: ReadonlyMap<string, Lesson> = new Map(lessonList.map((x) => [x.id, x]));
 export const tests: ReadonlyMap<LevelId, LevelTest> = new Map(testList.map((x) => [x.level, x]));

@@ -8,6 +8,8 @@ import {
   lexicon,
   phrasePacks,
   reference,
+  tenseContrasts,
+  tenses,
   tests,
 } from "./index";
 import {
@@ -16,6 +18,8 @@ import {
   LevelTestSchema,
   PhrasePackSchema,
   ReferenceSectionSchema,
+  TenseContrastSchema,
+  TenseSchema,
 } from "./types";
 
 /**
@@ -120,6 +124,39 @@ describe("phrasebook", () => {
     for (const pack of phrasePacks) {
       PhrasePackSchema.parse(pack);
       for (const p of pack.phrases) expect(p.id.startsWith(`${pack.id}:`), p.id).toBe(true);
+    }
+  });
+});
+
+describe("tenses", () => {
+  it("match the schema and point at lessons from the course map", () => {
+    tenseContrasts.forEach((c) => TenseContrastSchema.parse(c));
+    for (const t of tenses) {
+      TenseSchema.parse(t);
+      for (const id of t.lessons) expect(courseOrder, `${t.id}: ${id}`).toContain(id);
+    }
+    expect(new Set(tenses.map((t) => t.id)).size).toBe(tenses.length);
+  });
+  it("have drills that accept their answers and reject their listed mistakes", () => {
+    for (const t of tenses) {
+      for (const ex of t.drill) {
+        if (ex.type === "choice") {
+          expect(ex.answer, `${t.id}/${ex.id}`).toBeLessThan(ex.options.length);
+          continue;
+        }
+        for (const a of ex.answers) {
+          expect(checkText(a, { ...ex, lexicon }).verdict, `${t.id}/${ex.id}: ${a}`).toBe(
+            "correct",
+          );
+        }
+        for (const m of ex.mistakes ?? []) {
+          for (const wrong of m.match) {
+            expect(checkText(wrong, { ...ex, lexicon }).verdict, `${t.id}/${ex.id}: ${wrong}`).toBe(
+              "wrong",
+            );
+          }
+        }
+      }
     }
   });
 });

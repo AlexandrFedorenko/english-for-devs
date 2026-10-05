@@ -1,15 +1,16 @@
 import { Blocks } from "@/components/Rich";
 import { reference } from "@/content";
 
-export const metadata = { title: "Довідник · Help English" };
+export const metadata = { title: "Правила · Help English" };
 
 export default function ReferencePage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-semibold">Довідник: що треба знати напам&apos;ять</h1>
+        <h1 className="text-3xl font-semibold">Правила: що треба знати напам&apos;ять</h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Таблиці й правила, до яких повертаються постійно. Довідник росте разом із курсом.
+          Таблиці й правила, до яких повертаються постійно. Розділ росте разом із курсом. Усе про
+          часи зібрано окремо, у розділі «Часи».
         </p>
       </div>
 

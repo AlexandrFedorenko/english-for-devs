@@ -221,6 +221,38 @@ export const LevelTestSchema = z.object({
 export type LevelTest = z.infer<typeof LevelTestSchema>;
 export type TestQuestion = LevelTest["questions"][number];
 
+/* -------------------------------- Tenses ------------------------------ */
+
+export const TenseSchema = z.object({
+  id: z.string().regex(/^[a-z-]+$/),
+  name: z.string(),
+  nameUk: z.string(),
+  level: LevelId,
+  /** Lessons where the tense is taught, in course order. */
+  lessons: z.array(z.string()).min(1),
+  /** The whole tense in one line. */
+  idea: z.string(),
+  forms: z.object({ plus: z.string(), minus: z.string(), question: z.string() }),
+  uses: z.array(z.object({ text: z.string(), en: z.string(), uk: z.string() })).min(2),
+  markers: z.array(z.string()).min(3),
+  mistakes: z.array(z.object({ wrong: z.string(), right: z.string(), why: z.string() })).min(2),
+  /** How it maps (or does not map) onto Ukrainian. */
+  note: z.string(),
+  drill: z
+    .array(z.discriminatedUnion("type", [ChoiceExercise, GapExercise, TranslateExercise]))
+    .min(3),
+});
+export type Tense = z.infer<typeof TenseSchema>;
+
+export const TenseContrastSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  /** The one question that decides between the two tenses. */
+  question: z.string(),
+  rows: z.array(z.tuple([z.string(), z.string(), z.string()])).min(2),
+});
+export type TenseContrast = z.infer<typeof TenseContrastSchema>;
+
 /* ------------------------------ Reference ----------------------------- */
 
 export const ReferenceSectionSchema = z.object({

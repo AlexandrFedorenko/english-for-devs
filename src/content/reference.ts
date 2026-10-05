@@ -254,49 +254,4 @@ export const reference: ReferenceSection[] = [
       },
     ],
   },
-  {
-    id: "tenses-map",
-    title: "Карта часів: що й коли вивчаємо",
-    level: "a1",
-    summary: "Шпаргалка-орієнтир. Кожен рядок розбирається в окремих уроках.",
-    blocks: [
-      {
-        type: "table",
-        head: ["Час", "Формула", "Коли", "Маркери", "Рівень"],
-        rows: [
-          ["Present Simple", "I work / he works", "звички, факти", "usually, every day", "A1"],
-          ["Present Continuous", "I am working", "зараз, тимчасово", "now, at the moment", "A1"],
-          [
-            "Past Simple",
-            "I worked / I went",
-            "завершена дія в минулому",
-            "yesterday, last week, ago",
-            "A1",
-          ],
-          ["Be going to", "I am going to work", "плани, наміри", "tomorrow, next week", "A1"],
-          ["Past Continuous", "I was working", "процес у минулому, фон", "when, while", "A2"],
-          ["Future Simple", "I will work", "рішення зараз, прогноз", "I think, probably", "A2"],
-          [
-            "Present Perfect",
-            "I have worked",
-            "досвід, результат на зараз",
-            "ever, never, just, already, yet",
-            "A2",
-          ],
-          ["Present Perfect Continuous", "I have been working", "триває досі", "for, since", "B1"],
-          [
-            "Past Perfect",
-            "I had worked",
-            "раніше за іншу минулу дію",
-            "before, already, by the time",
-            "B1",
-          ],
-        ],
-      },
-      {
-        type: "p",
-        text: "Українською часів три, англійською — здається, що дванадцять. Насправді це три часи (минулий, теперішній, майбутній), помножені на **погляд на дію**: факт (Simple), процес (Continuous), результат (Perfect). Вчимо їх не списком, а парами-протиставленнями: Simple ↔ Continuous, Past Simple ↔ Present Perfect.",
-      },
-    ],
-  },
 ];

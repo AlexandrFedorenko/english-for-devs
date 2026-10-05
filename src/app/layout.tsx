@@ -11,8 +11,9 @@ const nav = [
   { href: "/", label: "Сьогодні" },
   { href: "/course", label: "Курс" },
   { href: "/cards", label: "Картки" },
+  { href: "/tenses", label: "Часи" },
   { href: "/phrases", label: "Фрази" },
-  { href: "/reference", label: "Довідник" },
+  { href: "/reference", label: "Правила" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
