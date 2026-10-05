@@ -19,7 +19,7 @@ The interface and all explanations are in Ukrainian.
 | **Reference** | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions |
 | **Level tests** | A final test per level with a pass mark and a list of lessons to repeat |
 
-Course map: 78 lessons across A0, A1, A2 and B1 (`src/content/levels.ts`).
+Course map: 85 lessons across A0, A1, A2 and B1 (`src/content/levels.ts`).
 Currently written: level A0 (6 lessons + final test) and the first unit of A1 (6 lessons). Planned lessons are shown as "у розробці".
 
 ## Run
@@ -91,6 +91,17 @@ For gap and translation exercises, list predictable wrong answers in `mistakes` 
 reason: that is what makes feedback specific instead of just "wrong".
 
 ## Method
+
+The syllabus was cross-checked against the contents of English File 4th edition
+(Elementary to Intermediate), the CEFR grammar lists at test-english.com and the
+British Council LearnEnglish level pages. Lesson design follows what Busuu documents
+about its own method: one communicative goal per lesson, language taught in chunks,
+controlled practice (gap fill, multiple choice, dictation, reordering) before free
+practice (writing with feedback), and vocabulary review driven by how well each item
+is remembered.
+
+Vocabulary target: the Oxford 3000 puts about 900 words at A1, 800 at A2 and 700 at B1.
+Lessons alone give roughly 12 words each, so thematic word packs are planned on top of them.
 
 - Grammar order follows the CEFR progression used by mainstream coursebooks
   (English File, Essential Grammar in Use / English Grammar in Use) and the British Council

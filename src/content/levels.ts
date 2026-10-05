@@ -8,10 +8,18 @@ const l = (id: string, title: string, grammar: string, vocabulary: string): Plan
 });
 
 /**
- * Full course map. Grammar order follows the CEFR progression used by
- * English File / Essential Grammar in Use / English Grammar in Use and the
- * British Council level descriptors; vocabulary is biased towards everyday IT work.
+ * Full course map.
+ *
+ * Grammar order is cross-checked against three references:
+ *  - English File 4th ed. (Elementary / Pre-intermediate / Intermediate) contents;
+ *  - the CEFR grammar lists at test-english.com (A1, A2, B1);
+ *  - British Council LearnEnglish level pages.
+ * Where they disagree on a level (e.g. passive, second conditional, used to),
+ * the topic is placed at the later level so that earlier ones stay light.
+ * Vocabulary is biased towards everyday IT work.
+ *
  * A lesson appears as "available" once a file with the same id exists in ./lessons.
+ * Ids of written lessons must never change: flashcard progress is keyed by them.
  */
 export const levels: Level[] = [
   {
@@ -19,9 +27,9 @@ export const levels: Level[] = [
     code: "A0",
     title: "Старт",
     description:
-      "Фундамент: дієслово to be, артиклі, множина, присвійні слова, числа й час, there is / there are. Без цього не тримається жоден час.",
+      "Фундамент: дієслово to be, артиклі, множина, присвійні слова, числа й час, there is / there are, прикметники. Без цього не тримається жоден час.",
     outcome:
-      "Можеш представитися, описати людей і предмети, назвати час і домовитися про зустріч простими реченнями.",
+      "Можеш представитися, описати людей і предмети, назвати час і дату та домовитися про зустріч простими реченнями.",
     units: [
       {
         title: "Хто я, що це і де це",
@@ -46,6 +54,18 @@ export const levels: Level[] = [
             "There is a bug on the page",
             "There is / are, прийменники місця",
             "Сторінка сайту, інтерфейс",
+          ),
+          l(
+            "a0-07",
+            "A fast laptop",
+            "Прикметники: місце в реченні, very / really / quite",
+            "Описові прикметники, кольори",
+          ),
+          l(
+            "a0-08",
+            "On the fifth of May",
+            "Порядкові числівники, дати, місяці; Whose…?",
+            "Дати, дедлайни, дні народження",
           ),
         ],
       },
@@ -89,11 +109,16 @@ export const levels: Level[] = [
       {
         title: "Уміння, речі та кількість",
         lessons: [
-          l("a1-07", "I can fix it", "Can / can't: уміння та прохання", "Навички, дієслова дії"),
+          l(
+            "a1-07",
+            "I can fix it",
+            "Can / can't: уміння, можливість, прохання",
+            "Навички, дієслова дії",
+          ),
           l(
             "a1-08",
             "Send me the link",
-            "Об'єктні займенники me / him / them, наказовий спосіб",
+            "Об'єктні займенники me / him / them; наказовий спосіб, let's",
             "Інструкції, дії в інтерфейсі",
           ),
           l("a1-09", "I have two monitors", "Have / have got", "Техніка, акаунти, доступи"),
@@ -101,7 +126,7 @@ export const levels: Level[] = [
           l(
             "a1-11",
             "Some coffee, any questions",
-            "Злічувані й незлічувані, some / any",
+            "Злічувані й незлічувані, a / some / any",
             "Їжа, офіс, ресурси",
           ),
           l(
@@ -113,12 +138,12 @@ export const levels: Level[] = [
         ],
       },
       {
-        title: "Present Continuous: що відбувається зараз",
+        title: "Present Continuous і порівняння",
         lessons: [
           l(
             "a1-13",
             "I'm working on a bug",
-            "Present Continuous: ствердження",
+            "Present Continuous: ствердження, правопис -ing",
             "Стендап: поточні задачі",
           ),
           l(
@@ -127,31 +152,41 @@ export const levels: Level[] = [
             "Present Continuous: заперечення й запитання",
             "Онлайн-дзвінки",
           ),
-          l("a1-15", "I work vs I'm working", "Present Simple чи Continuous", "Слова-маркери часу"),
           l(
-            "a1-16",
-            "Go to the settings",
-            "Прийменники руху, the чи без артикля",
-            "Місто, навігація, маршрути",
+            "a1-15",
+            "I work vs I'm working",
+            "Present Simple чи Continuous; дієслова стану know, want, need",
+            "Слова-маркери часу",
           ),
           l(
-            "a1-17",
+            "a1-16",
             "I'd like a coffee",
-            "Would like, want, need + to",
+            "Would like, want, need + to: дієслово + інфінітив",
             "Кафе, замовлення, прохання",
           ),
           l(
-            "a1-18",
+            "a1-17",
             "It's faster and better",
-            "Вступ до порівнянь: -er, more, good → better",
+            "Порівняльний ступінь: -er, more, than; good → better",
             "Оцінка рішень",
+          ),
+          l(
+            "a1-18",
+            "The best tool for the job",
+            "Найвищий ступінь: the -est, the most",
+            "Вибір інструмента, місця, міста",
           ),
         ],
       },
       {
         title: "Минуле і плани",
         lessons: [
-          l("a1-19", "I was on a call", "Was / were", "Учора, минулий тиждень"),
+          l(
+            "a1-19",
+            "I was on a call",
+            "Was / were; there was / there were",
+            "Учора, минулий тиждень",
+          ),
           l(
             "a1-20",
             "I fixed the bug",
@@ -179,7 +214,7 @@ export const levels: Level[] = [
           l(
             "a1-24",
             "And, but, because, so",
-            "Сполучники; повторення рівня",
+            "Сполучники; базовий порядок слів; повторення рівня",
             "Коротке робоче повідомлення",
           ),
         ],
@@ -191,7 +226,7 @@ export const levels: Level[] = [
     code: "A2",
     title: "Елементарний",
     description:
-      "Розширюємо минуле й майбутнє, знайомимося з Present Perfect, модальними дієсловами, порівняннями та першим умовним.",
+      "Розширюємо минуле й майбутнє, знайомимося з Present Perfect, модальними дієсловами та першим умовним.",
     outcome:
       "Можеш брати участь у стендапі, описати досвід, порівняти варіанти, домовитися про плани та написати зв'язний лист на 5–8 речень.",
     units: [
@@ -210,26 +245,36 @@ export const levels: Level[] = [
             "Неправильні дієслова (наступні 40)",
             "Історія проєкту",
           ),
-          l("a2-03", "I was debugging when…", "Past Continuous", "Що сталося під час релізу"),
           l(
-            "a2-04",
+            "a2-03",
+            "Who wrote this?",
+            "Запитання до підмета; запитання з прийменником",
+            "Пошук автора й причини",
+          ),
+          l("a2-04", "I was debugging when…", "Past Continuous", "Що сталося під час релізу"),
+          l(
+            "a2-05",
             "While I was testing, it crashed",
             "Past Simple чи Past Continuous, when / while",
             "Розповідь про інцидент",
           ),
           l(
-            "a2-05",
-            "Faster than Webpack",
-            "Порівняльний ступінь, as … as",
+            "a2-06",
+            "As fast as, less than",
+            "Порівняння: as … as, less, прислівники; повторення ступенів",
             "Порівняння інструментів",
           ),
-          l("a2-06", "The best solution", "Найвищий ступінь", "Оцінка й вибір рішення"),
         ],
       },
       {
         title: "Майбутнє й обов'язки",
         lessons: [
-          l("a2-07", "I'll check it", "Will: рішення, обіцянки, прогнози", "Реакції на дзвінку"),
+          l(
+            "a2-07",
+            "I'll check it",
+            "Will / won't: рішення, обіцянки, прогнози; might",
+            "Реакції на дзвінку",
+          ),
           l("a2-08", "Will or going to?", "Will чи be going to", "Планування спринту"),
           l(
             "a2-09",
@@ -288,11 +333,16 @@ export const levels: Level[] = [
             "First Conditional, when / as soon as",
             "Плани на випадок проблем",
           ),
-          l("a2-21", "It works perfectly", "Прислівники способу дії", "Опис поведінки системи"),
+          l(
+            "a2-21",
+            "It works perfectly",
+            "Прислівники способу дії: slowly чи slow",
+            "Опис поведінки системи",
+          ),
           l(
             "a2-22",
             "The user who reported the bug",
-            "Означальні речення: who / which / that",
+            "Означальні речення: who / which / that / where",
             "Баг-репорти",
           ),
           l(
@@ -303,6 +353,18 @@ export const levels: Level[] = [
           ),
           l(
             "a2-24",
+            "Go to, through, into",
+            "Прийменники руху; to + інфінітив мети",
+            "Навігація в інтерфейсі, маршрути",
+          ),
+          l(
+            "a2-25",
+            "Do, make, get",
+            "Сталі сполучення з do / make / get",
+            "Щоденні дії на роботі",
+          ),
+          l(
+            "a2-26",
             "Set up, log in, roll back",
             "Базові фразові дієслова; повторення рівня",
             "Робочий email",
@@ -331,8 +393,18 @@ export const levels: Level[] = [
           ),
           l("b1-02", "Telling a story", "Past Simple / Continuous: оповідь", "Постмортем"),
           l("b1-03", "It had already failed", "Past Perfect", "Послідовність подій"),
-          l("b1-04", "We used to deploy manually", "Used to, would", "Як було раніше"),
-          l("b1-05", "I've been working on it", "Present Perfect Continuous", "Тривалі задачі"),
+          l(
+            "b1-04",
+            "We used to deploy manually",
+            "Used to; be used to / get used to",
+            "Як було раніше",
+          ),
+          l(
+            "b1-05",
+            "I've been working on it",
+            "Present Perfect Continuous; for / since / during",
+            "Тривалі задачі",
+          ),
           l(
             "b1-06",
             "I've fixed vs I've been fixing",
@@ -360,7 +432,7 @@ export const levels: Level[] = [
           l(
             "b1-10",
             "It might be a cache issue",
-            "Might / may / could / must: припущення",
+            "Might / may / could / must / can't: припущення",
             "Дебаг, гіпотези",
           ),
           l(
@@ -412,7 +484,7 @@ export const levels: Level[] = [
           l(
             "b1-22",
             "However, although, despite",
-            "Сполучні слова для аргументації",
+            "Сполучні слова: контраст, причина, мета",
             "Обґрунтування рішення",
           ),
           l(
@@ -423,6 +495,24 @@ export const levels: Level[] = [
           ),
           l(
             "b1-24",
+            "Depend on, good at, responsible for",
+            "Дієслово та прикметник + прийменник",
+            "Відповідальність, навички",
+          ),
+          l(
+            "b1-25",
+            "Confused or confusing?",
+            "Прикметники на -ed / -ing; so / such",
+            "Враження й оцінки",
+          ),
+          l(
+            "b1-26",
+            "Both, either, neither, myself",
+            "Both / either / neither / none; зворотні займенники",
+            "Вибір між варіантами",
+          ),
+          l(
+            "b1-27",
             "Writing it all down",
             "Повторення рівня; структура тексту",
             "Опис PR, технічний лист",

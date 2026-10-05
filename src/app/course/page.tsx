@@ -9,14 +9,15 @@ export default async function CoursePage() {
   await connection();
   const progress = getLessonProgress();
   const results = getTestResults();
+  const total = levels.reduce((n, lv) => n + lv.units.reduce((m, u) => m + u.lessons.length, 0), 0);
 
   return (
     <div className="space-y-12">
       <div>
         <h1 className="text-3xl font-semibold">Програма курсу</h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Чотири рівні, 78 уроків по 20–30 хвилин. Кожен урок: правило, вправи з перевіркою, слова,
-          читання, говоріння та слухання. Наприкінці рівня — тест.
+          Чотири рівні, {total} уроків по 20–30 хвилин. Кожен урок: правило, вправи з перевіркою,
+          слова, читання, говоріння та слухання. Наприкінці рівня — тест.
         </p>
       </div>
 
