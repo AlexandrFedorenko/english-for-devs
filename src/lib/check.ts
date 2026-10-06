@@ -37,8 +37,8 @@ const CONTRACTIONS: [RegExp, string][] = [
   [/\bi'm\b/g, "i am"],
   [/\blet's\b/g, "let us"],
   [/\b(he|she|it|that|what|where|who|how|there|here|when)'s\b/g, "$1 is"],
-  // "amn't" is not English, so it must not collapse into the valid "am not".
-  [/(?<!am)n't\b/g, " not"],
+  // "amn't" and "willn't" are not English, so they must not collapse into valid forms.
+  [/(?<!am|will)n't\b/g, " not"],
   [/'re\b/g, " are"],
   [/'ve\b/g, " have"],
   [/'ll\b/g, " will"],

@@ -20,12 +20,17 @@ import { a1_11 } from "./lessons/a1/a1-11";
 import { a1_12 } from "./lessons/a1/a1-12";
 import { a1Unit3 } from "./lessons/a1/unit3";
 import { a1Unit4 } from "./lessons/a1/unit4";
+import { a2Unit1 } from "./lessons/a2/unit1";
+import { a2Unit2 } from "./lessons/a2/unit2";
+import { a2Unit3 } from "./lessons/a2/unit3";
+import { a2Unit4 } from "./lessons/a2/unit4";
 import { levels } from "./levels";
 import { phrasePacks } from "./phrases";
 import { reference } from "./reference";
 import { tenseContrasts, tenses } from "./tenses";
 import { a0Test } from "./tests/a0";
 import { a1Test } from "./tests/a1";
+import { a2Test } from "./tests/a2";
 import type { Card, Lesson, LevelId, LevelTest } from "./types";
 import { wordPacks } from "./words";
 
@@ -36,8 +41,12 @@ const lessonList: Lesson[] = [
   ...[a1_07, a1_08, a1_09, a1_10, a1_11, a1_12],
   ...a1Unit3,
   ...a1Unit4,
+  ...a2Unit1,
+  ...a2Unit2,
+  ...a2Unit3,
+  ...a2Unit4,
 ];
-const testList: LevelTest[] = [a0Test, a1Test];
+const testList: LevelTest[] = [a0Test, a1Test, a2Test];
 
 export { levels, phrasePacks, reference, tenseContrasts, tenses, wordPacks };
 
