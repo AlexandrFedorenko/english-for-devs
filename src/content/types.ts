@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** CEFR-aligned level ids. A0 is a short "starter" level before A1. */
-export const levelIds = ["a0", "a1", "a2", "b1"] as const;
+export const levelIds = ["a0", "a1", "a2", "b1", "b2"] as const;
 export const LevelId = z.enum(levelIds);
 export type LevelId = z.infer<typeof LevelId>;
 
@@ -51,6 +51,35 @@ export const WordPackSchema = z.object({
   words: z.array(CardSchema).min(10),
 });
 export type WordPack = z.infer<typeof WordPackSchema>;
+
+/* --------------------------- Speaking practice ------------------------ */
+
+/** A stand-alone conversation scenario for ChatGPT voice mode, not tied to a lesson. */
+export const SpeakingTopicSchema = z.object({
+  id: z.string().regex(/^sp-[a-z0-9-]+$/),
+  level: LevelId,
+  category: z.string().min(1),
+  title: z.string().min(1),
+  /** What the scenario is, in one or two sentences. */
+  situation: z.string().min(1),
+  /** What exactly is practised. */
+  goals: z.array(z.string().min(1)).min(2).max(4),
+  usefulPhrases: z.array(z.object({ en: z.string().min(1), uk: z.string().min(1) })).min(5),
+  /** Ready-to-paste, fully self-contained prompt in English. */
+  prompt: z.string().min(1),
+  /** How to make the same scenario harder. */
+  followUps: z.array(z.string().min(1)).optional(),
+});
+export type SpeakingTopic = z.infer<typeof SpeakingTopicSchema>;
+
+/** A universal practice format: works with any topic the learner brings. */
+export const SpeakingModeSchema = z.object({
+  id: z.string().regex(/^mode-[a-z-]+$/),
+  title: z.string().min(1),
+  description: z.string().min(1),
+  prompt: z.string().min(1),
+});
+export type SpeakingMode = z.infer<typeof SpeakingModeSchema>;
 
 /* ------------------------------ Exercises ----------------------------- */
 

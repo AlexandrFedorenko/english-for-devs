@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Help English",
-  description: "Особистий курс англійської A0–B1 з ухилом в ІТ",
+  description: "Особистий курс англійської A0–B2 з ухилом в ІТ",
 };
 
 const nav = [
@@ -14,6 +14,7 @@ const nav = [
   { href: "/tenses", label: "Часи" },
   { href: "/words", label: "Слова" },
   { href: "/phrases", label: "Фрази" },
+  { href: "/speaking", label: "Розмова" },
   { href: "/reference", label: "Правила" },
 ];
 

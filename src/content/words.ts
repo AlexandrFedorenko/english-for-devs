@@ -1,6 +1,7 @@
 import type { Card, WordPack } from "./types";
 import { wordPacksA2 } from "./words-a2";
 import { wordPacksB1 } from "./words-b1";
+import { wordPacksB2 } from "./words-b2";
 
 export const w = (
   id: string,
@@ -1517,4 +1518,9 @@ const wordPacksA1: WordPack[] = [
   },
 ];
 
-export const wordPacks: WordPack[] = [...wordPacksA1, ...wordPacksA2, ...wordPacksB1];
+export const wordPacks: WordPack[] = [
+  ...wordPacksA1,
+  ...wordPacksA2,
+  ...wordPacksB1,
+  ...wordPacksB2,
+];

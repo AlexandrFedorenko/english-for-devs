@@ -30,14 +30,30 @@ import { b1Unit2b } from "./lessons/b1/unit2b";
 import { b1Unit3 } from "./lessons/b1/unit3";
 import { b1Unit4 } from "./lessons/b1/unit4";
 import { b1Unit4b } from "./lessons/b1/unit4b";
+import { b2Unit1 } from "./lessons/b2/unit1";
+import { b2Unit1b } from "./lessons/b2/unit1b";
+import { b2Unit2 } from "./lessons/b2/unit2";
+import { b2Unit2b } from "./lessons/b2/unit2b";
+import { b2Unit3 } from "./lessons/b2/unit3";
+import { b2Unit3b } from "./lessons/b2/unit3b";
+import { b2Unit4 } from "./lessons/b2/unit4";
+import { b2Unit4b } from "./lessons/b2/unit4b";
 import { levels } from "./levels";
 import { phrasePacks } from "./phrases";
 import { reference } from "./reference";
+import {
+  speakingCategories,
+  speakingGuide,
+  speakingLevels,
+  speakingModes,
+  speakingTopics,
+} from "./speaking";
 import { tenseContrasts, tenses } from "./tenses";
 import { a0Test } from "./tests/a0";
 import { a1Test } from "./tests/a1";
 import { a2Test } from "./tests/a2";
 import { b1Test } from "./tests/b1";
+import { b2Test } from "./tests/b2";
 import type { Card, Lesson, LevelId, LevelTest } from "./types";
 import { wordPacks } from "./words";
 
@@ -58,10 +74,19 @@ const lessonList: Lesson[] = [
   ...b1Unit3,
   ...b1Unit4,
   ...b1Unit4b,
+  ...b2Unit1,
+  ...b2Unit1b,
+  ...b2Unit2,
+  ...b2Unit2b,
+  ...b2Unit3,
+  ...b2Unit3b,
+  ...b2Unit4,
+  ...b2Unit4b,
 ];
-const testList: LevelTest[] = [a0Test, a1Test, a2Test, b1Test];
+const testList: LevelTest[] = [a0Test, a1Test, a2Test, b1Test, b2Test];
 
 export { levels, phrasePacks, reference, tenseContrasts, tenses, wordPacks };
+export { speakingCategories, speakingGuide, speakingLevels, speakingModes, speakingTopics };
 
 export const lessons: ReadonlyMap<string, Lesson> = new Map(lessonList.map((x) => [x.id, x]));
 export const tests: ReadonlyMap<LevelId, LevelTest> = new Map(testList.map((x) => [x.level, x]));

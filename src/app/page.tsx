@@ -71,13 +71,20 @@ export default async function Home() {
           )}
         </li>
 
-        <li className="card p-5">
-          <div className="eyebrow">3 · Жива практика</div>
-          <p className="text-lg font-semibold">Скажи вголос те, що вивчив</p>
-          <p className="text-sm text-muted">
-            На останньому кроці кожного уроку є готовий промпт для голосової розмови з ChatGPT. На
-            живому занятті чи мітингу спробуй ужити хоча б одну конструкцію з сьогоднішнього уроку.
-          </p>
+        <li className="card flex flex-wrap items-center justify-between gap-4 p-5">
+          <div className="max-w-xl">
+            <div className="eyebrow">3 · Жива практика</div>
+            <p className="text-lg font-semibold">Скажи вголос те, що вивчив</p>
+            <p className="text-sm text-muted">
+              На останньому кроці кожного уроку є готовий промпт для голосової розмови з ChatGPT. На
+              живому занятті чи мітингу спробуй ужити хоча б одну конструкцію з сьогоднішнього
+              уроку. Окремі сценарії для розмови — робота, співбесіди, клієнти, подорожі — зібрано в
+              розділі «Розмова».
+            </p>
+          </div>
+          <Link href="/speaking" className="btn">
+            Сценарії розмов
+          </Link>
         </li>
       </ol>
 

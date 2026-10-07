@@ -303,7 +303,7 @@ const b1_10: Lesson = {
       "My first hypothesis was wrong.",
       "Моя перша гіпотеза була хибною.",
       "Множина: hypotheses.",
-      "/haɪˈpɒθəsɪs/",
+      "haɪˈpɒθəsɪs",
     ),
     c10(
       "likely",
@@ -327,7 +327,7 @@ const b1_10: Lesson = {
       "The cause was not obvious at first.",
       "Причина спершу не була очевидною.",
       undefined,
-      "/ˈɒbviəs/",
+      "ˈɒbviəs",
     ),
     c10(
       "evidence",
@@ -1103,7 +1103,7 @@ const b1_12: Lesson = {
       "Please check your availability for next week.",
       "Будь ласка, перевір, коли ти вільний наступного тижня.",
       undefined,
-      "/əˌveɪləˈbɪləti/",
+      "əˌveɪləˈbɪləti",
     ),
     c12(
       "out-of-office",

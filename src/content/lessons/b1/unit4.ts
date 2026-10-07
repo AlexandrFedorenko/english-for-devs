@@ -285,7 +285,7 @@ const b1_19: Lesson = {
       "I advise you to make a backup first.",
       "Раджу тобі спочатку зробити резервну копію.",
       "Advise + кого + to do. Іменник — advice.",
-      "/ədˈvaɪz/",
+      "ədˈvaɪz",
     ),
     c19(
       "encourage",
@@ -302,7 +302,7 @@ const b1_19: Lesson = {
       "I can't persuade him to use TypeScript.",
       "Я не можу вмовити його використовувати TypeScript.",
       "Persuade + кого + to do.",
-      "/pəˈsweɪd/",
+      "pəˈsweɪd",
     ),
     c19(
       "go-on",
@@ -334,7 +334,7 @@ const b1_19: Lesson = {
       "A short walk is part of my daily routine.",
       "Коротка прогулянка — частина мого щоденного розпорядку.",
       undefined,
-      "/ruːˈtiːn/",
+      "ruːˈtiːn",
     ),
     c19(
       "stick-to",
@@ -736,7 +736,7 @@ const b1_20: Lesson = {
       "Never assume that the client has read the email.",
       "Ніколи не припускай, що клієнт прочитав лист.",
       undefined,
-      "/əˈsjuːm/",
+      "əˈsjuːm",
     ),
     c20(
       "underestimate",
@@ -752,7 +752,7 @@ const b1_20: Lesson = {
       "In hindsight, we needed more time.",
       "Озираючись назад, нам було потрібно більше часу.",
       undefined,
-      "/ɪn ˈhaɪndsaɪt/",
+      "ɪn ˈhaɪndsaɪt",
     ),
     c20(
       "prevent",
@@ -769,7 +769,7 @@ const b1_20: Lesson = {
       "Every decision has a consequence.",
       "Кожне рішення має наслідок.",
       undefined,
-      "/ˈkɒnsɪkwəns/",
+      "ˈkɒnsɪkwəns",
     ),
     c20("skip", "skip", "пропускати", "Don't skip the code review.", "Не пропускай код-рев'ю."),
     c20(
@@ -1118,7 +1118,7 @@ const b1_21: Lesson = {
       "Time is our main constraint.",
       "Час — наше головне обмеження.",
       "Budget / time constraints — бюджетні / часові обмеження.",
-      "/kənˈstreɪnt/",
+      "kənˈstreɪnt",
     ),
     c21(
       "if-only",
@@ -1164,7 +1164,7 @@ const b1_21: Lesson = {
       "We have to make a compromise.",
       "Нам доводиться йти на компроміс.",
       "Make / reach a compromise.",
-      "/ˈkɒmprəmaɪz/",
+      "ˈkɒmprəmaɪz",
     ),
     c21(
       "tight-deadline",
@@ -1549,7 +1549,7 @@ const b1_22: Lesson = {
       "Although it was late, we kept working.",
       "Хоча було пізно, ми працювали далі.",
       "Далі — підмет + дієслово. Без but у другій частині.",
-      "/ɔːlˈðəʊ/",
+      "ɔːlˈðəʊ",
     ),
     c22(
       "even-though",
@@ -1581,7 +1581,7 @@ const b1_22: Lesson = {
       "I prefer tea, whereas my wife drinks coffee.",
       "Я віддаю перевагу чаю, тоді як моя дружина п'є каву.",
       undefined,
-      "/ˌweərˈæz/",
+      "ˌweərˈæz",
     ),
     c22(
       "due-to",
@@ -1598,7 +1598,7 @@ const b1_22: Lesson = {
       "The plan is risky. Nevertheless, I think we should try.",
       "План ризикований. І все ж я вважаю, що варто спробувати.",
       "Як however: нове речення, після слова кома.",
-      "/ˌnevəðəˈles/",
+      "ˌnevəðəˈles",
     ),
     c22(
       "therefore",
@@ -1607,7 +1607,7 @@ const b1_22: Lesson = {
       "The tests failed. Therefore, we can't release today.",
       "Тести не пройшли. Отже, сьогодні ми не можемо випустити реліз.",
       "Формальніше за so.",
-      "/ˈðeəfɔː/",
+      "ˈðeəfɔː",
     ),
     c22(
       "downside",

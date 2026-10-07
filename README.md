@@ -1,6 +1,6 @@
 # Help English
 
-A personal, local-first English course for Ukrainian speakers (A0 → B1) with an IT bias.
+A personal, local-first English course for Ukrainian speakers (A0 → B2) with an IT bias.
 One place for the daily 20–30 minutes: a rule, exercises with instant checking, flashcards
 with spaced repetition, reading, a ready-made speaking prompt and listening links.
 
@@ -15,14 +15,15 @@ The interface and all explanations are in Ukrainian.
 | **Checking** | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes |
 | **AI tutor (optional)** | OpenRouter reviews free writing and explains a mistake in more detail |
 | **Flashcards** | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day) |
-| **Word packs** | Thematic vocabulary on top of lesson words (480 words: 200 for A1, 140 for A2, 140 for B1); a pack can be added to the flashcard deck |
+| **Word packs** | Thematic vocabulary on top of lesson words (620 words: 200 for A1 and 140 each for A2, B1 and B2); a pack can be added to the flashcard deck |
 | **Phrasebook** | Ready-made phrases by situation (stand-up, calls, code review, small talk); a pack can be added to the flashcard deck |
+| **Speaking practice** | 68 stand-alone role-play scenarios for ChatGPT voice mode (A1–B2: work, interviews, clients, travel, small talk) with useful phrases and a copy-ready prompt, plus six universal practice formats and a short how-to guide |
 | **Tenses** | One card per tense: forms, uses, markers, typical mistakes, contrast with Ukrainian, a short drill; plus "which of the two" tables |
 | **Reference** | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions |
 | **Level tests** | A final test per level with a pass mark and a list of lessons to repeat |
 
-Course map: 85 lessons across A0, A1, A2 and B1 (`src/content/levels.ts`).
-All 85 lessons are written, and each level ends with a final test: A0 (8 lessons), A1 (24), A2 (26), B1 (27).
+Course map: 109 lessons across A0, A1, A2, B1 and B2 (`src/content/levels.ts`).
+All 109 lessons are written, and each level ends with a final test: A0 (8 lessons), A1 (24), A2 (26), B1 (27), B2 (24).
 
 ## Run
 
@@ -57,12 +58,13 @@ Progress is stored in one SQLite file, `data/app.db` (git-ignored). Copy it to b
 src/
   content/            learning material as typed data (versioned in git)
     types.ts          Zod schemas: Lesson, Exercise, Card, LevelTest…
-    levels.ts         full course map A0–B1
+    levels.ts         full course map A0–B2
     lessons/<level>/  one file per lesson
     tests/            final test per level
     tenses.ts         tense guide and contrasts
     words.ts          thematic word packs
     phrases.ts        phrasebook packs
+    speaking.ts       speaking modes and guide; scenarios in speaking/<level>.ts
     reference.ts      "learn by heart" tables
     index.ts          registry + derived lookups
   lib/

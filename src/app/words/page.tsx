@@ -25,7 +25,7 @@ export default async function WordsPage() {
       </div>
 
       <nav className="card space-y-3 p-4" aria-label="Набори слів">
-        {(["a1", "a2", "b1"] as const).map((level) => (
+        {(["a1", "a2", "b1", "b2"] as const).map((level) => (
           <div key={level} className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
             <span className="eyebrow w-8 shrink-0">{level.toUpperCase()}</span>
             {wordPacks

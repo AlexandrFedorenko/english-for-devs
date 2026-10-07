@@ -8,6 +8,10 @@ import {
   lexicon,
   phrasePacks,
   reference,
+  speakingCategories,
+  speakingLevels,
+  speakingModes,
+  speakingTopics,
   tenseContrasts,
   tenses,
   tests,
@@ -19,6 +23,8 @@ import {
   LevelTestSchema,
   PhrasePackSchema,
   ReferenceSectionSchema,
+  SpeakingModeSchema,
+  SpeakingTopicSchema,
   TenseContrastSchema,
   TenseSchema,
   WordPackSchema,
@@ -127,6 +133,46 @@ describe("phrasebook", () => {
     for (const pack of phrasePacks) {
       PhrasePackSchema.parse(pack);
       for (const p of pack.phrases) expect(p.id.startsWith(`${pack.id}:`), p.id).toBe(true);
+    }
+  });
+});
+
+describe("speaking", () => {
+  it("has topics that match the schema with unique ids", () => {
+    speakingTopics.forEach((t) => SpeakingTopicSchema.parse(t));
+    expect(new Set(speakingTopics.map((t) => t.id)).size).toBe(speakingTopics.length);
+    expect(speakingTopics.length).toBeGreaterThanOrEqual(60);
+  });
+
+  it("covers every level and uses only known categories", () => {
+    for (const level of speakingLevels) {
+      expect(speakingTopics.filter((t) => t.level === level).length, level).toBeGreaterThanOrEqual(
+        10,
+      );
+    }
+    for (const t of speakingTopics) {
+      expect(speakingLevels, t.id).toContain(t.level);
+      expect(speakingCategories, t.id).toContain(t.category);
+      expect(t.id.startsWith(`sp-${t.level}-`), t.id).toBe(true);
+    }
+  });
+
+  it("has self-contained prompts: level label, feedback in Ukrainian, enough detail", () => {
+    for (const t of speakingTopics) {
+      expect(t.prompt.length, t.id).toBeGreaterThanOrEqual(400);
+      expect(t.prompt, t.id).toContain(`my level is ${t.level.toUpperCase()},`);
+      expect(t.prompt, t.id).toContain("feedback in Ukrainian");
+      expect(t.prompt, t.id).toContain("Start now with:");
+    }
+  });
+
+  it("has practice modes that match the schema with unique ids", () => {
+    speakingModes.forEach((m) => SpeakingModeSchema.parse(m));
+    expect(new Set(speakingModes.map((m) => m.id)).size).toBe(speakingModes.length);
+    expect(speakingModes.length).toBeGreaterThanOrEqual(5);
+    for (const m of speakingModes) {
+      expect(m.prompt.length, m.id).toBeGreaterThanOrEqual(400);
+      expect(m.prompt, m.id).toContain("in Ukrainian");
     }
   });
 });

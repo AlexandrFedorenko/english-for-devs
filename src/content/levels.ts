@@ -521,4 +521,169 @@ export const levels: Level[] = [
       },
     ],
   },
+  {
+    id: "b2",
+    code: "B2",
+    title: "Вище середнього",
+    description:
+      "Тонкощі часів, модальні дієслова в минулому, складні умовні, емфаза та інверсія. Мова для аргументації, переговорів і технічних текстів.",
+    outcome:
+      "Можеш захистити технічне рішення, дипломатично заперечити, провести співбесіду англійською й написати зв'язну пропозицію чи постмортем.",
+    units: [
+      {
+        title: "Часи: тонкощі",
+        lessons: [
+          l(
+            "b2-01",
+            "By the time we noticed…",
+            "Narrative tenses; Past Perfect Continuous",
+            "Розбір інциденту",
+          ),
+          l(
+            "b2-02",
+            "By Friday we will have shipped",
+            "Future Perfect і Future Perfect Continuous",
+            "Дедлайни, оцінки",
+          ),
+          l(
+            "b2-03",
+            "It was supposed to be easy",
+            "Future in the past; be about to / be due to / be supposed to",
+            "Плани, що змінилися",
+          ),
+          l(
+            "b2-04",
+            "It's the first time I've seen this",
+            "Present Perfect: тонкощі; порівняння з Past Simple",
+            "Досвід і новини",
+          ),
+          l("b2-05", "We would deploy by hand", "Would / used to / get used to", "Як було раніше"),
+          l(
+            "b2-06",
+            "Who broke the build?",
+            "Запитання: до підмета, непрямі, заперечні",
+            "Уточнення на мітингу",
+          ),
+        ],
+      },
+      {
+        title: "Модальні дієслова й умови",
+        lessons: [
+          l(
+            "b2-07",
+            "It must have been the cache",
+            "Must / might / can't have: припущення про минуле",
+            "Пошук причини",
+          ),
+          l(
+            "b2-08",
+            "We should have tested it",
+            "Should have / could have / needn't have / didn't need to",
+            "Ретроспектива",
+          ),
+          l("b2-09", "If I had learned it earlier…", "Mixed conditionals", "Кар'єра й рішення"),
+          l(
+            "b2-10",
+            "As long as the tests pass",
+            "Provided / as long as / in case / otherwise / even if",
+            "Умови й домовленості",
+          ),
+          l(
+            "b2-11",
+            "It's time we fixed this",
+            "Unreal past: it's time / would rather / I'd prefer",
+            "Побажання й пріоритети",
+          ),
+          l(
+            "b2-12",
+            "We're not supposed to push to main",
+            "Обов'язок і дозвіл: be allowed to / be supposed to / had better",
+            "Правила команди",
+          ),
+        ],
+      },
+      {
+        title: "Складні конструкції",
+        lessons: [
+          l(
+            "b2-13",
+            "We had the code audited",
+            "Have / get something done; it is said that…",
+            "Послуги й підрядники",
+          ),
+          l(
+            "b2-14",
+            "He suggested rewriting it",
+            "Дієслова передачі мови та їхні моделі",
+            "Підсумки зустрічі",
+          ),
+          l(
+            "b2-15",
+            "The tool with which we work",
+            "Підрядні речення: прийменники, which про все речення, what",
+            "Точний опис",
+          ),
+          l(
+            "b2-16",
+            "Having fixed the bug, we…",
+            "Дієприкметникові звороти",
+            "Стислий письмовий стиль",
+          ),
+          l(
+            "b2-17",
+            "What we need is time",
+            "Емфаза: cleft sentences, do / does / did",
+            "Наголос на головному",
+          ),
+          l(
+            "b2-18",
+            "Never have I seen such code",
+            "Інверсія після заперечних прислівників; інверсія в умовних",
+            "Формальний стиль",
+          ),
+        ],
+      },
+      {
+        title: "Вільність і стиль",
+        lessons: [
+          l(
+            "b2-19",
+            "I saw it crash",
+            "Дієслова сприйняття; складні форми герундія та інфінітива",
+            "Спостереження",
+          ),
+          l(
+            "b2-20",
+            "It seems to be working",
+            "Пом'якшення: seem / appear / tend to; обережні твердження",
+            "Дипломатична мова",
+          ),
+          l(
+            "b2-21",
+            "Far better, slightly slower",
+            "Порівняння: підсилення, the more… the more, as / like",
+            "Порівняння рішень",
+          ),
+          l(
+            "b2-22",
+            "Moreover, on the other hand",
+            "Дискурсивні маркери та зв'язність тексту",
+            "Аргументація",
+          ),
+          l(
+            "b2-23",
+            "Articles and quantifiers in depth",
+            "Артиклі: складні випадки; each / every / all / whole",
+            "Точність у деталях",
+          ),
+          l(
+            "b2-24",
+            "Making the case",
+            "Повторення рівня; структура пропозиції",
+            "Технічна пропозиція, співбесіда",
+          ),
+        ],
+      },
+    ],
+  },
 ];

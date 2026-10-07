@@ -95,6 +95,7 @@ const LEVEL_LABEL: Record<Lesson["level"], string> = {
   a1: "A1",
   a2: "A2",
   b1: "B1",
+  b2: "B2",
 };
 
 /**
@@ -113,7 +114,7 @@ export function tutorPrompt(o: {
   start: string;
 }): string {
   const pace =
-    o.level === "b1"
+    o.level === "b1" || o.level === "b2"
       ? "Speak at a natural but clear pace."
       : "Speak slowly, use short and simple sentences.";
   const rules = [
