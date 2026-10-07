@@ -1,3 +1,4 @@
+import { phrasePacksAi } from "./phrases-ai";
 import type { PhrasePack } from "./types";
 
 /**
@@ -5,7 +6,7 @@ import type { PhrasePack } from "./types";
  * Phrases are learned whole (not word by word), so they can be used on a call
  * long before the grammar behind them is covered in lessons.
  */
-export const phrasePacks: PhrasePack[] = [
+const corePhrasePacks: PhrasePack[] = [
   {
     id: "ph-survival",
     title: "Коли не розумію",
@@ -54,7 +55,7 @@ export const phrasePacks: PhrasePack[] = [
         id: "ph-survival:get-back",
         en: "Let me check and get back to you.",
         uk: "Я перевірю й повернуся з відповіддю.",
-        note: "Легальний спосіб не відповідати одразу.",
+        note: "Чесний спосіб не відповідати одразу.",
       },
       { id: "ph-survival:one-moment", en: "One moment, please.", uk: "Хвилинку, будь ласка." },
     ],
@@ -254,10 +255,10 @@ export const phrasePacks: PhrasePack[] = [
         id: "ph-time:asap",
         en: "I'll do it as soon as possible.",
         uk: "Зроблю якомога швидше.",
-        note: "ASAP у чаті. Усно звучить як вимога, тож обережно з клієнтами.",
+        note: "У чаті скорочують до ASAP. Коли просиш про щось інших, ASAP звучить як вимога, тож обережно з клієнтами.",
       },
       { id: "ph-time:no-rush", en: "No rush.", uk: "Не поспішайте." },
-      { id: "ph-time:take-time", en: "Take your time.", uk: "Не квапся, скільки треба." },
+      { id: "ph-time:take-time", en: "Take your time.", uk: "Не квапся, часу достатньо." },
     ],
   },
   {
@@ -357,10 +358,12 @@ export const phrasePacks: PhrasePack[] = [
         id: "ph-polite:my-bad",
         en: "Sorry, my bad.",
         uk: "Вибачте, моя помилка.",
-        note: "Розмовне. Нейтральніше: It's my mistake.",
+        note: "Розмовне. Нейтральніше: My mistake.",
       },
       { id: "ph-polite:no-worries", en: "No worries.", uk: "Нічого страшного." },
       { id: "ph-polite:well-done", en: "Well done!", uk: "Чудова робота!" },
     ],
   },
 ];
+
+export const phrasePacks: PhrasePack[] = [...corePhrasePacks, ...phrasePacksAi];

@@ -70,7 +70,7 @@ export const b1Test: LevelTest = {
       "t8",
       "b1-05",
       "I ___ on this bug since the morning. (work)",
-      ["have been working", "'ve been working"],
+      ["have been working", "'ve been working", "have worked", "'ve worked"],
       "Дія триває досі, важлива тривалість → Present Perfect Continuous.",
       [
         m(
@@ -86,7 +86,7 @@ export const b1Test: LevelTest = {
     tc(
       "t9",
       "b1-06",
-      "I ___ three pull requests today.",
+      "It's only noon, and I ___ three pull requests already.",
       ["have been reviewing", "have reviewed", "am reviewing"],
       1,
       "Кількість і результат → Present Perfect Simple.",
@@ -111,7 +111,7 @@ export const b1Test: LevelTest = {
       "t12",
       "b1-08",
       "If the token ___ , the user will see the login page. (expire)",
-      ["expires"],
+      ["expires", "has expired"],
       "First Conditional: if + Present Simple, will + V1.",
       [
         m("Після if не ставимо will.", "will expire", "'ll expire"),
@@ -199,7 +199,7 @@ export const b1Test: LevelTest = {
       "t21",
       "b1-13",
       "The data ___ in the browser. (store)",
-      ["is stored"],
+      ["is stored", "are stored"],
       "Passive Present Simple: is + V3.",
       [m("Дані не зберігають самі — їх зберігають: is stored.", "stores", "store", "is storing")],
       "store",
@@ -390,7 +390,7 @@ export const b1Test: LevelTest = {
       "t42",
       "b1-23",
       "It's a strange bug. I'll look ___ it tomorrow.",
-      ["for", "into", "up"],
+      ["out", "into", "up"],
       1,
       "Look into = розібратися, дослідити.",
     ),

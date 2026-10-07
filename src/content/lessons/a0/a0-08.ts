@@ -120,12 +120,12 @@ export const a0_08: Lesson = {
     {
       id: "e4",
       type: "choice",
-      prompt: "22 = ?",
+      prompt: "22nd = ?",
       options: ["twenty-two", "twenty-twoth", "twenty-second"],
       answer: 2,
       explain: "Порядковим стає лише останнє слово: twenty-second (22nd).",
       wrong: {
-        "0": "Twenty-two — кількісний числівник («двадцять два»). Для дати потрібен порядковий: twenty-second.",
+        "0": "Twenty-two — кількісний числівник («двадцять два»). 22nd — порядковий («двадцять другий»): twenty-second.",
       },
     },
     {
@@ -157,7 +157,7 @@ export const a0_08: Lesson = {
     {
       id: "e8",
       type: "gap",
-      prompt: "___ charger is this? — It's mine.",
+      prompt: "___ charger is this? — It's Olena's.",
       hint: "чий",
       answers: ["Whose"],
       explain: "Whose + іменник — «чий?».",
@@ -179,6 +179,7 @@ export const a0_08: Lesson = {
       type: "build",
       promptUk: "Чиє це завдання?",
       answer: "Whose task is this",
+      alt: ["Whose is this task"],
       extra: ["who", "are"],
       explain: "Whose + іменник + is this?",
     },
@@ -193,7 +194,7 @@ export const a0_08: Lesson = {
           match: ["My birthday is on June", "My birthday is at June"],
           why: "З місяцем без числа — in: **in** June.",
         },
-        { match: ["My birthday in June"], why: "Пропущено to be: My birthday **is** in August." },
+        { match: ["My birthday in June"], why: "Пропущено to be: My birthday **is** in June." },
       ],
     },
     {
@@ -209,6 +210,7 @@ export const a0_08: Lesson = {
         "The meeting is on 3rd June",
         "The meeting is on June 3rd",
         "The meeting is on the 3rd of June",
+        "The meeting is on June the 3rd",
       ],
       explain: "Дата → on. Британський варіант: on the third of June.",
       mistakes: [
@@ -234,7 +236,12 @@ export const a0_08: Lesson = {
       id: "e13",
       type: "translate",
       promptUk: "Чий це ноутбук?",
-      answers: ["Whose laptop is this", "Whose laptop is it", "Whose is this laptop"],
+      answers: [
+        "Whose laptop is this",
+        "Whose laptop is it",
+        "Whose is this laptop",
+        "Whose laptop is that",
+      ],
       explain: "Whose + laptop + is this?",
       mistakes: [
         {
@@ -305,8 +312,8 @@ export const a0_08: Lesson = {
       en: "January",
       uk: "січень",
       ipa: "ˈdʒænjuəri",
-      example: "The project starts in January.",
-      exampleUk: "Проєкт стартує в січні.",
+      example: "My holiday is in January.",
+      exampleUk: "Моя відпустка в січні.",
     },
     {
       id: "a0-08:february",
@@ -356,8 +363,8 @@ export const a0_08: Lesson = {
       en: "whose",
       uk: "чий",
       ipa: "huːz",
-      example: "I don't know whose laptop it is.",
-      exampleUk: "Я не знаю, чий це ноутбук.",
+      example: "And whose cup is this?",
+      exampleUk: "А чия це чашка?",
       note: "Не плутай із who's (who is). Звучать однаково.",
     },
     {
@@ -376,9 +383,11 @@ export const a0_08: Lesson = {
     glossary: [
       { en: "on holiday", uk: "у відпустці" },
       { en: "so", uk: "тому" },
+      { en: "please send her", uk: "будь ласка, надішліть їй" },
       { en: "two more things", uk: "ще дві речі" },
       { en: "office party", uk: "вечірка в офісі" },
       { en: "cup", uk: "чашка" },
+      { en: "kitchen", uk: "кухня" },
     ],
     questions: [
       {
@@ -410,7 +419,7 @@ export const a0_08: Lesson = {
   speaking: {
     topic: "Дати, дедлайни й дні народження",
     prompt:
-      'You are my English speaking partner. My level is beginner (A0–A1), my native language is Ukrainian. I am a frontend developer. Topic: dates, deadlines and birthdays. Grammar focus: ordinal numbers (first, second, third, fifth, twelfth, twenty-first…), months, saying dates (the fifth of May / May fifth), prepositions on + date, in + month / year, by + deadline; questions with "Whose…?".\n\nRules:\n1. Speak slowly, use very short and simple sentences.\n2. Ask me ONE question at a time: "What is the date today?", "When is your birthday?", "When is your next deadline?", "When is your next holiday?", "What month is it?".\n3. I must answer with a full sentence and say the date in words.\n4. Then dictate 5 dates to me, one by one. I repeat each date back to you.\n5. Then point at imaginary things and ask "Whose … is this?" three times; I answer with a name + \'s or my / his / her.\n6. If I say "in 5 May", "on May" (without a day), "the five of May" or mix up thirteenth / thirtieth, say the correct sentence, ask me to repeat it, then continue.\n7. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Hello! What is the date today?"',
+      'You are my English speaking partner. My level is beginner (A0–A1), my native language is Ukrainian. I am a full-stack developer. Topic: dates, deadlines and birthdays. Grammar focus: ordinal numbers (first, second, third, fifth, twelfth, twenty-first…), months, saying dates (the fifth of May / May fifth), prepositions on + date, in + month / year, by + deadline; questions with "Whose…?".\n\nRules:\n1. Speak slowly, use very short and simple sentences.\n2. Ask me ONE question at a time: "What is the date today?", "When is your birthday?", "When is your next deadline?", "When is your next holiday?", "What month is it?".\n3. I must answer with a full sentence and say the date in words.\n4. Then dictate 5 dates to me, one by one. I repeat each date back to you.\n5. Then point at imaginary things and ask "Whose … is this?" three times; I answer with a name + \'s or my / his / her.\n6. If I say "in 5 May", "on May" (without a day), "the five of May" or mix up thirteenth / thirtieth, say the correct sentence, ask me to repeat it, then continue.\n7. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Hello! What is the date today?"',
     phrases: [
       { en: "It's the fifth of October.", uk: "Сьогодні п'яте жовтня." },
       { en: "My birthday is on the tenth of May.", uk: "Мій день народження десятого травня." },

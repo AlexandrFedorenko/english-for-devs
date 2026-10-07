@@ -61,11 +61,11 @@ export const b2Speaking: SpeakingTopic[] = [
     ],
     phrases: [
       [
-        "If I had started earlier, I'd be a senior by now.",
-        "Якби я почав раніше, я вже був би сеньйором.",
+        "If I had started earlier, I'd be a tech lead by now.",
+        "Якби я почав раніше, я вже був би техлідом.",
       ],
       [
-        "I wish I had learned English at school properly.",
+        "I wish I had learned English properly at school.",
         "Шкода, що я не вивчив англійську як слід у школі.",
       ],
       [
@@ -96,14 +96,14 @@ export const b2Speaking: SpeakingTopic[] = [
   work("incident-call", {
     title: "Інцидент на продакшені: дзвінок",
     situation:
-      "Сайт клієнта лежить. Тебе покликали на екстрений дзвінок як відповідального за фронтенд: треба доповісти статус, координувати дії й тримати клієнта в курсі.",
+      "Сайт клієнта лежить. Тебе покликали на екстрений дзвінок як техліда з боку підрядника: треба доповісти статус, координувати дії й тримати клієнта в курсі.",
     goals: [
       "Коротко й чітко доповісти статус: що відомо, що робимо, коли наступне оновлення",
       "Розподілити дії: Could you…? I'll take…",
       "Обережно говорити про причину, не обіцяючи зайвого",
     ],
     phrases: [
-      ["Here's where we are right now.", "Ось де ми перебуваємо просто зараз."],
+      ["Here's where we are right now.", "Ось яка ситуація на цей момент."],
       ["The checkout has been down since 9:40.", "Оформлення замовлення не працює з 9:40."],
       [
         "We've rolled back the last release as a precaution.",
@@ -124,7 +124,7 @@ export const b2Speaking: SpeakingTopic[] = [
     ],
     role: "Diane, an incident manager on the client side who is under pressure from her own management",
     scenario:
-      "The client's online shop has been failing at checkout for forty minutes during a sales campaign. You opened an incident call. I am the frontend lead from the vendor; a backend developer and a DevOps engineer are also on the call but silent unless I address them.",
+      "The client's online shop has been failing at checkout for forty minutes during a sales campaign. You opened an incident call. I am the tech lead from the vendor; a backend developer and a DevOps engineer are also on the call but silent unless I address them.",
     steps: [
       "Ask for a status update and push for a cause and an ETA. Interrupt when I am too long or too vague.",
       "Introduce new information twice during the call (the rollback did not help; the payment provider reports an outage) and ask how it changes the plan.",
@@ -156,7 +156,7 @@ export const b2Speaking: SpeakingTopic[] = [
       ],
       [
         "It must have been triggered by the config update.",
-        "Мабуть, це спровокувало оновлення конфігурації.",
+        "Найімовірніше, це спровокувало оновлення конфігурації.",
       ],
       ["We should have had a rollback plan.", "Нам слід було мати план відкату."],
       ["The root cause was a missing timeout.", "Першопричиною був відсутній тайм-аут."],
@@ -182,7 +182,7 @@ export const b2Speaking: SpeakingTopic[] = [
   work("defend-decision", {
     title: "Захистити технічне рішення",
     situation:
-      "Ти пропонуєш архітектурне рішення для нового проєкту. Архітектор і техдиректор сумніваються й ставлять жорсткі запитання.",
+      "Ти пропонуєш архітектурне рішення для нового проєкту. Техдиректор сумнівається й ставить жорсткі запитання.",
     goals: [
       "Структуровано подати пропозицію: проблема → варіанти → вибір → ризики",
       "Порівняти альтернативи й назвати компроміси",
@@ -248,7 +248,7 @@ export const b2Speaking: SpeakingTopic[] = [
         "Unless we get another developer, Friday isn't realistic.",
         "Якщо не дадуть ще одного розробника, п'ятниця нереальна.",
       ],
-      ["What's the cost of delaying it by a week?", "Чого коштуватиме затримка на тиждень?"],
+      ["What's the cost of delaying it by a week?", "Скільки нам коштуватиме затримка на тиждень?"],
       [
         "I'd rather be honest now than miss the date later.",
         "Краще я буду чесним зараз, ніж зірву термін потім.",
@@ -360,7 +360,7 @@ export const b2Speaking: SpeakingTopic[] = [
   interview("system-design-light", {
     title: "System design (light)",
     situation:
-      "Технічна співбесіда: тебе просять спроєктувати нескладну систему з боку фронтенду й поміркувати вголос про компроміси.",
+      "Технічна співбесіда: тебе просять спроєктувати нескладну систему від інтерфейсу до даних і поміркувати вголос про компроміси.",
     goals: [
       "Спершу уточнити вимоги, а потім проєктувати",
       "Думати вголос: структуровано й із сигнальними фразами",
@@ -389,19 +389,19 @@ export const b2Speaking: SpeakingTopic[] = [
         "Якби трафік зріс удесятеро, я б додав CDN і кешування.",
       ],
     ],
-    role: "Sofia, a staff engineer who runs a light system design interview for a senior frontend position",
+    role: "Sofia, a staff engineer who runs a light system design interview for a senior full-stack position",
     scenario:
-      "You ask me to design the frontend architecture of a news website with a live-updating feed, article pages, search and user comments. You care about how I think and communicate, not about one correct answer.",
+      "You ask me to design a news website end to end (frontend, API and data storage) with a live-updating feed, article pages, search and user comments. You care about how I think and communicate, not about one correct answer.",
     steps: [
       "State the task in one sentence and wait: I should ask clarifying questions first. If I start designing immediately, ask 'What would you like to know before you start?'.",
-      "Guide me through the stages: requirements, rendering strategy (SSR, static, client), data fetching and caching, state, performance, failure cases.",
+      "Guide me through the stages: requirements, rendering strategy (SSR, static, client), API and data model, caching, performance, failure cases.",
       "Change one requirement in the middle (traffic grows tenfold, or the feed must update in real time) and ask how the design changes; at the end ask me to summarise the design in one minute.",
     ],
     focus:
       "thinking-aloud signposting (let me start with, moving on to, coming back to), trade-off language (at the cost of, in exchange for, whereas), hedging and probability (is likely to, tends to, I'd assume), conditionals for scaling scenarios, passive for data flow",
     start:
-      "For the next half hour I'd like you to design the frontend of a news website with a live feed. Where would you like to begin?",
-    followUps: ["Візьми іншу систему: інтернет-магазин, чат, дашборд з аналітикою."],
+      "For the next half hour I'd like you to design a news website with a live feed. Where would you like to begin?",
+    followUps: ["Візьми іншу систему: інтернет-магазин, чат, чат-бот підтримки на LLM із RAG."],
   }),
 
   interview("failure-conflict", {
@@ -424,7 +424,7 @@ export const b2Speaking: SpeakingTopic[] = [
       ],
       [
         "What I took away from it was the value of asking early.",
-        "Із цього я виніс цінність раннього запитання.",
+        "Із цього я виніс, як важливо питати вчасно.",
       ],
       ["We didn't see eye to eye on the approach.", "Ми не зійшлися в поглядах на підхід."],
       ["I tend to take on too much myself.", "Я схильний брати на себе забагато."],
@@ -469,7 +469,7 @@ export const b2Speaking: SpeakingTopic[] = [
     ],
     role: "Monica, a recruiter who is authorised to negotiate the offer within a limited budget",
     scenario:
-      "I passed all the interview rounds for a senior frontend position at a remote-first European company. You ask about my expectations, then make an offer about fifteen percent lower than what I ask, with some room in benefits.",
+      "I passed all the interview rounds for a senior full-stack position at a remote-first European company. You ask about my expectations, then make an offer about fifteen percent lower than what I ask, with some room in benefits.",
     steps: [
       "Ask for my salary expectations first and try to make me name a single number.",
       "Make a lower offer and explain it with internal salary bands. Reveal benefits (extra days off, equipment budget, a salary review in six months, a sign-on bonus) only if I ask about them.",
@@ -713,7 +713,7 @@ export const b2Speaking: SpeakingTopic[] = [
     ],
     role: "a skilled debate opponent and moderator at an internal tech meetup",
     scenario:
-      "The motion is: 'Within ten years AI will replace most frontend developers.' In round one I argue against the motion and you argue for it; in round two we swap sides.",
+      "The motion is: 'Within ten years AI will replace most software developers.' In round one I argue against the motion and you argue for it; in round two we swap sides.",
     steps: [
       "Explain the format in two sentences. In each round: I give an opening statement of about one minute, you give a counter-argument, I rebut, you ask one hard question.",
       "Argue seriously and point out logical gaps in my arguments; do not agree just to be nice.",
@@ -722,7 +722,7 @@ export const b2Speaking: SpeakingTopic[] = [
     focus:
       "argumentation and rebuttal (I'd argue that, that overlooks, it doesn't follow that, by the same logic), concession and contrast (admittedly, even so, whereas, nevertheless), speculation about the future (is bound to, is unlikely to, may well, Future Perfect), emphasis",
     start:
-      "Welcome to tonight's debate. The motion is: 'Within ten years AI will replace most frontend developers.' You are against. Your opening statement, please.",
+      "Welcome to tonight's debate. The motion is: 'Within ten years AI will replace most software developers.' You are against. Your opening statement, please.",
     followUps: [
       "Візьми іншу тезу: «Чотириденний робочий тиждень має стати нормою».",
       "Обмеж кожну свою репліку 45 секундами.",
@@ -739,7 +739,7 @@ export const b2Speaking: SpeakingTopic[] = [
       "Використовувати пом'якшення й підсилення доречно",
     ],
     phrases: [
-      ["Off the top of my head, I'd say yes.", "Якщо так, навскидку, я б сказав, що так."],
+      ["Off the top of my head, I'd say yes.", "Якщо не замислюючись, то я б сказав, що так."],
       [
         "It's not so much a question of money as of time.",
         "Це питання не стільки грошей, скільки часу.",

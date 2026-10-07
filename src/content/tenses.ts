@@ -80,11 +80,11 @@ export const tenses: Tense[] = [
       {
         id: "d2",
         type: "gap",
-        prompt: "___ your team use TypeScript?",
+        prompt: "___ your teammate use TypeScript?",
         answers: ["Does"],
-        explain: "Your team = it → Does.",
+        explain: "Your teammate = he / she → Does.",
         mistakes: [
-          { match: ["do"], why: "Team — однина (it) → Does." },
+          { match: ["do"], why: "Your teammate — це he / she → Does." },
           { match: ["is"], why: "Use — дієслово дії → Does." },
         ],
       },
@@ -102,14 +102,18 @@ export const tenses: Tense[] = [
       {
         id: "d4",
         type: "translate",
-        promptUk: "Вона пише тести.",
-        answers: ["She writes tests"],
-        explain: "She → writes.",
+        promptUk: "Вона пише тести щодня.",
+        answers: ["She writes tests every day", "Every day she writes tests"],
+        explain: "She → writes. Every day — звичка → Present Simple.",
         mistakes: [
-          { match: ["She write tests"], why: "З she потрібне -s: writes." },
+          { match: ["She write tests every day"], why: "З she потрібне -s: writes." },
           {
-            match: ["She is write tests", "She is writes tests"],
-            why: "Без is: She writes tests.",
+            match: ["She is write tests every day", "She is writes tests every day"],
+            why: "Без is: She writes tests every day.",
+          },
+          {
+            match: ["She is writing tests every day"],
+            why: "Every day — звичка, а не «саме зараз» → Present Simple: She writes.",
           },
         ],
       },
@@ -181,6 +185,7 @@ export const tenses: Tense[] = [
         id: "d2",
         type: "gap",
         prompt: "I ___ waiting for the review.",
+        hint: "Про цю мить, теперішній час.",
         answers: ["am", "'m"],
         explain: "I + am + waiting.",
         mistakes: [{ match: ["is", "are"], why: "З I вживається am." }],
@@ -197,7 +202,12 @@ export const tenses: Tense[] = [
         id: "d4",
         type: "translate",
         promptUk: "Що ти зараз робиш?",
-        answers: ["What are you doing now", "What are you doing", "What are you doing right now"],
+        answers: [
+          "What are you doing now",
+          "What are you doing",
+          "What are you doing right now",
+          "What are you doing at the moment",
+        ],
         explain: "What + are + you + doing.",
         mistakes: [
           {
@@ -261,17 +271,15 @@ export const tenses: Tense[] = [
         why: "Write — неправильне дієслово: write – wrote – written.",
       },
     ],
-    note: "Одна форма для всіх осіб: I worked, she worked, they worked. Українське розрізнення «робив / зробив» англійська тут не передає — обидва варіанти це Past Simple, якщо дія в минулому завершена.",
+    note: "Одна форма для всіх осіб: I worked, she worked, they worked. Українське розрізнення «робив / зробив» англійська тут не передає: I worked yesterday — «працював», I fixed it — «виправив». Обидва — Past Simple, якщо йдеться про закінчений час у минулому.",
     drill: [
       {
         id: "d1",
         type: "gap",
-        prompt: "We ___ the fix on Friday. (deploy)",
+        prompt: "We ___ the fix last Friday. (deploy)",
         answers: ["deployed"],
         explain: "Правильне дієслово: + ed.",
-        mistakes: [
-          { match: ["deploy", "deploys"], why: "On Friday (минулої) → минулий час: deployed." },
-        ],
+        mistakes: [{ match: ["deploy", "deploys"], why: "Last Friday → минулий час: deployed." }],
       },
       {
         id: "d2",
@@ -284,7 +292,7 @@ export const tenses: Tense[] = [
       {
         id: "d3",
         type: "gap",
-        prompt: "___ you see my message?",
+        prompt: "___ you see my message yesterday?",
         answers: ["Did"],
         explain: "Запитання в Past Simple починається з Did.",
         mistakes: [
@@ -300,6 +308,7 @@ export const tenses: Tense[] = [
           "I wrote the code yesterday",
           "I wrote code yesterday",
           "Yesterday I wrote the code",
+          "Yesterday I wrote code",
         ],
         explain: "Write → wrote. Час — у кінці.",
         mistakes: [
@@ -359,6 +368,7 @@ export const tenses: Tense[] = [
         id: "d1",
         type: "gap",
         prompt: "We ___ going to release it next week.",
+        hint: "План чинний зараз — теперішній час to be.",
         answers: ["are", "'re"],
         explain: "We + are + going to.",
         mistakes: [
@@ -526,6 +536,7 @@ export const tenses: Tense[] = [
         id: "d2",
         type: "gap",
         prompt: "I think it ___ take about two hours.",
+        hint: "Допоміжне дієслово майбутнього часу.",
         answers: ["will", "'ll"],
         explain: "Прогноз після I think → will.",
         mistakes: [{ match: ["is", "does"], why: "Про майбутнє з думкою I think → will take." }],
@@ -534,7 +545,7 @@ export const tenses: Tense[] = [
         id: "d3",
         type: "translate",
         promptUk: "Я не запізнюся.",
-        answers: ["I will not be late", "I won't be late"],
+        answers: ["I will not be late", "I won't be late", "I'm not going to be late"],
         explain: "«Запізнитися» = be late. Will not + be.",
         mistakes: [
           {
@@ -561,8 +572,8 @@ export const tenses: Tense[] = [
     uses: [
       {
         text: "Результат, який видно зараз",
-        en: "I've fixed the bug. (воно працює)",
-        uk: "Я виправив баг.",
+        en: "I've fixed the bug.",
+        uk: "Я виправив баг (тепер усе працює).",
       },
       {
         text: "Досвід у житті, без дати",
@@ -600,7 +611,7 @@ export const tenses: Tense[] = [
       {
         wrong: "Did you ever use Docker?",
         right: "Have you ever used Docker?",
-        why: "Про досвід без дати питають у Present Perfect.",
+        why: "Про досвід без дати питають у Present Perfect. В американській розмовній мові Did you ever…? трапляється, але стандарт — Have you ever…?",
       },
     ],
     note: "Українською цього часу немає, перекладається минулим («зробив») або теперішнім («працюю п'ять років»). Тест: чи можна додати «і ось результат» або «станом на зараз»? Так → Present Perfect. Є «вчора», «у 2020», «минулого тижня»? → Past Simple.",
@@ -703,7 +714,7 @@ export const tenses: Tense[] = [
       {
         id: "d2",
         type: "choice",
-        prompt: "I ___ four tickets today.",
+        prompt: "I ___ four tickets so far today.",
         options: ["have been closing", "have closed", "am closing"],
         answer: 1,
         explain: "Є кількість і результат → Present Perfect Simple.",
@@ -784,6 +795,313 @@ export const tenses: Tense[] = [
         options: ["had found", "found", "have found"],
         answer: 1,
         explain: "Події йдуть по порядку — досить Past Simple.",
+      },
+    ],
+  },
+
+  {
+    id: "future-continuous",
+    name: "Future Continuous",
+    nameUk: "Майбутній тривалий",
+    level: "b1",
+    lessons: ["b1-12"],
+    idea: "У певний момент майбутнього дія буде в процесі.",
+    forms: {
+      plus: "I will be working = I'll be working",
+      minus: "I won't be working",
+      question: "Will you be working?",
+    },
+    uses: [
+      {
+        text: "Процес у конкретний момент майбутнього",
+        en: "At ten tomorrow I'll be presenting the demo.",
+        uk: "Завтра о десятій я проводитиму демо.",
+      },
+      {
+        text: "Те, що відбудеться за звичним ходом справ",
+        en: "I'll be working from home on Friday.",
+        uk: "У п'ятницю я працюватиму з дому.",
+      },
+      {
+        text: "Ввічливе запитання про чужі плани",
+        en: "Will you be joining the call?",
+        uk: "Ви будете на дзвінку?",
+      },
+    ],
+    markers: [
+      "at ten tomorrow",
+      "this time tomorrow",
+      "this time next week",
+      "all day tomorrow",
+      "when you arrive",
+    ],
+    mistakes: [
+      {
+        wrong: "I will working tomorrow.",
+        right: "I will be working tomorrow.",
+        why: "Will + be + дієслово з -ing. Без be форма неповна.",
+      },
+      {
+        wrong: "I'll be knowing the answer tomorrow.",
+        right: "I'll know the answer tomorrow.",
+        why: "Дієслова стану не вживаються в Continuous — досить will know.",
+      },
+      {
+        wrong: "When you will call, I'll be working.",
+        right: "When you call, I'll be working.",
+        why: "Після when про майбутнє — теперішній час, will лише в головній частині.",
+      },
+    ],
+    note: "Українською це «буду працювати / працюватиму», але та сама форма перекладає і звичайне will work. Future Continuous обирай, коли важливо, що в названий момент дія вже триватиме: At five I'll be driving — «о п'ятій я буду за кермом».",
+    drill: [
+      {
+        id: "d1",
+        type: "choice",
+        prompt: "This time tomorrow we ___ the new version to the client.",
+        options: ["will show", "will be showing", "will be show"],
+        answer: 1,
+        explain: "This time tomorrow — процес у момент майбутнього → will be showing.",
+      },
+      {
+        id: "d2",
+        type: "gap",
+        prompt: "At 10 a.m. tomorrow I'll ___ interviewing a candidate.",
+        answers: ["be"],
+        explain: "Will + be + -ing.",
+        mistakes: [
+          { match: ["been"], why: "Після will — базова форма: be, а не been." },
+          { match: ["am"], why: "Після will to be не змінюється: will be." },
+        ],
+      },
+      {
+        id: "d3",
+        type: "choice",
+        prompt: "Ask me tomorrow. I ___ the answer by then.",
+        options: ["will be knowing", "will know", "will knowing"],
+        answer: 1,
+        explain: "Know — дієслово стану, тому простий will know, без Continuous.",
+      },
+    ],
+  },
+  {
+    id: "past-perfect-continuous",
+    name: "Past Perfect Continuous",
+    nameUk: "Передминулий тривалий",
+    level: "b2",
+    lessons: ["b2-01"],
+    idea: "Процес тривав якийсь час до моменту в минулому.",
+    forms: {
+      plus: "I had been working = I'd been working",
+      minus: "I hadn't been working",
+      question: "Had you been working? · How long had you been working?",
+    },
+    uses: [
+      {
+        text: "Процес, що тривав до іншої минулої події",
+        en: "We had been debugging for three hours when we found the cause.",
+        uk: "Ми дебажили вже три години, коли знайшли причину.",
+      },
+      {
+        text: "Причина стану в минулому",
+        en: "He was exhausted because he had been working all night.",
+        uk: "Він був виснажений, бо працював усю ніч.",
+      },
+    ],
+    markers: ["for", "since", "how long", "before", "by the time", "all day", "all night"],
+    mistakes: [
+      {
+        wrong: "We were debugging for three hours when we found the cause.",
+        right: "We had been debugging for three hours when we found the cause.",
+        why: "Тривалість (for three hours) до моменту в минулому → had been + -ing. Past Continuous показує лише тло, без «скільки вже».",
+      },
+      {
+        wrong: "I had been knowing him for years before we worked together.",
+        right: "I had known him for years before we worked together.",
+        why: "Дієслова стану — лише Past Perfect Simple.",
+      },
+      {
+        wrong: "By then I had been sending three emails.",
+        right: "By then I had sent three emails.",
+        why: "Результат із кількістю → Simple. Continuous — про процес і тривалість.",
+      },
+    ],
+    note: "Це Present Perfect Continuous, зсунутий у минуле: I've been waiting for an hour (на зараз) → I'd been waiting for an hour when he came (на той момент). Українською — звичайний минулий час недоконаного виду, часто зі словом «уже»: «я вже годину чекав».",
+    drill: [
+      {
+        id: "d1",
+        type: "choice",
+        prompt: "By the time we noticed, the service ___ errors for an hour.",
+        options: ["was throwing", "had been throwing", "has been throwing"],
+        answer: 1,
+        explain: "Тривалість до моменту в минулому → had been throwing.",
+      },
+      {
+        id: "d2",
+        type: "gap",
+        prompt: "How long had you ___ working there before you became a lead?",
+        answers: ["been"],
+        explain: "Had + been + -ing.",
+        mistakes: [{ match: ["be", "being"], why: "Після had — третя форма to be: been." }],
+      },
+      {
+        id: "d3",
+        type: "choice",
+        prompt: "When I joined the company, they ___ three products.",
+        options: ["had been releasing", "had released", "have released"],
+        answer: 1,
+        explain: "Є кількість і результат → Past Perfect Simple: had released.",
+      },
+    ],
+  },
+  {
+    id: "future-perfect",
+    name: "Future Perfect",
+    nameUk: "Майбутній доконаний",
+    level: "b2",
+    lessons: ["b2-02"],
+    idea: "До певного моменту в майбутньому це вже буде зроблено.",
+    forms: {
+      plus: "I will have finished = I'll have finished",
+      minus: "I won't have finished",
+      question: "Will you have finished?",
+    },
+    uses: [
+      {
+        text: "Дія завершиться до моменту в майбутньому",
+        en: "By Friday we'll have shipped the release.",
+        uk: "До п'ятниці ми вже випустимо реліз.",
+      },
+      {
+        text: "Підсумок «скільки буде на той момент»",
+        en: "By the end of the sprint I'll have closed ten tickets.",
+        uk: "До кінця спринту я закрию десять тікетів.",
+      },
+    ],
+    markers: [
+      "by Friday",
+      "by then",
+      "by the end of the sprint",
+      "by the time + Present Simple",
+      "in two weeks' time",
+    ],
+    mistakes: [
+      {
+        wrong: "By Friday we will have ship it.",
+        right: "By Friday we will have shipped it.",
+        why: "Will have + третя форма.",
+      },
+      {
+        wrong: "We'll have finished until Friday.",
+        right: "We'll have finished by Friday.",
+        why: "«До п'ятниці» як крайній термін — by. Until означає «аж до» (тривало весь час).",
+      },
+      {
+        wrong: "By the time you will arrive, we'll have finished.",
+        right: "By the time you arrive, we'll have finished.",
+        why: "Після by the time про майбутнє — теперішній час, без will.",
+      },
+    ],
+    note: "Українською окремої форми немає: це майбутній час доконаного виду зі словом «уже» — «до п'ятниці вже закінчимо». I'll finish it by Friday теж правильно; Future Perfect підкреслює, що на названий момент справу вже буде зроблено.",
+    drill: [
+      {
+        id: "d1",
+        type: "choice",
+        prompt: "Don't worry: by the time you get back, we ___ the migration.",
+        options: ["will have finish", "will have finished", "have finished"],
+        answer: 1,
+        explain: "До моменту в майбутньому вже буде зроблено → will have + третя форма.",
+      },
+      {
+        id: "d2",
+        type: "gap",
+        prompt: "By the end of the day I will ___ reviewed all the pull requests.",
+        answers: ["have"],
+        explain: "Will + have + третя форма.",
+        mistakes: [
+          { match: ["has"], why: "Після will — базова форма: have, а не has." },
+          {
+            match: ["be"],
+            why: "Will be reviewed — це пасив («мене перевірять»). Тут: will have reviewed.",
+          },
+        ],
+      },
+      {
+        id: "d3",
+        type: "choice",
+        prompt: "We'll have fixed it ___ Friday.",
+        options: ["until", "by", "to"],
+        answer: 1,
+        explain: "Крайній термін → by Friday.",
+      },
+    ],
+  },
+  {
+    id: "future-perfect-continuous",
+    name: "Future Perfect Continuous",
+    nameUk: "Майбутній доконано-тривалий",
+    level: "b2",
+    lessons: ["b2-02"],
+    idea: "На певний момент майбутнього процес триватиме вже стільки-то часу.",
+    forms: {
+      plus: "I will have been working = I'll have been working",
+      minus: "I won't have been working",
+      question: "Will you have been working? · How long will you have been working?",
+    },
+    uses: [
+      {
+        text: "Тривалість процесу станом на момент у майбутньому",
+        en: "By June I'll have been working here for six years.",
+        uk: "У червні буде вже шість років, як я тут працюю.",
+      },
+      {
+        text: "Те саме з by the time",
+        en: "By the time the release is out, we'll have been testing it for a month.",
+        uk: "Коли реліз вийде, ми тестуватимемо його вже місяць.",
+      },
+    ],
+    markers: ["by … for …", "by the time", "by then", "for", "how long"],
+    mistakes: [
+      {
+        wrong: "By June I will be working here for six years.",
+        right: "By June I will have been working here for six years.",
+        why: "Тривалість «уже стільки-то» на момент у майбутньому → will have been + -ing.",
+      },
+      {
+        wrong: "By May I'll have been knowing him for ten years.",
+        right: "By May I'll have known him for ten years.",
+        why: "Дієслова стану — лише Future Perfect Simple.",
+      },
+      {
+        wrong: "By Friday I'll have been writing ten tests.",
+        right: "By Friday I'll have written ten tests.",
+        why: "Результат із кількістю → Simple. Continuous — про тривалість.",
+      },
+    ],
+    note: "Рідкісний час: майже завжди з парою by … + for …. Українською — «буде вже … як» або «на той момент уже … (стільки часу)». Simple рахує зроблене (I'll have written ten tests), Continuous — час (I'll have been writing tests for a week).",
+    drill: [
+      {
+        id: "d1",
+        type: "choice",
+        prompt: "By the end of this year, she ___ the team for a decade.",
+        options: ["will be leading", "will have been leading", "will have been lead"],
+        answer: 1,
+        explain: "By … + for … → will have been leading.",
+      },
+      {
+        id: "d2",
+        type: "gap",
+        prompt: "By ten o'clock we'll have ___ waiting for two hours.",
+        answers: ["been"],
+        explain: "Will have + been + -ing.",
+        mistakes: [{ match: ["be", "being"], why: "Після have — третя форма to be: been." }],
+      },
+      {
+        id: "d3",
+        type: "choice",
+        prompt: "By Friday I ___ twenty tickets.",
+        options: ["will have been closing", "will have closed", "will have close"],
+        answer: 1,
+        explain: "Є кількість і результат → Future Perfect Simple.",
       },
     ],
   },

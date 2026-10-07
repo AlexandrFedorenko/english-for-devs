@@ -162,6 +162,11 @@ export const a1_06: Lesson = {
       promptUk: "Ми іноді працюємо в суботу.",
       answer: "We sometimes work on Saturday",
       extra: ["are", "in"],
+      alt: [
+        "Sometimes we work on Saturday",
+        "We work on Saturday sometimes",
+        "On Saturday we sometimes work",
+      ],
       explain: "Sometimes — перед дієсловом. День → on Saturday.",
     },
     {
@@ -179,7 +184,7 @@ export const a1_06: Lesson = {
       answer: "I don't usually work late",
       extra: ["am", "not"],
       explain: "У запереченні прислівник стоїть між don't і дієсловом.",
-      alt: ["I usually don't work late"],
+      alt: ["I usually don't work late", "Usually I don't work late"],
     },
     {
       id: "e11",
@@ -227,16 +232,12 @@ export const a1_06: Lesson = {
       id: "e13",
       type: "translate",
       promptUk: "Як часто у вас зустрічі?",
-      answers: ["How often do you have meetings"],
+      answers: ["How often do you have meetings", "How often are your meetings"],
       explain: "How often + do + you + have + meetings.",
       mistakes: [
         {
           match: ["How often you have meetings", "How often have you meetings"],
           why: "Потрібен помічник do: How often **do** you have meetings?",
-        },
-        {
-          match: ["How often are your meetings"],
-          why: "Можна й так, але тренуймо конструкцію з have: How often do you have meetings?",
         },
       ],
     },
@@ -291,7 +292,7 @@ export const a1_06: Lesson = {
       ipa: "ˈsʌmtaɪmz",
       example: "We sometimes work on Saturday.",
       exampleUk: "Іноді ми працюємо в суботу.",
-      note: "Єдиний із цих прислівників, що може стояти й на початку речення.",
+      note: "Може стояти й на початку речення: Sometimes we work on Saturday. Так само usually.",
     },
     {
       id: "a1-06:rarely",
@@ -407,7 +408,7 @@ export const a1_06: Lesson = {
   speaking: {
     topic: "Мої робочі звички",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: my work habits and how often I do things. Grammar focus: adverbs of frequency (always, usually, often, sometimes, rarely, never) and their position — before the main verb but after "to be"; expressions like once a week, twice a month; questions with "How often…?".\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE "How often…?" question at a time about work and free time (deploys, meetings, overtime, sport, reading, travel). I must answer with a full sentence.\n3. After 6 questions, switch: I ask you 5 "How often…?" questions.\n4. Watch the word order. If I say "I work always…", "I always am…" or use a double negative with never, say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about your habits. How often do you work from home?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: my work habits and how often I do things. Grammar focus: adverbs of frequency (always, usually, often, sometimes, rarely, never) and their position — before the main verb but after "to be"; expressions like once a week, twice a month; questions with "How often…?".\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE "How often…?" question at a time about work and free time (deploys, meetings, overtime, sport, reading, travel). I must answer with a full sentence.\n3. After 6 questions, switch: I ask you 5 "How often…?" questions.\n4. Watch the word order. If I say "I work always…", "I always am…" or use a double negative with never, say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about your habits. How often do you work from home?"',
     phrases: [
       { en: "I usually start at nine.", uk: "Зазвичай я починаю о дев'ятій." },
       { en: "I'm never late for calls.", uk: "Я ніколи не запізнююся на дзвінки." },

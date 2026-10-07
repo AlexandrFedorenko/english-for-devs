@@ -1,6 +1,6 @@
 import type { LevelTest } from "../types";
 
-/** Final test of the starter level: every grammar point of lessons 1–6, mixed. */
+/** Final test of the starter level: every grammar point of lessons 1–8, mixed. */
 export const a0Test: LevelTest = {
   level: "a0",
   passPercent: 80,
@@ -124,7 +124,7 @@ export const a0Test: LevelTest = {
       topic: "a0-03",
       type: "translate",
       promptUk: "Це мої навушники.",
-      answers: ["These are my headphones"],
+      answers: ["These are my headphones", "Those are my headphones", "They are my headphones"],
       explain: "Headphones — множина → These are.",
       mistakes: [
         {
@@ -160,7 +160,12 @@ export const a0Test: LevelTest = {
       topic: "a0-04",
       type: "translate",
       promptUk: "Це ноутбук Івана.",
-      answers: ["This is Ivan's laptop", "It is Ivan's laptop", "It's Ivan's laptop"],
+      answers: [
+        "This is Ivan's laptop",
+        "It is Ivan's laptop",
+        "It's Ivan's laptop",
+        "That is Ivan's laptop",
+      ],
       explain: "Власник + 's + річ: Ivan's laptop.",
       mistakes: [
         {
@@ -233,16 +238,16 @@ export const a0Test: LevelTest = {
       topic: "a0-06",
       type: "translate",
       promptUk: "У меню п'ять посилань.",
-      answers: ["There are five links in the menu", "There are 5 links in the menu"],
+      answers: [
+        "There are five links in the menu",
+        "There are 5 links in the menu",
+        "In the menu there are five links",
+      ],
       explain: "There are + кількість + місце в кінці.",
       mistakes: [
         {
-          match: [
-            "In the menu are five links",
-            "In the menu five links",
-            "In the menu there are five links",
-          ],
-          why: "Починай з There are, місце — у кінці: There are five links **in the menu**.",
+          match: ["In the menu are five links", "In the menu five links"],
+          why: "Потрібне there are. Починай з There are, місце — у кінці: There are five links **in the menu**.",
         },
         {
           match: ["There is five links in the menu"],
@@ -254,7 +259,7 @@ export const a0Test: LevelTest = {
       id: "t21",
       topic: "a0-07",
       type: "choice",
-      prompt: "We need two ___ laptops.",
+      prompt: "There are two ___ laptops on the desk.",
       options: ["news", "new", "a new"],
       answer: 1,
       explain: "Прикметник не має множини: new laptops.",
@@ -273,7 +278,12 @@ export const a0Test: LevelTest = {
       topic: "a0-07",
       type: "translate",
       promptUk: "Це корисний інструмент.",
-      answers: ["It is a useful tool", "It's a useful tool", "This is a useful tool"],
+      answers: [
+        "It is a useful tool",
+        "It's a useful tool",
+        "This is a useful tool",
+        "That is a useful tool",
+      ],
       explain: "A + useful + tool. Useful починається зі звуку [й] → a.",
       mistakes: [
         {

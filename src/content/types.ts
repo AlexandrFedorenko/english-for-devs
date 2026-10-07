@@ -34,7 +34,7 @@ export const PhraseSchema = z.object({
 export type Phrase = z.infer<typeof PhraseSchema>;
 
 export const PhrasePackSchema = z.object({
-  id: z.string().regex(/^ph-[a-z]+$/),
+  id: z.string().regex(/^ph-[a-z-]+$/),
   title: z.string(),
   situation: z.string(),
   phrases: z.array(PhraseSchema).min(5),

@@ -118,7 +118,7 @@ export const a1_08: Lesson = {
       id: "e5",
       type: "gap",
       prompt: "___ push to main on Friday! (заборона)",
-      answers: ["Don't", "Do not"],
+      answers: ["Don't", "Do not", "Never"],
       explain: "Заперечний наказ: Don't + дієслово.",
       mistakes: [
         { match: ["no", "not"], why: "Заборона будується з do: **Don't** push." },
@@ -155,7 +155,7 @@ export const a1_08: Lesson = {
       answer: "Send me the link please",
       extra: ["I", "to"],
       explain: "Send + кому (me) + що (the link).",
-      alt: ["Please send me the link"],
+      alt: ["Please send me the link", "Send the link to me please", "Please send the link to me"],
     },
     {
       id: "e9",
@@ -169,7 +169,7 @@ export const a1_08: Lesson = {
       id: "e10",
       type: "translate",
       promptUk: "Я працюю з ними.",
-      answers: ["I work with them"],
+      answers: ["I work with them", "I'm working with them"],
       explain: "Після прийменника with — them.",
       mistakes: [
         { match: ["I work with they"], why: "Після прийменника — об'єктна форма: with **them**." },
@@ -192,7 +192,13 @@ export const a1_08: Lesson = {
       id: "e12",
       type: "translate",
       promptUk: "Надішли це мені.",
-      answers: ["Send it to me"],
+      answers: [
+        "Send it to me",
+        "Send this to me",
+        "Send that to me",
+        "Send me this",
+        "Send me that",
+      ],
       explain: "Якщо «що» — це it, порядок лише один: send it to me.",
       mistakes: [
         {
@@ -287,7 +293,7 @@ export const a1_08: Lesson = {
       ipa: "tel",
       example: "Please tell them about the bug.",
       exampleUk: "Будь ласка, скажи їм про баг.",
-      note: "Tell завжди з особою: tell me, tell them. Say — без: say it.",
+      note: "Tell зазвичай з особою: tell me, tell them. Say — без: say it.",
     },
     {
       id: "a1-08:show",
@@ -346,7 +352,7 @@ export const a1_08: Lesson = {
       {
         id: "r2",
         type: "choice",
-        prompt: "What must you NOT do with the .env file?",
+        prompt: "What is the rule for the .env file?",
         options: ["Don't commit it.", "Don't copy it.", "Don't open it."],
         answer: 0,
         explain: "Don't commit this file!",
@@ -368,7 +374,7 @@ export const a1_08: Lesson = {
   speaking: {
     topic: "Даю інструкції й пропоную",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: giving simple instructions and making suggestions. Grammar focus: imperatives (Open…, Don\'t click…), Let\'s / Let\'s not, and object pronouns (me, him, her, it, us, them) after verbs and prepositions.\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Part 1: you are a new colleague. Ask me how to do simple things step by step ("How do I run the project?", "How do I create a pull request?", "How do I share my screen?"). I must answer with 3–4 imperative sentences.\n3. Part 2: say a short sentence about a person or thing ("Ivan has the keys.", "The files are ready.", "Olena is new."). I must answer with a sentence using the right object pronoun ("Ask him.", "Send them to me.", "Let\'s help her.").\n4. If I use a wrong pronoun ("ask he", "with they") or forget the object ("I fixed."), say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Hi! I\'m new here. How do I run the project on my laptop?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: giving simple instructions and making suggestions. Grammar focus: imperatives (Open…, Don\'t click…), Let\'s / Let\'s not, and object pronouns (me, him, her, it, us, them) after verbs and prepositions.\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Part 1: you are a new colleague. Ask me how to do simple things step by step ("How do I run the project?", "How do I create a pull request?", "How do I share my screen?"). I must answer with 3–4 imperative sentences.\n3. Part 2: say a short sentence about a person or thing ("Ivan has the keys.", "The files are ready.", "Olena is new."). I must answer with a sentence using the right object pronoun ("Ask him.", "Send them to me.", "Let\'s help her.").\n4. If I use a wrong pronoun ("ask he", "with they") or forget the object ("I fixed."), say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Hi! I\'m new here. How do I run the project on my laptop?"',
     phrases: [
       { en: "Send me the link, please.", uk: "Надішли мені посилання, будь ласка." },
       { en: "Ask him about it.", uk: "Спитай його про це." },

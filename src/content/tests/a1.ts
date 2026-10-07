@@ -18,7 +18,7 @@ export const a1Test: LevelTest = {
     tg(
       "t2",
       "a1-02",
-      "She ___ bugs very fast. (fix)",
+      "She is a good developer: she ___ bugs very fast. (fix)",
       ["fixes"],
       "She → fixes: після x додаємо -es.",
       [m("З she потрібне закінчення: fixes.", "fix"), m("Після x — -es: fixes.", "fixs")],
@@ -50,10 +50,15 @@ export const a1Test: LevelTest = {
         m("Work — дієслово дії: заперечення через do.", "It isn't work", "It not work"),
       ],
     ),
-    tg("t5", "a1-04", "___ your team use TypeScript?", ["Does"], "Your team = it → Does.", [
-      m("Team — однина → Does.", "do"),
-      m("Use — дієслово дії → Does.", "is"),
-    ]),
+    tg(
+      "t5",
+      "a1-04",
+      "___ your team use TypeScript now? (do)",
+      ["Does"],
+      "Your team = it → Does.",
+      [m("Team — однина → Does.", "do"), m("Use — дієслово дії → Does.", "is")],
+      "do",
+    ),
     tt(
       "t6",
       "a1-05",
@@ -108,7 +113,7 @@ export const a1Test: LevelTest = {
       "t11",
       "a1-08",
       "Надішли це мені.",
-      ["Send it to me"],
+      ["Send it to me", "Send this to me", "Send that to me"],
       "З it — лише порядок «що → to кому».",
       [m("З it: Send it **to** me.", "Send me it", "Send it me")],
     ),
@@ -235,7 +240,7 @@ export const a1Test: LevelTest = {
     tg(
       "t28",
       "a1-20",
-      "I ___ to call you. (try)",
+      "I ___ to call you yesterday. (try)",
       ["tried"],
       "Y → ied: tried.",
       [m("Приголосна + y → ied.", "tryed"), m("Потрібен минулий час: tried.", "try")],
@@ -253,7 +258,7 @@ export const a1Test: LevelTest = {
     tg(
       "t30",
       "a1-21",
-      "It ___ two hours. (take)",
+      "The fix ___ two hours yesterday. (take)",
       ["took"],
       "Take → took.",
       [m("Неправильне дієслово: took.", "taked", "taken", "take")],
@@ -271,7 +276,7 @@ export const a1Test: LevelTest = {
       "t32",
       "a1-22",
       "Ти бачив моє повідомлення?",
-      ["Did you see my message"],
+      ["Did you see my message", "Have you seen my message"],
       "Did + you + see.",
       [
         m("Після did — see.", "Did you saw my message"),

@@ -138,12 +138,13 @@ export const a1_07: Lesson = {
       answer: "We can't deploy today",
       extra: ["don't", "to"],
       explain: "We + can't + deploy.",
+      alt: ["Today we can't deploy"],
     },
     {
       id: "e9",
       type: "translate",
       promptUk: "Я можу це виправити.",
-      answers: ["I can fix it", "I can fix this"],
+      answers: ["I can fix it", "I can fix this", "I can fix that"],
       explain: "I + can + fix + it.",
       mistakes: [
         {
@@ -158,7 +159,14 @@ export const a1_07: Lesson = {
       id: "e10",
       type: "translate",
       promptUk: "Можна запитання?",
-      answers: ["Can I ask a question", "Could I ask a question", "May I ask a question"],
+      answers: [
+        "Can I ask a question",
+        "Could I ask a question",
+        "May I ask a question",
+        "Can I ask you a question",
+        "Could I ask you a question",
+        "May I ask you a question",
+      ],
       explain: "Can I…? — прохання дозволу. Ask a question — з артиклем.",
       mistakes: [
         { match: ["Can I ask question"], why: "Question — злічуваний в однині → **a** question." },
@@ -176,7 +184,7 @@ export const a1_07: Lesson = {
       id: "e11",
       type: "translate",
       promptUk: "Вона не вміє користуватися Figma.",
-      answers: ["She can't use Figma", "She cannot use Figma"],
+      answers: ["She can't use Figma", "She cannot use Figma", "She doesn't know how to use Figma"],
       explain: "She + can't + use. Без -s і без to.",
       mistakes: [
         {
@@ -356,7 +364,7 @@ export const a1_07: Lesson = {
   speaking: {
     topic: "Мої навички та прохання",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: my skills and polite requests. Grammar focus: can / can\'t for ability and possibility, questions with Can you…? / Can I…?, and polite requests with Could you…, please?\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Part 1 (skills): ask me ONE "Can you…?" question at a time about work skills and everyday skills. I answer with a short answer and one more sentence.\n3. Part 2 (requests): give me a situation in one sentence ("You can\'t hear your colleague.", "You need the link to the design.", "The client speaks too fast."). I must make a polite request with Can you / Could you.\n4. If I say "I can to…", "she cans…" or "Do you can…?", say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about your skills. Can you write tests?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: my skills and polite requests. Grammar focus: can / can\'t for ability and possibility, questions with Can you…? / Can I…?, and polite requests with Could you…, please?\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Part 1 (skills): ask me ONE "Can you…?" question at a time about work skills and everyday skills. I answer with a short answer and one more sentence.\n3. Part 2 (requests): give me a situation in one sentence ("You can\'t hear your colleague.", "You need the link to the design.", "The client speaks too fast."). I must make a polite request with Can you / Could you.\n4. If I say "I can to…", "she cans…" or "Do you can…?", say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about your skills. Can you write tests?"',
     phrases: [
       { en: "I can fix it.", uk: "Я можу це виправити." },
       { en: "Sorry, I can't hear you.", uk: "Вибач, я тебе не чую." },

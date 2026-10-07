@@ -174,6 +174,7 @@ const a2_19: Lesson = {
       "We managed to fix it before the release",
       ["fixing", "could"],
       "Manage + to — «вдалося».",
+      ["Before the release we managed to fix it"],
     ),
     translate(
       "e12",
@@ -200,6 +201,8 @@ const a2_19: Lesson = {
         "I suggest rescheduling the meeting",
         "I suggest we move the meeting",
         "I suggest that we move the meeting",
+        "I suggest we reschedule the meeting",
+        "I suggest that we reschedule the meeting",
       ],
       "Suggest + moving.",
       [
@@ -228,8 +231,8 @@ const a2_19: Lesson = {
       "decide-to",
       "decide to",
       "вирішити (зробити)",
-      "We need to decide to stop or continue.",
-      "Нам треба вирішити: зупинитися чи продовжувати.",
+      "The client can decide to stop the project.",
+      "Клієнт може вирішити зупинити проєкт.",
     ),
     c19(
       "hope",
@@ -304,7 +307,7 @@ const a2_19: Lesson = {
   ],
   reading: {
     title: "Why we rewrote the search",
-    text: "Last spring our search was slow, and users kept complaining. We tried to fix it three times, but it didn't help. So we decided to rewrite it.\n\nIvan suggested using a ready service. I didn't want to pay for it, but he managed to convince me: we couldn't afford to spend two months on our own solution.\n\nWe planned to finish in two weeks. We hoped to keep the old API, but we failed to do that: the new service needed different data. So we had to stop adding features and change the API first.\n\nIn the end it took a month. I learned to estimate more carefully. I also stopped promising dates before checking the documentation.\n\nThe new search is fast, and nobody misses the old one. I enjoy deleting old code.",
+    text: "Last spring our search was slow, and users kept complaining. We tried to fix it three times, but it didn't help. So we decided to rewrite it.\n\nIvan suggested using a ready-made service. I didn't want to pay for it, but he managed to convince me: we couldn't afford to spend two months on our own solution.\n\nWe planned to finish in two weeks. We hoped to keep the old API, but we failed to do that: the new service needed different data. So we had to stop adding features and change the API first.\n\nIn the end it took a month. I learned to estimate more carefully. I also stopped promising dates before checking the documentation.\n\nThe new search is fast, and nobody misses the old one. I enjoy deleting old code.",
     glossary: [
       { en: "complain", uk: "скаржитися" },
       { en: "convince", uk: "переконати" },
@@ -315,9 +318,9 @@ const a2_19: Lesson = {
       q(
         "r1",
         "What did Ivan suggest?",
-        ["fixing the old search again", "using a ready service", "hiring a new developer"],
+        ["fixing the old search again", "using a ready-made service", "hiring a new developer"],
         1,
-        "Ivan suggested using a ready service.",
+        "Ivan suggested using a ready-made service.",
       ),
       q(
         "r2",
@@ -475,7 +478,7 @@ const a2_20: Lesson = {
     gap(
       "e7",
       "Don't merge it ___ I review it. (доки не)",
-      ["until", "before", "unless"],
+      ["until", "till", "before", "unless"],
       "Until — доки не.",
       [m("«Доки не» — until.", "while", "when")],
     ),
@@ -493,13 +496,15 @@ const a2_20: Lesson = {
       "If the server crashes we will roll back the release",
       ["will crash", "would"],
       "If + Present Simple, will + дієслово.",
+      ["We will roll back the release if the server crashes"],
     ),
     build(
       "e10",
       "Я напишу тобі, щойно закінчу.",
       "I will text you as soon as I finish",
-      ["will finish", "when"],
+      ["will finish", "finished"],
       "As soon as + Present Simple.",
+      ["As soon as I finish I will text you"],
     ),
     translate(
       "e11",
@@ -528,6 +533,9 @@ const a2_20: Lesson = {
         "I'll call when I arrive",
         "I will call when I arrive",
         "I'll call you when I get there",
+        "I will call you when I get there",
+        "I'll call when I get there",
+        "I will call when I get there",
       ],
       "When + Present Simple.",
       [
@@ -614,7 +622,7 @@ const a2_20: Lesson = {
       "otherwise",
       "otherwise",
       "інакше",
-      "Test it first, otherwise we can break production.",
+      "Test it first, otherwise we might break production.",
       "Спершу протестуй, інакше можемо зламати продакшн.",
     ),
     c20(
@@ -845,6 +853,7 @@ const a2_21: Lesson = {
       "Unfortunately the server is not responding",
       ["unfortunate", "actual"],
       "Unfortunately — про все речення.",
+      ["The server is not responding unfortunately"],
     ),
     translate(
       "e11",
@@ -865,10 +874,16 @@ const a2_21: Lesson = {
         m("Everything — однина: works.", "Everything work well"),
       ],
     ),
-    translate("e12", "Він працює наполегливо.", ["He works hard"], "Work hard.", [
-      m("Hardly означає «ледве». Наполегливо — hard.", "He works hardly", "He hardly works"),
-      m("З he потрібне -s.", "He work hard"),
-    ]),
+    translate(
+      "e12",
+      "Він працює наполегливо.",
+      ["He works hard", "He is working hard"],
+      "Work hard.",
+      [
+        m("Hardly означає «ледве». Наполегливо — hard.", "He works hardly", "He hardly works"),
+        m("З he потрібне -s.", "He work hard"),
+      ],
+    ),
     translate(
       "e13",
       "Насправді це не баг.",
@@ -879,15 +894,11 @@ const a2_21: Lesson = {
         "In fact, it is not a bug",
         "Actually, this is not a bug",
         "It is not actually a bug",
+        "It is actually not a bug",
+        "This is not actually a bug",
       ],
       "Actually — «насправді».",
-      [
-        m(
-          "«Насправді» — actually, не really у цьому значенні й не actual.",
-          "Actual it is not a bug",
-          "Really it is not a bug",
-        ),
-      ],
+      [m("Actual — прикметник («фактичний»). «Насправді» — actually.", "Actual it is not a bug")],
     ),
     dictation(
       "e14",
@@ -1210,6 +1221,8 @@ const a2_22: Lesson = {
         "This is the bug I found yesterday",
         "It is the bug I found yesterday",
         "It's the bug I found yesterday",
+        "It is the bug that I found yesterday",
+        "It is the bug which I found yesterday",
       ],
       "The bug (that) I found.",
       [
@@ -1230,6 +1243,10 @@ const a2_22: Lesson = {
         "The person that I talked to doesn't know",
         "The person who I talked to doesn't know",
         "The person I talked with doesn't know",
+        "The person I spoke with doesn't know",
+        "The person that I spoke to doesn't know",
+        "The person who I spoke to doesn't know",
+        "The person I was talking to doesn't know",
       ],
       "Прийменник — у кінці: I talked to.",
       [
@@ -1557,6 +1574,7 @@ const a2_23: Lesson = {
         "I see nothing",
         "I do not see anything",
         "I cannot see anything",
+        "I can see nothing",
       ],
       "Don't see anything або see nothing.",
       [m("Подвійного заперечення не буває.", "I don't see nothing", "I can't see nothing")],
@@ -1811,7 +1829,7 @@ const a2_24: Lesson = {
       m("«Назад» — back.", "again", "behind"),
     ]),
     gap("e8", "Go ___ the bank and turn left. (повз)", ["past"], "Past — повз.", [
-      m("«Повз» — past. Passed — це дієслово.", "passed", "by"),
+      m("«Повз» — past. Passed — це дієслово.", "passed"),
     ]),
     gap("e9", "I opened the console ___ check the errors. (щоб)", ["to"], "Мета → to + дієслово.", [
       m("Мета з дієсловом — to, не for.", "for", "that"),
@@ -1820,7 +1838,7 @@ const a2_24: Lesson = {
       "e10",
       "Перетягни файл у цю папку.",
       "Drag the file into this folder",
-      ["in", "to"],
+      ["in", "on"],
       "Рух усередину → into.",
     ),
     translate(
@@ -1832,6 +1850,11 @@ const a2_24: Lesson = {
         "Go to Settings and click on Security",
         "Go to the settings and click on Security",
         "Go to the settings and press Security",
+        "Go to settings and press Security",
+        "Go into the settings and click Security",
+        "Go into settings and click Security",
+        "Go into the settings and click on Security",
+        "Go into settings and click on Security",
       ],
       "Go to + settings.",
       [
@@ -1848,7 +1871,7 @@ const a2_24: Lesson = {
       [
         "I use this tool to test APIs",
         "I use this tool to test the API",
-        "I use this tool to test API",
+        "I use this tool to test an API",
         "I use this tool for testing APIs",
         "I use this tool for testing the API",
       ],
@@ -2134,7 +2157,7 @@ const a2_25: Lesson = {
       "Get it — зрозуміти.",
     ),
     gap("e6", "___ sure the tests pass before you merge.", ["Make"], "Make sure — переконатися.", [
-      m("Стала фраза: make sure.", "do", "be"),
+      m("Стала фраза: make sure.", "do"),
     ]),
     gap("e7", "I always ___ my best. (do / make)", ["do"], "Do your best.", [
       m("Do your best — зі словом do.", "make"),
@@ -2174,9 +2197,11 @@ const a2_25: Lesson = {
         "Make sure that the file is saved",
         "Make sure you saved the file",
         "Make sure you have saved the file",
+        "Make sure the file has been saved",
+        "Make sure that the file has been saved",
       ],
       "Make sure…",
-      [m("Стала фраза: make sure.", "Do sure the file is saved", "Be sure the file is saved")],
+      [m("Стала фраза: make sure.", "Do sure the file is saved")],
     ),
     dictation(
       "e14",
@@ -2187,7 +2212,7 @@ const a2_25: Lesson = {
       "e15",
       "Напиши 7 речень про свій робочий день, у кожному — стале сполучення: одне з do, два з make, одне з take, одне з have і два з get.",
       40,
-      "In the morning I did a code review for Ivan. Then I made a call to the client and we made a decision about the blog. I took a short break at noon. We had a meeting after lunch. I got stuck with the search for an hour. Finally I got it and went home.",
+      "In the morning I did a code review for Ivan. Then I made a call to the client. We made a decision about the blog. I took a short break at noon. We had a meeting after lunch. I got stuck with the search for an hour. Finally I got it and went home.",
       "do — виконувати · make — створювати · get — отримати, стати, зрозуміти.",
     ),
   ],
@@ -2270,15 +2295,15 @@ const a2_25: Lesson = {
       ),
       q(
         "r2",
-        "Why did Alex and Ivan have a call?",
-        ["Ivan got angry about a suggestion.", "The client asked for it.", "Alex got stuck."],
+        "Why did the author and Ivan have a call?",
+        ["Ivan got angry about a suggestion.", "The client asked for it.", "The author got stuck."],
         0,
         "He got angry about one of them, so we had a call.",
       ),
       q(
         "r3",
         "Why didn't the form send data?",
-        ["The server was down.", "Ivan changed the API.", "Alex made a typo in the URL."],
+        ["The server was down.", "Ivan changed the API.", "The author made a typo in the URL."],
         2,
         "I made a typo in the URL.",
       ),
@@ -2462,8 +2487,9 @@ const a2_26: Lesson = {
       "e11",
       "Я повернуся до цього пізніше.",
       "I will come back to this later",
-      ["return", "on"],
+      ["came", "on"],
       "Come back to — повернутися до.",
+      ["Later I will come back to this"],
     ),
     translate(
       "e12",
@@ -2475,6 +2501,8 @@ const a2_26: Lesson = {
         "Turn the notifications off",
         "Switch off notifications",
         "Switch off the notifications",
+        "Switch notifications off",
+        "Switch the notifications off",
       ],
       "Turn off.",
       [
@@ -2492,6 +2520,7 @@ const a2_26: Lesson = {
         "We rolled back the release",
         "We rolled the release back",
         "We have rolled back the release",
+        "We have rolled the release back",
       ],
       "Roll back.",
       [m("Відкотити — roll **back**.", "We rolled down the release", "We returned the release")],
@@ -2551,8 +2580,8 @@ const a2_26: Lesson = {
       "look-for",
       "look for",
       "шукати",
-      "What are you looking for? I look for bugs.",
-      "Що ти шукаєш? Я шукаю баги.",
+      "I always look for bugs before a release.",
+      "Я завжди шукаю баги перед релізом.",
     ),
     c26(
       "run-out",

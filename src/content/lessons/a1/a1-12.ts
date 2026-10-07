@@ -145,6 +145,7 @@ export const a1_12: Lesson = {
       answer: "How many tasks are there in this sprint",
       extra: ["much", "is"],
       explain: "How many + tasks + are there…",
+      alt: ["How many tasks are in this sprint"],
     },
     {
       id: "e10",
@@ -163,6 +164,8 @@ export const a1_12: Lesson = {
         "How much does it cost",
         "How much is this",
         "How much does this cost",
+        "How much is that",
+        "How much does that cost",
       ],
       explain: "How much is it? або How much does it cost?",
       mistakes: [
@@ -181,7 +184,12 @@ export const a1_12: Lesson = {
       id: "e12",
       type: "translate",
       promptUk: "У мене багато роботи.",
-      answers: ["I have a lot of work", "I have lots of work", "I've got a lot of work"],
+      answers: [
+        "I have a lot of work",
+        "I have lots of work",
+        "I've got a lot of work",
+        "I've got lots of work",
+      ],
       explain: "Ствердження → a lot of. Work — незлічуване, без -s.",
       mistakes: [
         {
@@ -286,7 +294,7 @@ export const a1_12: Lesson = {
       ipa: "tʃiːp",
       example: "The hosting is cheap.",
       exampleUk: "Хостинг дешевий.",
-      note: "Може звучати зневажливо («дешевка»). Нейтрально: affordable, inexpensive.",
+      note: "Може звучати зневажливо («дешевий і неякісний»). Нейтрально: affordable, inexpensive.",
     },
     {
       id: "a1-12:hour",
@@ -336,7 +344,7 @@ export const a1_12: Lesson = {
   ],
   reading: {
     title: "Estimating a task",
-    text: "Marta: Alex, the client wants a new pricing page. How much time do you need?\nAlex: It depends. How many sections are there in the design?\nMarta: Five sections. There aren't many images, but there is a lot of text.\nAlex: How many pricing plans are there?\nMarta: Three. And there is a calculator.\nAlex: A calculator? That is a lot of work. How much time do we have?\nMarta: Not much. About a week.\nAlex: OK. I need about three days for the page and two days for the calculator. How much does the client pay for it?\nMarta: That is not your question, Alex.\nAlex: Fair. How many meetings do we have this week?\nMarta: Not many. Only two.\nAlex: Good. Then I have enough time.",
+    text: "Marta: Alex, the client wants a new pricing page. How much time do you need?\nAlex: It depends. How many sections are there in the design?\nMarta: Five sections. There aren't many images, but there is a lot of text.\nAlex: How many pricing plans are there?\nMarta: Three. And there is a calculator.\nAlex: A calculator? That is a lot of work. How much time do we have?\nMarta: Not much. About a week.\nAlex: OK. I need about three days for the page and two days for the calculator. How much does the client pay for it?\nMarta: That is not your problem, Alex.\nAlex: Fair. How many meetings do we have this week?\nMarta: Not many. Only two.\nAlex: Good. Then I have enough time.",
     glossary: [
       { en: "pricing page", uk: "сторінка з тарифами" },
       { en: "it depends", uk: "залежить від обставин" },
@@ -374,7 +382,7 @@ export const a1_12: Lesson = {
   speaking: {
     topic: "Оцінюю завдання й питаю «скільки»",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: estimating tasks, time and money. Grammar focus: How much…? (uncountable, price) and How many…? (countable plural); much / many in negatives and questions; a lot of in positive sentences.\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Part 1: ask me ONE question at a time with How much / How many about my work and life ("How many people are in your team?", "How much free time do you have?", "How many hours do you sleep?"). I answer with a full sentence.\n3. Part 2: role-play. You are my project manager and want a new page for the site. Describe it in one sentence only. I must ask you at least 6 questions with How much / How many before I give an estimate.\n4. If I say "how many time", "how much people", "much works" or "a lot work", say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about numbers. How many people are there in your team?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: estimating tasks, time and money. Grammar focus: How much…? (uncountable, price) and How many…? (countable plural); much / many in negatives and questions; a lot of in positive sentences.\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Part 1: ask me ONE question at a time with How much / How many about my work and life ("How many people are in your team?", "How much free time do you have?", "How many hours do you sleep?"). I answer with a full sentence.\n3. Part 2: role-play. You are my project manager and want a new page for the site. Describe it in one sentence only. I must ask you at least 6 questions with How much / How many before I give an estimate.\n4. If I say "how many time", "how much people", "much works" or "a lot work", say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about numbers. How many people are there in your team?"',
     phrases: [
       { en: "How much time do we have?", uk: "Скільки в нас часу?" },
       { en: "How many pages are there?", uk: "Скільки там сторінок?" },

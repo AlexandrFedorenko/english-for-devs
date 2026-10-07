@@ -178,7 +178,7 @@ export const a1_03: Lesson = {
     {
       id: "e11",
       type: "translate",
-      promptUk: "Це не працює.",
+      promptUk: "Це не працює. (взагалі, не лише зараз)",
       answers: ["It doesn't work", "It does not work", "This doesn't work", "This does not work"],
       explain: "It → doesn't + work.",
       mistakes: [
@@ -206,6 +206,9 @@ export const a1_03: Lesson = {
         "She does not have time",
         "She doesn't have the time",
         "She has no time",
+        "She doesn't have any time",
+        "She hasn't got time",
+        "She has not got time",
       ],
       explain: "«Не має» → doesn't have. Після doesn't — have, не has.",
       mistakes: [
@@ -384,7 +387,7 @@ export const a1_03: Lesson = {
   speaking: {
     topic: "Чого я не роблю і не використовую",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: tools and technologies we use and don\'t use; things I don\'t do. Grammar focus: Present Simple negatives (I don\'t…, he/she/it doesn\'t + base verb).\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Game "True or false": say a simple sentence about me or my work that is probably false ("You work on Sundays.", "Your team uses jQuery.", "Your manager writes code."). I must correct it with a negative sentence and then say a true sentence.\n3. Do 10 rounds. Mix sentences about me (I don\'t) and about other people or things (he / she / it doesn\'t).\n4. If I say "she don\'t", "he doesn\'t works" or "I am not know", say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s play. I say something about you, and you correct me. Ready? You work on Sundays."',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: tools and technologies we use and don\'t use; things I don\'t do. Grammar focus: Present Simple negatives (I don\'t…, he/she/it doesn\'t + base verb).\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Game "True or false": say a simple sentence about me or my work that is probably false ("You work on Sundays.", "Your team uses jQuery.", "Your manager writes code."). I must correct it with a negative sentence and then say a true sentence.\n3. Do 10 rounds. Mix sentences about me (I don\'t) and about other people or things (he / she / it doesn\'t).\n4. If I say "she don\'t", "he doesn\'t works" or "I am not know", say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s play. I say something about you, and you correct me. Ready? You work on Sundays."',
     phrases: [
       { en: "I don't know.", uk: "Я не знаю." },
       { en: "I don't understand.", uk: "Я не розумію." },

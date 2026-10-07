@@ -136,7 +136,8 @@ export const a0_06: Lesson = {
       type: "build",
       promptUk: "У формі чотири поля.",
       answer: "There are four fields in the form",
-      extra: ["is", "on"],
+      alt: ["In the form there are four fields"],
+      extra: ["is", "at"],
       explain: "Починаємо з there are, місце — у кінці. Усередині форми → in the form.",
     },
     {
@@ -158,17 +159,15 @@ export const a0_06: Lesson = {
         "There's a mistake on the page",
         "There is a bug on the page",
         "There's a bug on the page",
+        "On the page there is an error",
+        "On the page there is a mistake",
+        "On the page there is a bug",
       ],
       explain: "There is + an error + місце в кінці: on the page.",
       mistakes: [
         {
-          match: [
-            "On the page is an error",
-            "On the page is error",
-            "On the page there is an error",
-            "On the page error",
-          ],
-          why: "Англійське речення не починається з місця. Починай з There is, а місце став у кінець: There is an error **on the page**.",
+          match: ["On the page is an error", "On the page is error", "On the page error"],
+          why: "Місце не може замінити there is. Починай з There is, а місце найприродніше поставити в кінець: There is an error **on the page**.",
         },
         {
           match: ["There is error on the page", "There is a error on the page"],
@@ -192,6 +191,8 @@ export const a0_06: Lesson = {
         "There aren't any files in the folder",
         "There are not any files in the folder",
         "There are no files in the folder",
+        "In the folder there are no files",
+        "In the folder there aren't any files",
       ],
       explain: "Заперечення з множиною: There aren't any files / There are no files.",
       mistakes: [
@@ -208,12 +209,8 @@ export const a0_06: Lesson = {
           why: "Files — множина, тому there **aren't** / there **are** no.",
         },
         {
-          match: [
-            "In the folder no files",
-            "In the folder there are no files",
-            "In the folder aren't files",
-          ],
-          why: "Починай з There are, а місце став у кінець: There are no files **in the folder**.",
+          match: ["In the folder no files", "In the folder aren't files"],
+          why: "Потрібне there are. Починай з There are, а місце став у кінець: There are no files **in the folder**.",
         },
       ],
     },
@@ -381,7 +378,7 @@ export const a0_06: Lesson = {
   speaking: {
     topic: "Описую сторінку сайту",
     prompt:
-      'You are my English speaking partner. My level is beginner (A0–A1), my native language is Ukrainian. I am a frontend developer. Topic: describing a web page and my room. Grammar focus: there is / there are (positive, negative, questions) and prepositions of place (in, on, at the top / bottom, on the left / right, under, next to, between).\n\nRules:\n1. Speak slowly, use very short and simple sentences.\n2. Game 1: I describe the home page of a website I know, sentence by sentence. Ask me short questions: "Is there a menu?", "Where is the logo?", "Are there any images?".\n3. Game 2: you describe a simple page in 4 sentences, then ask me 4 questions about it to check my understanding.\n4. If I start a sentence with a place ("On the page is…") or mix up there is / there are / it is, say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Think about a website you know well. What is at the top of the home page?"',
+      'You are my English speaking partner. My level is beginner (A0–A1), my native language is Ukrainian. I am a full-stack developer. Topic: describing a web page and my room. Grammar focus: there is / there are (positive, negative, questions) and prepositions of place (in, on, at the top / bottom, on the left / right, under, next to, between).\n\nRules:\n1. Speak slowly, use very short and simple sentences.\n2. Game 1: I describe the home page of a website I know, sentence by sentence. Ask me short questions: "Is there a menu?", "Where is the logo?", "Are there any images?".\n3. Game 2: you describe a simple page in 4 sentences, then ask me 4 questions about it to check my understanding.\n4. If I start a sentence with a place ("On the page is…") or mix up there is / there are / it is, say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Think about a website you know well. What is at the top of the home page?"',
     phrases: [
       { en: "There is a logo at the top.", uk: "Угорі є логотип." },
       { en: "There are five links in the menu.", uk: "У меню п'ять посилань." },

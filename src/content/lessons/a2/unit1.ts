@@ -67,7 +67,7 @@ const a2_01: Lesson = {
       ["The estimate was wrong.", "Оцінка була неправильною."],
       ["We spent too much time on meetings.", "Ми витратили забагато часу на зустрічі."],
     ),
-    h("Used і spent"),
+    h("Spent і took"),
     p(
       "Два корисні дієслова для звітів: **spend – spent** (витрачати час чи гроші) — I spent two days **on** this bug; **take – took** (займати час) — It took two days. Підмет різний: витрачає людина, займає — справа.",
     ),
@@ -76,7 +76,7 @@ const a2_01: Lesson = {
     choice(
       "e1",
       "We ___ the release two weeks ago.",
-      ["shipped", "ship", "have shipped"],
+      ["shipped", "ship", "shipping"],
       0,
       "Two weeks ago — точний час у минулому → Past Simple.",
     ),
@@ -126,14 +126,15 @@ const a2_01: Lesson = {
       "go",
     ),
     gap("e8", "The meeting was three days ___.", ["ago"], "Проміжок + ago.", [
-      m("«Тому» — ago, після проміжку часу.", "before", "back"),
+      m("«Тому» — ago, після проміжку часу.", "before"),
     ]),
     build(
       "e9",
       "Минулого спринту ми завершили дванадцять завдань.",
       "Last sprint we finished twelve tasks",
-      ["the", "in"],
+      ["the", "at"],
       "Last sprint — без the і без прийменника.",
+      ["We finished twelve tasks last sprint"],
     ),
     build(
       "e10",
@@ -142,10 +143,16 @@ const a2_01: Lesson = {
       ["tested", "weren't"],
       "Why + didn't + we + test.",
     ),
-    translate("e11", "Це зайняло два дні.", ["It took two days"], "Take → took. It took + час.", [
-      m("Take → took.", "It taked two days", "It take two days"),
-      m("Про тривалість кажуть It took.", "It was two days", "It needed two days"),
-    ]),
+    translate(
+      "e11",
+      "Це зайняло два дні.",
+      ["It took two days", "That took two days", "This took two days"],
+      "Take → took. It took + час.",
+      [
+        m("Take → took.", "It taked two days", "It take two days"),
+        m("Про тривалість кажуть It took.", "It was two days", "It needed two days"),
+      ],
+    ),
     translate(
       "e12",
       "Я витратив багато часу на цей баг.",
@@ -351,11 +358,11 @@ const a2_02: Lesson = {
           "lose → lost, sleep → slept, mean → meant, deal → dealt, learn → learnt / learned",
         ],
         ["-ought / -aught", "catch → caught, teach → taught, fight → fought"],
-        ["-ew / -own", "grow → grew, fly → flew, throw → threw, draw → drew"],
-        ["-old / -ood", "sell → sold, hold → held, stand → stood, understand → understood"],
+        ["-ew", "grow → grew, fly → flew, throw → threw, draw → drew"],
+        ["-old / -ood", "sell → sold, stand → stood, understand → understood"],
         [
           "інші",
-          "hear → heard, pay → paid, fall → fell, wear → wore, eat → ate, wake → woke, hide → hid, shut → shut, hurt → hurt, let → let, cost → cost, hit → hit, lend → lent, become → became, show → showed",
+          "hold → held, hear → heard, pay → paid, fall → fell, wear → wore, eat → ate, wake → woke, hide → hid, shut → shut, hurt → hurt, let → let, cost → cost, hit → hit, lend → lent, become → became, show → showed",
         ],
       ],
     ),
@@ -447,7 +454,7 @@ const a2_02: Lesson = {
     ),
     gap(
       "e9",
-      "We ___ the client for the delay. (pay)",
+      "The client ___ the invoice on time. (pay)",
       ["paid"],
       "Pay → paid.",
       [m("Правопис: paid.", "payed")],
@@ -467,6 +474,7 @@ const a2_02: Lesson = {
       "She sold the company last year",
       ["selled", "in"],
       "Sell → sold.",
+      ["Last year she sold the company"],
     ),
     translate(
       "e12",
@@ -550,7 +558,7 @@ const a2_02: Lesson = {
     c02(
       "fell",
       "fell",
-      "упав (fall)",
+      "упав; знизився (fall)",
       "The number of errors fell.",
       "Кількість помилок зменшилася.",
       "Не плутай із felt (відчув).",
@@ -581,7 +589,7 @@ const a2_02: Lesson = {
   ],
   reading: {
     title: "How our company started",
-    text: "Our company began in 2019. Two friends, Marta and Pavlo, left a big outsourcing company and rented a small room with one window.\n\nIn the first year they had no clients. They built sites for friends and lost money every month. Pavlo taught himself design, because they couldn't pay a designer.\n\nIn 2020 everything changed. A shop from Poland wrote to them, and they won the project. The client paid on time, told his friends, and the team grew to six people.\n\nThen the hard part came. In 2022 the office had no electricity for weeks. They bought batteries, slept badly and worked from cafes. Two people left. But the company stood.\n\nToday we are fourteen people. Marta still says she understood business only after the first lost client.",
+    text: "Our company began in 2019. Two friends, Marta and Pavlo, left a big outsourcing company and rented a small room with one window.\n\nIn the first year they had no clients. They built sites for friends and lost money every month. Pavlo taught himself design, because they couldn't pay a designer.\n\nIn 2020 everything changed. A shop from Poland wrote to them, and they won the project. The client paid on time, told his friends, and the team grew to six people.\n\nThen the hard part came. In 2022 the office had no electricity for weeks. They bought batteries, slept badly and worked from cafes. Two people left. But the company still stood.\n\nToday we are fourteen people. Marta still says she understood business only after the first lost client.",
     glossary: [
       { en: "rent", uk: "орендувати" },
       { en: "taught himself", uk: "навчився сам" },
@@ -626,7 +634,7 @@ const a2_02: Lesson = {
       steps: [
         "Game: say a base verb, ONE at a time. I say the past form and a sentence about my work or life. Do 20 verbs from the list.",
         'Then ask me to tell the story of my project or career from the beginning. Ask "What happened next?" after each part.',
-        "Repeat at the end the verbs I got wrong.",
+        "At the end, repeat the verbs I got wrong.",
       ],
       watch:
         'regular endings on irregular verbs ("losed", "growed", "understanded", "payed", "teached") and mixing up fell / felt, lose / loose, teach / learn',
@@ -646,7 +654,7 @@ const a2_02: Lesson = {
       "listening/a2/missing-class",
       "Missing a class",
       "A2",
-      "Розповідь про пропущене заняття: вислуховуй неправильні дієслова.",
+      "Розповідь про пропущене заняття: вилови на слух неправильні дієслова.",
     ),
     elllo("A2", "Обери історію про минуле й запиши десять дієслів у минулому часі."),
   ],
@@ -740,7 +748,7 @@ const a2_03: Lesson = {
     ),
     gap(
       "e5",
-      "Who ___ the answer? (know)",
+      "Who ___ the answer? (know, теперішній час)",
       ["knows"],
       "Who як підмет у теперішньому часі → knows.",
       [
@@ -750,7 +758,7 @@ const a2_03: Lesson = {
       "know",
     ),
     gap("e6", "What are you waiting ___?", ["for"], "Wait for → прийменник у кінці.", [
-      m("Чекати на — wait **for**.", "on", "to"),
+      m("Чекати на — wait **for**.", "to"),
     ]),
     gap(
       "e7",
@@ -762,7 +770,7 @@ const a2_03: Lesson = {
     ),
     gap(
       "e8",
-      "Who did you work ___ on this project?",
+      "Who did you work ___ on this project? (з ким)",
       ["with"],
       "Work with somebody → with у кінці.",
       [m("Працювати з — work **with**.", "on", "for")],
@@ -801,12 +809,15 @@ const a2_03: Lesson = {
     translate(
       "e13",
       "Від чого це залежить?",
-      ["What does it depend on"],
+      ["What does it depend on", "What does this depend on", "What does that depend on"],
       "Depend on → on у кінці.",
       [
         m(
-          "Прийменник — у кінці, і це on.",
+          "Граматично можливо, але звучить дуже книжно. У живій мові прийменник іде в кінець: What does it depend on?",
           "On what does it depend",
+        ),
+        m(
+          "Прийменник — у кінці, і це on.",
           "From what does it depend",
           "What does it depend from",
           "What does it depend",
@@ -822,7 +833,7 @@ const a2_03: Lesson = {
       "e15",
       "Ти розслідуєш поломку на продакшні. Напиши 4 запитання до підмета (Who…? What…? Which…?) і 3 запитання з прийменником у кінці.",
       35,
-      "Who deployed the last version? What changed in the config? Which service failed first? Who noticed the problem? What does this error come from? Who did you talk to? What are we waiting for?",
+      "Who deployed the last version? What changed in the config? Which service failed first? Who noticed the problem? Where does this error come from? Who did you talk to? What are we waiting for?",
       "Питальне слово-підмет + дієслово. Або: питальне слово + помічник + … + прийменник.",
     ),
   ],
@@ -1042,9 +1053,9 @@ const a2_04: Lesson = {
     choice(
       "e1",
       "At ten yesterday I ___ a call with the client.",
-      ["had", "was having", "am having"],
+      ["were having", "was having", "am having"],
       1,
-      "Момент у минулому, дія тривала → was having.",
+      "Момент у минулому, дія тривала; I → was having.",
     ),
     choice(
       "e2",
@@ -1086,8 +1097,9 @@ const a2_04: Lesson = {
       "e8",
       "Я весь день писав тести.",
       "I was writing tests all day",
-      ["wrote", "were"],
+      ["write", "were"],
       "All day — процес → was writing.",
+      ["All day I was writing tests"],
     ),
     build(
       "e9",
@@ -1104,6 +1116,8 @@ const a2_04: Lesson = {
         "At five I was still working",
         "I was still working at 5",
         "At 5 I was still working",
+        "I was still working at five o'clock",
+        "At five o'clock I was still working",
       ],
       "Still стоїть після was.",
       [
@@ -1121,6 +1135,7 @@ const a2_04: Lesson = {
       [
         "The server wasn't responding",
         "The server was not responding",
+        "The server wasn't answering",
         "The server didn't respond",
         "The server did not respond",
       ],
@@ -1139,7 +1154,7 @@ const a2_04: Lesson = {
       "e13",
       "Згадай день важливого релізу або складний робочий день. Опиши, що відбувалося в один конкретний момент: 6 речень у Past Continuous про тебе та колег.",
       35,
-      "It was Friday, five o'clock. I was testing the payment page on my phone. Ivan was watching the logs. Marta was talking to the client on the phone. Olena was fixing an icon. Nobody was speaking in the chat, and my coffee was getting cold.",
+      "It was Friday, five o'clock. I was testing the payment page on my phone. Ivan was watching the logs. Marta was talking to the client on the phone. Olena was fixing an icon. Nobody was writing in the chat, and my coffee was getting cold.",
       "was / were + дієслово з -ing.",
     ),
   ],
@@ -1218,7 +1233,7 @@ const a2_04: Lesson = {
   ],
   reading: {
     title: "The night of the release",
-    text: "It was Thursday, eleven at night. We were releasing the new shop.\n\nEveryone was online. Ivan was running the scripts on the server. Marta was writing to the client: he wasn't sleeping either. Olena was checking every page on her phone. I was watching the error log and drinking my fourth coffee.\n\nIt was going well. The pages were loading fast, and the payments were working.\n\nSuddenly the log went red. Hundreds of errors. Nobody was touching anything at that moment. Ivan stopped the scripts. Marta stopped typing.\n\nThen Olena wrote in the chat: 'Sorry. I was testing the form and clicked Buy two hundred times. I wanted to see what happens.'\n\nWe were laughing for five minutes. Then we finished the release.",
+    text: "It was Thursday, eleven at night. We were releasing the new shop.\n\nEveryone was online. Ivan was running the scripts on the server. Marta was writing to the client: he wasn't sleeping either. Olena was checking every page on her phone. I was watching the error log and drinking my fourth coffee.\n\nIt was going well. The pages were loading fast, and the payments were working.\n\nSuddenly the log went red. Hundreds of errors. Nobody was touching anything at that moment. Ivan stopped the scripts. Marta stopped typing.\n\nThen Olena wrote in the chat: 'Sorry. I was testing the form and clicked Buy two hundred times. I wanted to see what happens.'\n\nWe laughed for five minutes. Then we finished the release.",
     glossary: [
       { en: "either", uk: "також (у запереченні)" },
       { en: "went red", uk: "почервонів" },
@@ -1403,7 +1418,7 @@ const a2_05: Lesson = {
     gap(
       "e7",
       "___ I was testing on mobile, I found two bugs.",
-      ["While", "When"],
+      ["While", "When", "As"],
       "Перед тривалою дією — while (або when).",
       [m("During вживається з іменником, а не з реченням.", "during")],
       "сполучник",
@@ -1423,8 +1438,9 @@ const a2_05: Lesson = {
       "e9",
       "Поки я писав листа, сервер знову впав.",
       "While I was writing the email the server crashed again",
-      ["wrote", "was crashing"],
+      ["write", "was crashing"],
       "While + was writing; подія — crashed.",
+      ["The server crashed again while I was writing the email"],
     ),
     build(
       "e10",
@@ -1432,6 +1448,11 @@ const a2_05: Lesson = {
       "As soon as I saw the error I rolled back the release",
       ["was seeing", "while"],
       "Дві послідовні події → обидві Simple.",
+      [
+        "As soon as I saw the error I rolled the release back",
+        "I rolled back the release as soon as I saw the error",
+        "I rolled the release back as soon as I saw the error",
+      ],
     ),
     translate(
       "e11",
@@ -1454,6 +1475,8 @@ const a2_05: Lesson = {
         "When the server crashed, we restarted it",
         "When the server went down, we restarted it",
         "We restarted the server when it crashed",
+        "We restarted the server when it went down",
+        "We restarted it when the server crashed",
       ],
       "Послідовні події → обидві Past Simple.",
       [
@@ -1750,12 +1773,12 @@ const a2_06: Lesson = {
       "e9",
       "Цей фреймворк не такий популярний, як React.",
       "This framework is not as popular as React",
-      ["than", "more"],
+      ["than", "most"],
       "Not as popular as.",
     ),
     build(
       "e10",
-      "Стара версія працювала стабільніше.",
+      "Стара версія працювала надійніше.",
       "The old version worked more reliably",
       ["reliabler", "most"],
       "Прислівник на -ly → more reliably.",
@@ -1763,7 +1786,11 @@ const a2_06: Lesson = {
     translate(
       "e11",
       "Мій ноутбук такий самий швидкий, як твій.",
-      ["My laptop is as fast as yours", "My laptop is as fast as your laptop"],
+      [
+        "My laptop is as fast as yours",
+        "My laptop is as fast as your laptop",
+        "My laptop is just as fast as yours",
+      ],
       "As fast as.",
       [
         m("Усередині as … as — звичайна форма.", "My laptop is as faster as yours"),
@@ -1784,6 +1811,9 @@ const a2_06: Lesson = {
         "It is not as hard as I thought",
         "It's not as hard as I thought",
         "It isn't as hard as I thought",
+        "It is not so difficult as I thought",
+        "It is not as complicated as I thought",
+        "This is not as difficult as I thought",
       ],
       "Not as difficult as.",
       [
@@ -1803,7 +1833,7 @@ const a2_06: Lesson = {
       "e14",
       "Порівняй два інструменти, сервіси чи підходи докладно: 6 речень. Використай as … as, not as … as, less, порівняння прислівників і один підсилювач (much, slightly, twice as).",
       40,
-      "Tailwind is not as easy to learn as plain CSS, but I write styles much faster with it. The final file is less heavy. The team works more consistently, because everyone uses the same classes. Plain CSS is as powerful as Tailwind, but it is less convenient in a big project. For a small page it works just as well.",
+      "Tailwind is not as easy to learn as plain CSS, but I write styles much faster with it. The final file is much smaller. The team works more consistently, because everyone uses the same classes. Plain CSS is as powerful as Tailwind, but it is less convenient in a big project. For a small page it works just as well.",
       "as + звичайна форма + as · less · more + прислівник на -ly.",
     ),
   ],
@@ -1893,7 +1923,7 @@ const a2_06: Lesson = {
         [
           "It is too expensive.",
           "It is not as reliable as the others.",
-          "The servers are too far.",
+          "The servers are too far away.",
         ],
         1,
         "It is not as reliable as the others.",

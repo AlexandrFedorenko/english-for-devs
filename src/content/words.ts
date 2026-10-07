@@ -1,6 +1,7 @@
 import type { Card, WordPack } from "./types";
 import { wordPacksA2 } from "./words-a2";
 import { wordPacksB1 } from "./words-b1";
+import { wordPacksAi } from "./words-ai";
 import { wordPacksB2 } from "./words-b2";
 
 export const w = (
@@ -139,7 +140,7 @@ const wordPacksA1: WordPack[] = [
         "ставати",
         "I want to become a team lead.",
         "Я хочу стати тімлідом.",
-        "Хибний друг: не «отримати». Отримати — get.",
+        "Become + іменник або прикметник: become a developer, become better.",
       ),
       w(
         "w-verbs-core:change",
@@ -713,7 +714,7 @@ const wordPacksA1: WordPack[] = [
         "neighbour",
         "сусід",
         "My neighbour is very loud.",
-        "Мій сусід дуже гучний.",
+        "Мій сусід дуже галасливий.",
         "Американський правопис: neighbor.",
       ),
       w(
@@ -722,7 +723,7 @@ const wordPacksA1: WordPack[] = [
         "власник",
         "Who is the owner of this task?",
         "Хто відповідальний за це завдання?",
-        "Product owner — власник продукту.",
+        "Про завдання — «відповідальний». Product owner — власник продукту.",
       ),
       w(
         "w-people:author",
@@ -887,7 +888,7 @@ const wordPacksA1: WordPack[] = [
         "width",
         "ширина",
         "The width of the block is 300 pixels.",
-        "Ширина блока — 300 пікселів.",
+        "Ширина блоку — 300 пікселів.",
         "Від wide (широкий).",
       ),
       w(
@@ -1182,8 +1183,8 @@ const wordPacksA1: WordPack[] = [
         "w-job:progress",
         "progress",
         "прогрес, поступ",
-        "We make good progress.",
-        "Ми добре просуваємося.",
+        "We make good progress every week.",
+        "Щотижня ми добре просуваємося.",
         "Незлічуване: без a. Make progress.",
       ),
       w(
@@ -1410,7 +1411,7 @@ const wordPacksA1: WordPack[] = [
         "дуже",
         "It is very important.",
         "Це дуже важливо.",
-        "Тільки з прикметниками. З дієсловами — a lot: I like it a lot.",
+        "З прикметниками й прислівниками. З дієсловами — a lot: I like it a lot.",
       ),
       w(
         "w-small-words:really",
@@ -1426,7 +1427,7 @@ const wordPacksA1: WordPack[] = [
         "можливо",
         "Maybe we can do it tomorrow.",
         "Можливо, ми зробимо це завтра.",
-        "Стоїть на початку речення.",
+        "Зазвичай стоїть на початку речення.",
       ),
       w(
         "w-small-words:again",
@@ -1523,4 +1524,5 @@ export const wordPacks: WordPack[] = [
   ...wordPacksA2,
   ...wordPacksB1,
   ...wordPacksB2,
+  ...wordPacksAi,
 ];

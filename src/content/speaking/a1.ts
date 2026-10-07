@@ -19,7 +19,7 @@ export const a1Speaking: SpeakingTopic[] = [
     phrases: [
       ["Nice to meet you.", "Приємно познайомитися."],
       ["I'm from Ukraine. I live in Kyiv.", "Я з України. Я живу в Києві."],
-      ["I'm a frontend developer.", "Я фронтенд-розробник."],
+      ["I'm a software developer.", "Я розробник програмного забезпечення."],
       ["What do you do?", "Чим ти займаєшся?"],
       ["And you? Where are you from?", "А ти? Звідки ти?"],
       ["Sorry, can you say that again?", "Перепрошую, можеш повторити?"],
@@ -28,7 +28,7 @@ export const a1Speaking: SpeakingTopic[] = [
     scenario:
       "We meet for the first time and get to know each other: names, countries, cities, jobs, languages.",
     steps: [
-      "Ask me about my name, country, city, job, the languages I speak and how old my career is. Give a short answer about yourself after each of my answers.",
+      "Ask me about my name, country, city, job, the languages I speak and the company I work for. Give a short answer about yourself after each of my answers.",
       "After about five questions, tell me it is my turn and let me ask you five questions. If my question has wrong word order, help me fix it.",
       "At the end ask me to introduce myself in four or five sentences without stopping.",
     ],
@@ -147,19 +147,19 @@ export const a1Speaking: SpeakingTopic[] = [
       "Сказати, що вмієш: I can…, I can't…",
     ],
     phrases: [
-      ["I make websites for companies.", "Я роблю сайти для компаній."],
+      ["I make websites and apps for companies.", "Я роблю сайти й застосунки для компаній."],
       ["I work in a team of five people.", "Я працюю в команді з п'яти людей."],
       ["We use React and TypeScript.", "Ми використовуємо React і TypeScript."],
       ["Our designer makes the pictures, and I write the code.", "Дизайнер малює, а я пишу код."],
       ["I can fix bugs quickly.", "Я вмію швидко виправляти баги."],
-      ["I don't work with databases.", "Я не працюю з базами даних."],
+      ["I don't make mobile games.", "Я не роблю мобільних ігор."],
     ],
     role: "Sarah, a teacher who knows nothing about IT and is curious about my job",
     scenario:
       "We meet at a friend's party. You ask what I do at work, who is in my team and which tools I use. You do not understand technical words, so you ask me to explain them simply.",
     steps: [
       "Ask what my job is, what I do every day, who I work with and what each person in my team does.",
-      "When I use a technical word (frontend, bug, deploy), ask: 'Sorry, what is that?' and let me explain it with easy words.",
+      "When I use a technical word (server, bug, deploy), ask: 'Sorry, what is that?' and let me explain it with easy words.",
       "Ask what I can do well and what I cannot do, then what I like and do not like about my job.",
     ],
     focus:

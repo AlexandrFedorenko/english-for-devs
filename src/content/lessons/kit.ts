@@ -1,3 +1,4 @@
+import { learner } from "../learner";
 import type { Block, Card, ChoiceExercise, Exercise, Lesson, Mistake } from "../types";
 
 /**
@@ -125,7 +126,7 @@ export function tutorPrompt(o: {
   ];
   return (
     `You are my English speaking partner. My level is ${LEVEL_LABEL[o.level]}, my native language is Ukrainian. ` +
-    `I am a frontend developer. Topic: ${o.topic}. Grammar focus: ${o.focus}.\n\nRules:\n` +
+    `I am ${learner.role} and I also build AI agents and LLM-based systems. Topic: ${o.topic}. Grammar focus: ${o.focus}.\n\nRules:\n` +
     rules.map((r, i) => `${i + 1}. ${r}`).join("\n") +
     `\n\nStart with: "${o.start}"`
   );

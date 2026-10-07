@@ -197,7 +197,7 @@ export const a1_04: Lesson = {
       id: "e12",
       type: "translate",
       promptUk: "У вас є хвилинка?",
-      answers: ["Do you have a minute"],
+      answers: ["Do you have a minute", "Do you have a moment", "Have you got a minute"],
       explain: "Do you have…? — «у вас є…?». A minute — з артиклем.",
       mistakes: [
         {
@@ -335,7 +335,7 @@ export const a1_04: Lesson = {
   ],
   reading: {
     title: "Small talk before the call",
-    text: "David: Hi Alex! Do you have a minute before the call?\nAlex: Yes, I do. How are you?\nDavid: I'm good, thanks. Do you work from home today?\nAlex: Yes, I do. I work remotely three days a week. And you? Do you go to the office every day?\nDavid: No, I don't. The office is far from my home. Does your team work together in one city?\nAlex: No, it doesn't. Marta lives in Warsaw, and Ivan lives in Lviv.\nDavid: Do you meet in person?\nAlex: Yes, we do. We meet twice a year. Does your company have a big team?\nDavid: No, it doesn't. We are only six people.",
+    text: "David: Hi Alex! Do you have a minute before the call?\nAlex: Yes, I do. How are you?\nDavid: I'm good, thanks. Do you work from home?\nAlex: Yes, I do. I work remotely three days a week. And you? Do you go to the office every day?\nDavid: No, I don't. The office is far from my home. Does your team work together in one city?\nAlex: No, it doesn't. Marta lives in Warsaw, and Ivan lives in Lviv.\nDavid: Do you meet in person?\nAlex: Yes, we do. We meet twice a year. Does your company have a big team?\nDavid: No, it doesn't. We are only six people.",
     glossary: [
       { en: "three days a week", uk: "три дні на тиждень" },
       { en: "far from", uk: "далеко від" },
@@ -377,7 +377,7 @@ export const a1_04: Lesson = {
   speaking: {
     topic: "Small talk із новим колегою",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: small talk with a new colleague about work and life. Grammar focus: yes/no questions in Present Simple (Do you…? Does he/she/it…?) and short answers (Yes, I do. / No, he doesn\'t.). Also the difference between Do you…? and Are you…?\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Part 1: ask me 6 yes/no questions, one at a time. I must give a short answer AND one more sentence.\n3. Part 2: you are a new colleague from Spain. I must ask YOU at least 8 yes/no questions to learn about your work and life. Answer briefly so I ask more.\n4. If I say "Are you work…?", "Does she works…?", "Do he…?" or answer "Yes, I like", say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Hi! Nice to meet you. Do you work remotely?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: small talk with a new colleague about work and life. Grammar focus: yes/no questions in Present Simple (Do you…? Does he/she/it…?) and short answers (Yes, I do. / No, he doesn\'t.). Also the difference between Do you…? and Are you…?\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Part 1: ask me 6 yes/no questions, one at a time. I must give a short answer AND one more sentence.\n3. Part 2: you are a new colleague from Spain. I must ask YOU at least 8 yes/no questions to learn about your work and life. Answer briefly so I ask more.\n4. If I say "Are you work…?", "Does she works…?", "Do he…?" or answer "Yes, I like", say the correct sentence, ask me to repeat it, then continue.\n5. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Hi! Nice to meet you. Do you work remotely?"',
     phrases: [
       { en: "Do you work remotely?", uk: "Ти працюєш віддалено?" },
       { en: "Yes, I do. / No, I don't.", uk: "Так. / Ні." },

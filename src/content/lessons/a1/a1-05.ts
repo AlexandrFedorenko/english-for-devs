@@ -182,7 +182,7 @@ export const a1_05: Lesson = {
     {
       id: "e11",
       type: "translate",
-      promptUk: "Де ти працюєш?",
+      promptUk: "Де ти працюєш? (постійно, взагалі)",
       answers: ["Where do you work"],
       explain: "Where + do + you + work.",
       mistakes: [
@@ -404,7 +404,7 @@ export const a1_05: Lesson = {
   speaking: {
     topic: "Уточнюю нове завдання",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: clarifying a new task. Grammar focus: Wh-questions in Present Simple with correct word order (question word + do/does + subject + verb), and Wh-questions with "to be".\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Role-play: you are my project manager. Give me a new task in ONE short sentence with no details (for example: "We need a new contact form."). I must ask you at least 8 questions with different question words (what, where, when, why, how, who, which, how long). Answer each question in one short sentence.\n3. If my word order is wrong ("Where you need it?", "What means…?", "Why it is…?"), say the correct question, ask me to repeat it, then answer it.\n4. After the first task, give me a second task and repeat.\n5. At the end give me short feedback in Ukrainian: which question words I used, 2 things I did well and 2 mistakes to work on.\n\nStart with: "Hi! I have a new task for you. We need a new contact form on the site."',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: clarifying a new task. Grammar focus: Wh-questions in Present Simple with correct word order (question word + do/does + subject + verb), and Wh-questions with "to be".\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Role-play: you are my project manager. Give me a new task in ONE short sentence with no details (for example: "We need a new contact form."). I must ask you at least 8 questions with different question words (what, where, when, why, how, who, which, how long). Answer each question in one short sentence.\n3. If my word order is wrong ("Where you need it?", "What means…?", "Why it is…?"), say the correct question, ask me to repeat it, then answer it.\n4. After the first task, give me a second task and repeat.\n5. At the end give me short feedback in Ukrainian: which question words I used, 2 things I did well and 2 mistakes to work on.\n\nStart with: "Hi! I have a new task for you. We need a new contact form on the site."',
     phrases: [
       { en: "What does it mean?", uk: "Що це означає?" },
       { en: "When do you need it?", uk: "Коли вам це потрібно?" },

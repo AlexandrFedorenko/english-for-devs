@@ -75,7 +75,7 @@ export const wordPacksB2: WordPack[] = [
         "plausible",
         "правдоподібний",
         "That sounds like a plausible explanation.",
-        "Це звучить як правдоподібне пояснення.",
+        "Це схоже на правдоподібне пояснення.",
       ),
       w(
         "w-b2-opinions:far-fetched",
@@ -163,9 +163,9 @@ export const wordPacksB2: WordPack[] = [
       w(
         "w-b2-opinions:beside-the-point",
         "beside the point",
-        "не по суті",
+        "не стосується справи, ні до чого",
         "The price is beside the point.",
-        "Ціна тут не має значення.",
+        "Ціна тут ні до чого.",
       ),
     ],
   },
@@ -262,7 +262,7 @@ export const wordPacksB2: WordPack[] = [
         "arrogant",
         "зарозумілий",
         "He sounds arrogant, but he is just shy.",
-        "Він звучить зарозуміло, але він просто сором'язливий.",
+        "Він справляє враження зарозумілого, але він просто сором'язливий.",
       ),
       w(
         "w-b2-character:resilient",
@@ -628,7 +628,7 @@ export const wordPacksB2: WordPack[] = [
         "rule of thumb",
         "практичне правило",
         "As a rule of thumb, sleep eight hours.",
-        "За практичним правилом, спи вісім годин.",
+        "Орієнтовне правило: спи вісім годин.",
         "Приблизне правило з досвіду, а не точна норма.",
       ),
     ],
@@ -1028,7 +1028,7 @@ export const wordPacksB2: WordPack[] = [
         "blast radius",
         "радіус ураження",
         "A feature flag limits the blast radius.",
-        "Фіче-флаг обмежує радіус ураження.",
+        "Фіча-флаг обмежує радіус ураження.",
         "Скільки користувачів чи систем зачепить збій.",
       ),
       w(

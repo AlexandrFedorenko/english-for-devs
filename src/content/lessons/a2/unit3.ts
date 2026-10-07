@@ -155,6 +155,7 @@ const a2_13: Lesson = {
       "It is the best tool I have ever used",
       ["never", "did"],
       "The best … I have ever used.",
+      ["It is the best tool I have used", "It is the best tool I ever used"],
     ),
     translate(
       "e11",
@@ -165,6 +166,9 @@ const a2_13: Lesson = {
         m(
           "Досвід без дати → Present Perfect, не Past Simple.",
           "Did you ever work with TypeScript",
+        ),
+        m(
+          "Досвід без дати → Have you ever worked…? А після did дієслово завжди в базовій формі.",
           "Did you ever worked with TypeScript",
         ),
         m("Потрібна третя форма: worked.", "Have you ever work with TypeScript"),
@@ -264,13 +268,7 @@ const a2_13: Lesson = {
       "I have done it many times.",
       "Я робив це багато разів.",
     ),
-    c13(
-      "so-far",
-      "so far",
-      "досі, на цей момент",
-      "So far everything works.",
-      "Поки що все працює.",
-    ),
+    c13("so-far", "so far", "поки що, досі", "So far everything works.", "Поки що все працює."),
   ],
   reading: {
     title: "A job interview",
@@ -329,7 +327,7 @@ const a2_13: Lesson = {
       { en: "Have you ever worked with Docker?", uk: "Ти коли-небудь працював із Docker?" },
       { en: "Yes, I have. / No, I haven't.", uk: "Так. / Ні." },
       { en: "I've never used it.", uk: "Я ніколи цим не користувався." },
-      { en: "I've built three online shops.", uk: "Я зібрав три інтернет-магазини." },
+      { en: "I've built three online shops.", uk: "Я створив три інтернет-магазини." },
       {
         en: "It's the best tool I've ever used.",
         uk: "Це найкращий інструмент, яким я користувався.",
@@ -397,7 +395,7 @@ const a2_14: Lesson = {
       ],
     ),
     warn(
-      "**Yet** — тільки в запереченнях і запитаннях, і тільки в кінці: ~~I have yet finished~~, ~~I yet haven't~~. **Already** — у ствердженнях: ~~I haven't already~~.",
+      "**Yet** — тільки в запереченнях і запитаннях, і зазвичай у кінці: ~~I have yet finished~~, ~~I yet haven't~~. **Already** — у ствердженнях: ~~I haven't already~~.",
     ),
     h("Як це звучить на стендапі"),
     table(
@@ -449,9 +447,13 @@ const a2_14: Lesson = {
       1,
       "Still стоїть перед hasn't.",
     ),
-    gap("e5", "Have you finished the report ___?", ["yet"], "У запитанні — yet у кінці.", [
-      m("У запитанні й запереченні — yet.", "already", "just"),
-    ]),
+    gap(
+      "e5",
+      "Have you finished the report ___?",
+      ["yet", "already"],
+      "У запитанні — yet у кінці. Already теж можливе, але звучить як подив: «невже вже?».",
+      [m("Just стоїть між have і дієсловом; у кінці запитання — yet.", "just")],
+    ),
     gap("e6", "I've ___ sent it. Check your inbox. (уже)", ["already"], "Ствердження → already.", [
       m("У ствердженні — already.", "yet"),
     ]),
@@ -473,21 +475,27 @@ const a2_14: Lesson = {
       "I have just finished the review",
       ["yet", "did"],
       "Have + just + finished.",
+      ["I just finished the review"],
     ),
     build(
       "e10",
       "Іван досі не відповів.",
       "Ivan still hasn't replied",
-      ["yet", "didn't"],
+      ["already", "haven't"],
       "Still + hasn't + третя форма.",
     ),
     translate(
       "e11",
       "Я ще не почав.",
-      ["I haven't started yet", "I have not started yet", "I haven't begun yet"],
+      [
+        "I haven't started yet",
+        "I have not started yet",
+        "I haven't begun yet",
+        "I haven't yet started",
+      ],
       "Haven't + started + yet.",
       [
-        m("Yet стоїть у кінці.", "I haven't yet started", "I yet haven't started"),
+        m("Yet стоїть у кінці.", "I yet haven't started"),
         m(
           "У запереченні — yet, не already.",
           "I haven't started already",
@@ -504,6 +512,7 @@ const a2_14: Lesson = {
         "I've already fixed this",
         "I have already fixed this",
         "I already fixed it",
+        "I have fixed it already",
       ],
       "Have + already + fixed.",
       [
@@ -517,16 +526,19 @@ const a2_14: Lesson = {
       [
         "Have you seen the new design yet",
         "Have you already seen the new design",
+        "Have you seen the new design already",
         "Have you seen the new design",
+        "Did you see the new design yet",
+        "Did you already see the new design",
       ],
-      "Have you seen … yet?",
+      "Have you seen … yet? Американці кажуть і Did you see … yet?",
       [
         m(
           "Третя форма see — seen.",
           "Have you saw the new design yet",
           "Have you see the new design yet",
+          "Have you already saw the new design",
         ),
-        m("Про результат на зараз — Present Perfect.", "Did you already see the new design yet"),
       ],
     ),
     dictation(
@@ -556,7 +568,7 @@ const a2_14: Lesson = {
       "ще (не); уже (в запитанні)",
       "I haven't finished yet.",
       "Я ще не закінчив.",
-      "Завжди в кінці. Not yet — «ще ні».",
+      "Зазвичай у кінці. Not yet — «ще ні».",
     ),
     c14(
       "still-not",
@@ -613,7 +625,7 @@ const a2_14: Lesson = {
   ],
   reading: {
     title: "Status in the chat",
-    text: "Marta: Morning! Quick status before the demo, please.\nAlex: I've just finished the blog page. I've already pushed it, but I haven't tested it in Safari yet.\nMarta: Has Ivan reviewed it?\nIvan: Not yet. I've just opened it. I'll finish in an hour.\nMarta: Olena, have you sent the new icons?\nOlena: Yes, I've already sent them to Alex.\nAlex: I've got them. I haven't added them yet.\nMarta: OK. And the texts? Has David sent them?\nOlena: No. I've written to him twice, and he still hasn't replied.\nMarta: I've just called him. He's already left the office. He says he'll send them tonight.\nAlex: He has said that three times this week.\nMarta: I know. I've put a placeholder text on the page.",
+    text: "Marta: Morning! Quick status before the demo, please.\nAlex: I've just finished the blog page. I've already pushed it, but I haven't tested it in Safari yet.\nMarta: Has Ivan reviewed it?\nIvan: Not yet. I've just opened it. I'll finish in an hour.\nMarta: Olena, have you sent the new icons?\nOlena: Yes, I've already sent them to Alex.\nAlex: I've got them. I haven't added them yet.\nMarta: OK. And the texts? Has David sent them?\nOlena: No. I've written to him twice, and he still hasn't replied.\nMarta: I've just called him. He's already left the office. He says he'll send them tonight.\nAlex: He has said that three times this week.\nMarta: I know. I've put some placeholder text on the page.",
     glossary: [
       { en: "quick status", uk: "короткий статус" },
       { en: "placeholder text", uk: "текст-заглушка" },
@@ -640,9 +652,9 @@ const a2_14: Lesson = {
       q(
         "r3",
         "What has Marta put on the page?",
-        ["the new icons", "David's texts", "a placeholder text"],
+        ["the new icons", "David's texts", "some placeholder text"],
         2,
-        "I've put a placeholder text on the page.",
+        "I've put some placeholder text on the page.",
       ),
     ],
   },
@@ -751,7 +763,7 @@ const a2_15: Lesson = {
       ["I've been a developer for six years.", "Я розробник уже шість років."],
       ["I haven't seen him for ages.", "Я не бачив його сто років."],
       ["We haven't deployed since Friday.", "Ми не деплоїли з п'ятниці."],
-      ["It's been a long time.", "Давно це було."],
+      ["It's been a long time.", "Минуло багато часу."],
     ),
   ],
   exercises: [
@@ -1053,7 +1065,7 @@ const a2_16: Lesson = {
     ),
     h("Слова, які вирішують за тебе"),
     table(
-      ["Тільки Past Simple", "Тільки Present Perfect"],
+      ["Тільки Past Simple", "Типово Present Perfect"],
       [
         ["yesterday", "ever, never (досвід)"],
         ["last week / month / year", "just, already, yet"],
@@ -1118,7 +1130,7 @@ const a2_16: Lesson = {
     choice(
       "e4",
       "I ___ three calls today, and it's only noon.",
-      ["had", "have had", "have"],
+      ["had", "have had", "having"],
       1,
       "День ще триває → have had.",
     ),
@@ -1169,11 +1181,12 @@ const a2_16: Lesson = {
       "I have found the bug it was in the config",
       ["has", "is"],
       "Новина — Present Perfect; подробиця — Past Simple.",
+      ["I found the bug it was in the config"],
     ),
     translate(
       "e12",
       "Я бачив його минулого тижня.",
-      ["I saw him last week"],
+      ["I saw him last week", "Last week I saw him"],
       "Last week → Past Simple.",
       [
         m(
@@ -1193,7 +1206,10 @@ const a2_16: Lesson = {
         "I've already seen this movie",
         "I have already seen this movie",
         "I have seen this film",
-        "I've seen this film",
+        "I have seen this movie",
+        "I have seen this movie already",
+        "I already saw this film",
+        "I already saw this movie",
       ],
       "Already + досвід → have seen.",
       [m("Третя форма — seen.", "I have already saw this film")],
@@ -1218,7 +1234,7 @@ const a2_16: Lesson = {
       "останнім часом",
       "I haven't slept well lately.",
       "Останнім часом я погано сплю.",
-      "Тільки з Present Perfect.",
+      "Зазвичай із Present Perfect.",
     ),
     c16(
       "this-year",
@@ -1242,7 +1258,7 @@ const a2_16: Lesson = {
       "Коли (про минуле)",
       "When did you start?",
       "Коли ти почав?",
-      "З when — тільки Past Simple.",
+      "When про минуле — Past Simple, не Present Perfect.",
     ),
     c16(
       "news",
@@ -1418,7 +1434,7 @@ const a2_17: Lesson = {
       [
         ["загальні твердження", "Developers like coffee. Security is important."],
         ["мови, науки, види спорту", "English, mathematics, football"],
-        ["їжа, дні, місяці", "have lunch, on Monday, in May"],
+        ["прийоми їжі, дні, місяці", "have lunch, on Monday, in May"],
         [
           "більшість країн і міст",
           "Ukraine, Poland, Kyiv — але **the** USA, **the** UK, **the** Netherlands",
@@ -1445,7 +1461,7 @@ const a2_17: Lesson = {
     ),
     choice(
       "e2",
-      "___ developers like ___ coffee.",
+      "In general, ___ developers like ___ coffee.",
       ["The / the", "— / —", "A / a"],
       1,
       "Загальне твердження → без артиклів.",
@@ -1484,7 +1500,10 @@ const a2_17: Lesson = {
       "We deploy twice ___ week.",
       ["a"],
       "Twice a week — «на тиждень».",
-      [m("Частота: twice **a** week.", "the", "in", "per")],
+      [
+        m("Частота: twice **a** week.", "the", "in"),
+        m("Twice per week теж кажуть, але тут потрібен артикль: twice **a** week.", "per"),
+      ],
       "артикль",
     ),
     gap(
@@ -1504,7 +1523,7 @@ const a2_17: Lesson = {
     ),
     gap(
       "e10",
-      "This is ___ first time I see this error.",
+      "This is ___ first time I've seen this error.",
       ["the"],
       "Порядковий числівник → the.",
       [m("Перед first — the.", "a")],
@@ -1514,7 +1533,7 @@ const a2_17: Lesson = {
       "e11",
       "Кнопка ліворуч не працює.",
       "The button on the left doesn't work",
-      ["a", "in"],
+      ["an", "in"],
       "Уточнена кнопка → the.",
     ),
     translate(
@@ -1780,7 +1799,7 @@ const a2_18: Lesson = {
     choice(
       "e2",
       "We don't have ___ to test everything.",
-      ["time enough", "enough time", "too time"],
+      ["enough of time", "enough time", "too time"],
       1,
       "З іменником enough стоїть перед.",
     ),
@@ -1825,7 +1844,7 @@ const a2_18: Lesson = {
       "e10",
       "У нас недостатньо пам'яті для цього.",
       "We don't have enough memory for this",
-      ["too", "much"],
+      ["too", "many"],
       "Enough + іменник.",
     ),
     translate(
@@ -1949,7 +1968,7 @@ const a2_18: Lesson = {
   ],
   reading: {
     title: "A performance report",
-    text: "Performance report: home page\n\nThe home page is too slow on mobile. It loads in six seconds, and that is not fast enough: half of the users leave after three.\n\nWhat is wrong. There are too many images on the page, and most of them are too big. The largest one is four megabytes. We also load too much JavaScript: a few libraries are not used on this page at all. And the server doesn't have enough memory, so it is sometimes too busy to answer quickly.\n\nWhat we can do. We have a little time before the release: about two days. It is not enough to rewrite the page, but it is enough for a few quick fixes. We can reduce the images, remove the unused libraries and add a cache.\n\nI think that will be good enough for the first version.",
+    text: "Performance report: home page\n\nThe home page is too slow on mobile. It loads in six seconds, and that is not fast enough: half of the users leave after three.\n\nWhat is wrong. There are too many images on the page, and most of them are too big. The largest one is four megabytes. We also load too much JavaScript: a few libraries are not used on this page at all. And the server doesn't have enough memory, so it is sometimes too busy to answer quickly.\n\nWhat we can do. We have a little time before the release: about two days. It is not enough to rewrite the page, but it is enough for a few quick fixes. We can reduce the size of the images, remove the unused libraries and add a cache.\n\nI think that will be good enough for the first version.",
     glossary: [
       { en: "half of", uk: "половина" },
       { en: "megabyte", uk: "мегабайт" },

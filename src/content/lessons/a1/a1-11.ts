@@ -116,14 +116,17 @@ export const a1_11: Lesson = {
       explain: "Пропозиція → some, хоча це запитання.",
       mistakes: [
         { match: ["any"], why: "У пропозиціях і проханнях — some: Would you like some coffee?" },
-        { match: ["a"], why: "Coffee як речовина — незлічуване. Some coffee або a cup of coffee." },
+        {
+          match: ["a"],
+          why: "A coffee («чашку кави») теж кажуть, але тут потрібне «трохи»: some coffee.",
+        },
       ],
     },
     {
       id: "e6",
       type: "gap",
       prompt: "We don't have ___ time for this.",
-      answers: ["any", "enough", "much"],
+      answers: ["any", "enough", "much", "a lot of"],
       explain: "Заперечення + незлічуване → any.",
       mistakes: [
         { match: ["some"], why: "У запереченні — any." },
@@ -138,7 +141,7 @@ export const a1_11: Lesson = {
       type: "gap",
       prompt: "Can you give me a ___ of advice?",
       hint: "одиниця",
-      answers: ["piece", "bit"],
+      answers: ["piece", "bit", "word"],
       explain: "Advice рахують через a piece of.",
       mistakes: [
         { match: ["some", "one"], why: "Після a потрібне слово-одиниця: a **piece** of advice." },
@@ -178,14 +181,11 @@ export const a1_11: Lesson = {
         "I do not have any questions",
         "I have no questions",
         "I haven't got any questions",
+        "I don't have questions",
       ],
       explain: "Заперечення + множина → any questions.",
       mistakes: [
         { match: ["I don't have some questions"], why: "У запереченні — any." },
-        {
-          match: ["I don't have questions"],
-          why: "Майже. Природніше з any: I don't have **any** questions.",
-        },
         {
           match: ["I don't have no questions"],
           why: "Подвійне заперечення. Або don't have any, або have no.",
@@ -219,6 +219,9 @@ export const a1_11: Lesson = {
         "Could I have some water",
         "May I have some water",
         "Can I have some water please",
+        "Could I have some water please",
+        "May I have some water please",
+        "Can I get some water",
       ],
       explain: "Прохання → some. «Можна мені» = Can I have.",
       mistakes: [
@@ -293,7 +296,7 @@ export const a1_11: Lesson = {
       ipa: "ˈmʌni",
       example: "We don't have any money for this.",
       exampleUk: "У нас немає на це грошей.",
-      note: "Незлічуване, з is: The money is on the account.",
+      note: "Незлічуване, з is: The money is in the account.",
     },
     {
       id: "a1-11:some",
@@ -403,7 +406,7 @@ export const a1_11: Lesson = {
   speaking: {
     topic: "Що є, чого немає і що потрібно",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: resources at work and things at home — what we have, don\'t have and need. Grammar focus: countable and uncountable nouns; a / an, some, any. Pay special attention to uncountable nouns that Ukrainian speakers often count: advice, information, news, feedback, software, money, time.\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time with "any": "Do you have any questions about your current task?", "Is there any news from your client?", "Do you have any free time today?", "Is there any food in your fridge?".\n3. I must answer with a full sentence using some or any.\n4. Then role-play: you are a waiter in a cafe, and I order food and drinks using "Can I have some…?" and "Do you have any…?".\n5. If I say "an advice", "informations", "a news", "feedbacks" or mix up some / any, say the correct sentence, ask me to repeat it, then continue.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Do you have any questions about your current task?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: resources at work and things at home — what we have, don\'t have and need. Grammar focus: countable and uncountable nouns; a / an, some, any. Pay special attention to uncountable nouns that Ukrainian speakers often count: advice, information, news, feedback, software, money, time.\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time with "any": "Do you have any questions about your current task?", "Is there any news from your client?", "Do you have any free time today?", "Is there any food in your fridge?".\n3. I must answer with a full sentence using some or any.\n4. Then role-play: you are a waiter in a cafe, and I order food and drinks using "Can I have some…?" and "Do you have any…?".\n5. If I say "an advice", "informations", "a news", "feedbacks" or mix up some / any, say the correct sentence, ask me to repeat it, then continue.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Do you have any questions about your current task?"',
     phrases: [
       { en: "I have some questions.", uk: "У мене є кілька запитань." },
       { en: "I don't have any questions.", uk: "У мене немає запитань." },

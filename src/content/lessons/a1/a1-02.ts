@@ -57,7 +57,7 @@ export const a1_02: Lesson = {
       rows: [
         ["[s]", "після глухих p, t, k, f", "works, writes, tests"],
         ["[z]", "після дзвінких і голосних", "designs, lives, deploys, tries"],
-        ["[ɪz]", "після шиплячих s, z, sh, ch, x", "fixes, uses, pushes, manages"],
+        ["[ɪz]", "після шиплячих і свистячих: s, z, sh, ch, x, ge", "fixes, uses, pushes, manages"],
       ],
     },
     {
@@ -149,6 +149,7 @@ export const a1_02: Lesson = {
       promptUk: "Олена проєктує всі сторінки.",
       answer: "Olena designs all the pages",
       extra: ["design", "is"],
+      alt: ["Olena designs all pages"],
       explain: "Olena = she → designs.",
     },
     {
@@ -157,13 +158,14 @@ export const a1_02: Lesson = {
       promptUk: "Наш менеджер має зустріч щопонеділка.",
       answer: "Our manager has a meeting every Monday",
       extra: ["have", "on"],
+      alt: ["Every Monday our manager has a meeting"],
       explain: "Our manager = he/she → has. Every Monday — без прийменника on.",
     },
     {
       id: "e10",
       type: "translate",
       promptUk: "Він працює з дому.",
-      answers: ["He works from home"],
+      answers: ["He works from home", "He works at home"],
       explain: "He → works.",
       mistakes: [
         { match: ["He work from home"], why: "З he потрібне -s: He work**s** from home." },
@@ -357,7 +359,7 @@ export const a1_02: Lesson = {
   speaking: {
     topic: "Хто чим займається в моїй команді",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: people in my team and what they do. Grammar focus: Present Simple third person singular (he works, she writes, it has).\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time about my colleagues, my manager, my client or a friend: "Who is your team lead?", "What does she do every day?", "Where does he live?".\n3. Listen very carefully for the missing -s ("she work", "he have"). Every time I miss it, say the correct sentence, ask me to repeat it, then continue.\n4. After 6 questions, describe a person in 3 sentences (name, job, daily tasks) and ask me to retell it.\n5. At the end tell me in Ukrainian how many times I forgot the -s and give 2 tips.\n\nStart with: "Let\'s talk about your team. Who is your team lead, and what does he or she do?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: people in my team and what they do. Grammar focus: Present Simple third person singular (he works, she writes, it has).\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time about my colleagues, my manager, my client or a friend: "Who is your team lead?", "What does she do every day?", "Where does he live?".\n3. Listen very carefully for the missing -s ("she work", "he have"). Every time I miss it, say the correct sentence, ask me to repeat it, then continue.\n4. After 6 questions, describe a person in 3 sentences (name, job, daily tasks) and ask me to retell it.\n5. At the end tell me in Ukrainian how many times I forgot the -s and give 2 tips.\n\nStart with: "Let\'s talk about your team. Who is your team lead, and what does he or she do?"',
     phrases: [
       { en: "She plans the sprint.", uk: "Вона планує спринт." },
       { en: "He writes the backend.", uk: "Він пише бекенд." },

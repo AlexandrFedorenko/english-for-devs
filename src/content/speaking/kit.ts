@@ -1,3 +1,4 @@
+import { learner } from "../learner";
 import type { LevelId, SpeakingTopic } from "../types";
 
 /**
@@ -17,12 +18,12 @@ export const speakingCategories = [
   "Клієнти й фриланс",
   "Подорожі й побут",
   "Small talk і думки",
+  "ШІ та агенти",
 ] as const;
 export type SpeakingCategory = (typeof speakingCategories)[number];
 
 /** Who the learner is. Every prompt starts from this, because ChatGPT knows nothing else. */
-export const LEARNER =
-  "my native language is Ukrainian. I am a frontend developer (React, Next.js, TypeScript) with about six years of experience in an outsourcing company";
+export const LEARNER = `my native language is ${learner.nativeLanguage}. ${learner.background}`;
 
 const PACE: Record<SpeakingLevel, string> = {
   a1: "Speak slowly and clearly, in short simple sentences with basic everyday words. Ask simple questions.",

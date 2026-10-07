@@ -149,6 +149,7 @@ export const a1_01: Lesson = {
       promptUk: "Ми використовуємо React у цьому проєкті.",
       answer: "We use React in this project",
       extra: ["are", "uses"],
+      alt: ["In this project we use React"],
       explain: "Хто → дія → що → де: We use React in this project.",
     },
     {
@@ -157,6 +158,7 @@ export const a1_01: Lesson = {
       promptUk: "Я закінчую роботу о шостій.",
       answer: "I finish work at six",
       extra: ["am", "the"],
+      alt: ["At six I finish work"],
       explain: "Finish work — без артикля. Час → at six.",
     },
     {
@@ -182,7 +184,7 @@ export const a1_01: Lesson = {
       id: "e10",
       type: "translate",
       promptUk: "Вони пишуть тести щодня.",
-      answers: ["They write tests every day"],
+      answers: ["They write tests every day", "Every day they write tests"],
       explain: "They → write. Every day — у кінці речення, без прийменника.",
       mistakes: [
         { match: ["They writes tests every day"], why: "They → write, без -s." },
@@ -356,7 +358,7 @@ export const a1_01: Lesson = {
   speaking: {
     topic: "Мій звичайний робочий день",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: my typical working day. Grammar focus: Present Simple positive sentences with I / we / they (I work, we have, they use).\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time about my day: when I start, what I do in the morning, what tools we use, when I have lunch, when I finish.\n3. I should answer with full sentences. If I answer with one or two words, ask me to say a full sentence.\n4. If I say "I am work" or put the words in a wrong order, say the correct sentence, ask me to repeat it, then continue.\n5. After 8–10 questions, summarise my day in 4 sentences and ask me to repeat the summary.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Tell me about your working day. When do you start work?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: my typical working day. Grammar focus: Present Simple positive sentences with I / we / they (I work, we have, they use).\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time about my day: when I start, what I do in the morning, what tools we use, when I have lunch, when I finish.\n3. I should answer with full sentences. If I answer with one or two words, ask me to say a full sentence.\n4. If I say "I am work" or put the words in the wrong order, say the correct sentence, ask me to repeat it, then continue.\n5. After 8–10 questions, summarise my day in 4 sentences and ask me to repeat the summary.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Tell me about your working day. When do you start work?"',
     phrases: [
       { en: "I start work at nine.", uk: "Я починаю роботу о дев'ятій." },
       { en: "In the morning I check my email.", uk: "Уранці я перевіряю пошту." },

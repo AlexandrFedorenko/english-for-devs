@@ -389,7 +389,7 @@ export const wordPacksA2: WordPack[] = [
         "позичати (в когось)",
         "Can I borrow your charger?",
         "Можна позичити твою зарядку?",
-        "Borrow — беру я, lend — дають мені.",
+        "Borrow — брати в борг, lend — давати в борг.",
       ),
       w(
         "w-a2-money:lend",
@@ -680,7 +680,7 @@ export const wordPacksA2: WordPack[] = [
         "w-a2-meetings:participant",
         "participant",
         "учасник",
-        "There were ten participants in the call.",
+        "There were ten participants on the call.",
         "У дзвінку було десять учасників.",
       ),
       w(
@@ -703,7 +703,7 @@ export const wordPacksA2: WordPack[] = [
         "vote",
         "голосувати; голос",
         "Let's vote on the two options.",
-        "Давайте проголосуємо за ці два варіанти.",
+        "Проголосуймо щодо цих двох варіантів.",
         "Vote on + питання, vote for + варіант чи кандидат.",
       ),
       w(
@@ -799,7 +799,7 @@ export const wordPacksA2: WordPack[] = [
         "w-a2-meetings:run-late",
         "run late",
         "запізнюватися, не встигати",
-        "Sorry, I will run late today.",
+        "Sorry, I'm going to run late today.",
         "Вибачте, я сьогодні запізнюся.",
         "Найчастіше кажуть: I'm running late — я запізнююся.",
       ),
@@ -823,7 +823,7 @@ export const wordPacksA2: WordPack[] = [
         "w-a2-testing:missing",
         "missing",
         "відсутній, якого бракує",
-        "One field is missing in the response.",
+        "One field is missing from the response.",
         "У відповіді бракує одного поля.",
       ),
       w(
@@ -891,7 +891,7 @@ export const wordPacksA2: WordPack[] = [
         "тестові дані",
         "We need some test data for the demo.",
         "Нам потрібні тестові дані для демо.",
-        "Data з незлічуваним значенням: some data, а не «a data».",
+        "Data тут незлічуване: some data, а не «a data».",
       ),
       w(
         "w-a2-testing:error-message",
@@ -912,8 +912,8 @@ export const wordPacksA2: WordPack[] = [
         "w-a2-testing:stuck",
         "stuck",
         "застряглий",
-        "I've been stuck on this bug since morning.",
-        "Я застряг на цьому багу з ранку.",
+        "I'm stuck on this bug and I need help.",
+        "Я застряг на цьому багу, і мені потрібна допомога.",
         "Be stuck on something — не могти просунутися далі.",
       ),
       w(
@@ -937,7 +937,7 @@ export const wordPacksA2: WordPack[] = [
         "зламаний, не працює",
         "The login page is broken again.",
         "Сторінка входу знову не працює.",
-        "A broken link — биткове посилання. A broken build — зламана збірка.",
+        "A broken link — бите посилання. A broken build — зламана збірка.",
       ),
       w(
         "w-a2-testing:output",
@@ -951,8 +951,8 @@ export const wordPacksA2: WordPack[] = [
         "w-a2-testing:reload",
         "reload",
         "перезавантажити (сторінку)",
-        "Try to reload the page.",
-        "Спробуй перезавантажити сторінку.",
+        "Please reload the page and try again.",
+        "Будь ласка, перезавантаж сторінку і спробуй ще раз.",
         "Reload/refresh — про сторінку, restart — про програму чи сервер.",
       ),
       w(
@@ -996,9 +996,9 @@ export const wordPacksA2: WordPack[] = [
       w(
         "w-a2-ui-data:popup",
         "popup",
-        "спливаюче вікно",
+        "спливне вікно",
         "A popup asks you to accept cookies.",
-        "Спливаюче вікно просить прийняти кукі.",
+        "Спливне вікно просить прийняти кукі.",
         "Пишуть також pop-up.",
       ),
       w(

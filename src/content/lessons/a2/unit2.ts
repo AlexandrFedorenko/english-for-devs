@@ -110,9 +110,13 @@ const a2_07: Lesson = {
       1,
       "Невпевненість → might.",
     ),
-    gap("e5", "I think it ___ take about two days.", ["will", "'ll"], "Прогноз → will.", [
-      m("Після think про майбутнє — will.", "is", "does"),
-    ]),
+    gap(
+      "e5",
+      "I think it ___ take about two days.",
+      ["will", "'ll", "might", "should"],
+      "Прогноз → will.",
+      [m("Після think про майбутнє — will.", "is", "does")],
+    ),
     gap("e6", "She ___ call you after lunch. (обіцянка)", ["will", "'ll"], "Обіцянка → will.", [
       m("Will не змінюється: she will.", "wills"),
     ]),
@@ -125,6 +129,7 @@ const a2_07: Lesson = {
         m("Про майбутнє: won't.", "doesn't", "don't"),
         m("Заперечення від will — won't.", "willn't"),
       ],
+      "will",
     ),
     gap(
       "e8",
@@ -139,6 +144,7 @@ const a2_07: Lesson = {
       "I will let you know tomorrow",
       ["to", "going"],
       "Let you know — «дати знати».",
+      ["Tomorrow I will let you know"],
     ),
     build(
       "e10",
@@ -146,6 +152,7 @@ const a2_07: Lesson = {
       "It will probably take a week",
       ["takes", "is"],
       "Probably стоїть після will.",
+      ["Probably it will take a week"],
     ),
     translate(
       "e11",
@@ -156,9 +163,15 @@ const a2_07: Lesson = {
         "I'll have a look",
         "I will have a look",
         "I'll take a look",
+        "I will take a look",
+        "I'll have a look at it",
+        "I'll take a look at it",
+        "I'll look at it",
+        "I will look at it",
         "I'll check it",
         "I will check it",
         "I'll check",
+        "I will check",
       ],
       "Реакція на прохання → I'll…",
       [
@@ -174,6 +187,9 @@ const a2_07: Lesson = {
         "I don't think it'll work",
         "I don't think this will work",
         "I do not think it will work",
+        "I don't think that will work",
+        "I don't think that it will work",
+        "I don't think it's going to work",
       ],
       "I don't think + will.",
       [
@@ -192,6 +208,9 @@ const a2_07: Lesson = {
         "We may need more time",
         "Maybe we will need more time",
         "Maybe we'll need more time",
+        "Perhaps we will need more time",
+        "Perhaps we'll need more time",
+        "We might need some more time",
       ],
       "Might + need.",
       [
@@ -272,7 +291,7 @@ const a2_07: Lesson = {
       "очікувати",
       "We expect a lot of users.",
       "Ми очікуємо багато користувачів.",
-      "Хибний друг: не «експертувати».",
+      "Expect + to: I expect to finish today.",
     ),
     c07(
       "i-am-sure",
@@ -419,7 +438,7 @@ const a2_08: Lesson = {
       ],
     ),
     warn(
-      "Не кажи will про давно вирішене: «~~I will go on holiday next week~~» звучить так, ніби ти щойно це придумав. Якщо квитки вже куплено — I'm **going** on holiday next week.",
+      "Не кажи will про давно вирішене: «~~I will take a week off in May~~» звучить так, ніби ти щойно це придумав. Якщо квитки вже куплено — I'm **going to** take a week off in May.",
     ),
     tip(
       "Якщо сумніваєшся в розмові — помилка в цій парі майже ніколи не заважає розумінню. Але в двох випадках різниця помітна: реакція на прохання (тільки will) і розповідь про план (тільки going to).",
@@ -428,7 +447,7 @@ const a2_08: Lesson = {
   exercises: [
     choice(
       "e1",
-      "— The printer doesn't work. — I know. I ___ it tomorrow, I already called the service.",
+      "— The printer doesn't work. — I know. I ___ it tomorrow. I already ordered the new part.",
       ["will fix", "am going to fix", "fix"],
       1,
       "Уже є план → going to.",
@@ -449,14 +468,14 @@ const a2_08: Lesson = {
     ),
     choice(
       "e4",
-      "I think the client ___ the new design.",
+      "Tomorrow we'll show the client the new design. I think he ___ it.",
       ["will like", "is liking", "likes"],
       0,
       "Думка про майбутнє → will.",
     ),
     choice(
       "e5",
-      "We ___ the search next sprint. It's in the roadmap.",
+      "We ___ the search next sprint. It's on the roadmap.",
       ["will rewrite", "are going to rewrite", "rewrite"],
       1,
       "План у роудмапі → going to.",
@@ -486,8 +505,9 @@ const a2_08: Lesson = {
       "e9",
       "Я збираюся вивчити Rust цього року.",
       "I am going to learn Rust this year",
-      ["will", "learning"],
+      ["will", "learns"],
       "Особистий намір → going to.",
+      ["This year I am going to learn Rust"],
     ),
     build(
       "e10",
@@ -506,6 +526,11 @@ const a2_08: Lesson = {
         "I'll buy coffee",
         "I'll buy some coffee",
         "I will buy some coffee",
+        "I will buy it",
+        "I will buy coffee",
+        "I'll get some",
+        "I will get some",
+        "I'll buy more",
       ],
       "Рішення щойно → I'll buy.",
       [
@@ -527,6 +552,12 @@ const a2_08: Lesson = {
         "Next week we are going to release a new version",
         "We are going to release the new version next week",
         "We're going to release the new version next week",
+        "Next week we're going to release a new version",
+        "Next week we are going to release the new version",
+        "Next week we're going to release the new version",
+        "We are releasing a new version next week",
+        "We are releasing the new version next week",
+        "Next week we are releasing a new version",
       ],
       "План → going to.",
       [
@@ -555,7 +586,7 @@ const a2_08: Lesson = {
       "roadmap",
       "roadmap",
       "роудмап, план розвитку",
-      "It is in the roadmap for next year.",
+      "It is on the roadmap for next year.",
       "Це в роудмапі на наступний рік.",
     ),
     c08(
@@ -622,7 +653,7 @@ const a2_08: Lesson = {
   ],
   reading: {
     title: "Sprint planning, part two",
-    text: "Marta: Here is the plan. We're going to finish the blog and start the new search. Any questions?\nAlex: Yes. Who is going to write the tests for the blog?\nMarta: Good question. Nobody is planned.\nIvan: I'll do it.\nMarta: Thanks, Ivan. And the search?\nAlex: I'm going to start with the API. I looked at it yesterday, and I think it'll take three days.\nOlena: I'm not going to be here on Wednesday. I'm going to the dentist.\nMarta: OK. Then the design review is going to be on Thursday.\nIvan: Wait. Look at the calendar. Thursday is a public holiday.\nMarta: Oh no. Then we're going to lose a day.\nAlex: I'll ask the client to move the demo.\nMarta: He won't be happy. But yes, please. I'll write the new plan tonight.",
+    text: "Marta: Here is the plan. We're going to finish the blog and start the new search. Any questions?\nAlex: Yes. Who is going to write the tests for the blog?\nMarta: Good question. Nobody yet.\nIvan: I'll do it.\nMarta: Thanks, Ivan. And the search?\nAlex: I'm going to start with the API. I looked at it yesterday, and I think it'll take three days.\nOlena: I'm not going to be here on Wednesday. I'm going to the dentist.\nMarta: OK. Then the design review is going to be on Thursday.\nIvan: Wait. Look at the calendar. Thursday is a public holiday.\nMarta: Oh no. Then we're going to lose a day.\nAlex: I'll ask the client to move the demo.\nMarta: He won't be happy. But yes, please. I'll write the new plan tonight.",
     glossary: [
       { en: "dentist", uk: "стоматолог" },
       { en: "public holiday", uk: "державний вихідний" },
@@ -758,7 +789,7 @@ const a2_09: Lesson = {
     choice(
       "e2",
       "The train ___ at 9:15.",
-      ["is leaving", "leaves", "will leaving"],
+      ["leave", "leaves", "will leaving"],
       1,
       "Розклад → Present Simple.",
     ),
@@ -788,12 +819,12 @@ const a2_09: Lesson = {
       ["starts"],
       "Розклад → starts.",
       [m("Розклад — Present Simple: starts.", "is start", "start")],
-      "start",
+      "start · розклад",
     ),
     gap(
       "e8",
       "Can we ___ the meeting to Friday?",
-      ["move"],
+      ["move", "reschedule", "postpone"],
       "Move the meeting to — перенести на.",
       [m("Після can — базова форма.", "moving", "to move")],
       "перенести",
@@ -802,26 +833,33 @@ const a2_09: Lesson = {
       "e9",
       "Наступного тижня я лечу до Варшави.",
       "I am flying to Warsaw next week",
-      ["fly", "will"],
+      ["flies", "is"],
       "Квитки куплено → am flying.",
+      ["Next week I am flying to Warsaw"],
     ),
     build(
       "e10",
       "Вибач, о третій у мене дзвінок.",
       "Sorry I am having a call at three",
-      ["have", "will"],
+      ["has", "will"],
       "Заплановано → am having.",
     ),
     translate(
       "e11",
       "Завтра я не працюю.",
-      ["I am not working tomorrow", "I'm not working tomorrow"],
+      [
+        "I am not working tomorrow",
+        "I'm not working tomorrow",
+        "Tomorrow I am not working",
+        "I don't work tomorrow",
+        "I'm off tomorrow",
+      ],
       "Домовленість → I'm not working tomorrow.",
       [
         m(
-          "Про заплановане на завтра — Present Continuous.",
-          "I don't work tomorrow",
+          "Про заплановане на завтра — Present Continuous: I'm not working.",
           "I not work tomorrow",
+          "I not working tomorrow",
         ),
       ],
     ),
@@ -833,6 +871,11 @@ const a2_09: Lesson = {
         "Is Thursday OK for you",
         "Is Thursday good for you",
         "Is Thursday fine for you",
+        "Is Thursday okay for you",
+        "Does Thursday suit you",
+        "Does Thursday work",
+        "Is Thursday OK",
+        "Are you OK with Thursday",
       ],
       "Does Thursday work for you?",
       [
@@ -853,6 +896,11 @@ const a2_09: Lesson = {
         "Can we reschedule the meeting to Friday",
         "Can we reschedule the meeting for Friday",
         "Could we reschedule the meeting for Friday",
+        "Could we reschedule the meeting to Friday",
+        "Can we postpone the meeting to Friday",
+        "Can we postpone the meeting until Friday",
+        "Can we move our meeting to Friday",
+        "Could we move our meeting to Friday",
       ],
       "Move the meeting **to** Friday.",
       [
@@ -926,7 +974,7 @@ const a2_09: Lesson = {
     c09(
       "fly",
       "fly",
-      "летіти",
+      "літати, летіти",
       "I fly to Warsaw twice a year.",
       "Я літаю до Варшави двічі на рік.",
       "Fly – flew – flown.",
@@ -953,7 +1001,7 @@ const a2_09: Lesson = {
     glossary: [
       { en: "plane", uk: "літак" },
       { en: "speak at a conference", uk: "виступати на конференції" },
-      { en: "See you then!", uk: "До зустрічі тоді!" },
+      { en: "See you then!", uk: "Тоді до зустрічі!" },
     ],
     questions: [
       q(
@@ -1112,19 +1160,24 @@ const a2_10: Lesson = {
       1,
       "Минуле → had to.",
     ),
-    gap("e5", "___ I have to fill in this form?", ["Do"], "Запитання через do.", [
+    gap("e5", "___ I have to fill in this form?", ["Do", "Will"], "Запитання через do.", [
       m("Have to будує запитання через do.", "have", "must"),
     ]),
     gap(
       "e6",
       "He ___ have to wear a suit. The office is casual. (заперечення)",
-      ["doesn't", "does not"],
+      ["doesn't", "does not", "won't", "will not"],
       "He → doesn't have to.",
       [m("He → doesn't.", "don't"), m("Заперечення have to — через do.", "hasn't", "mustn't")],
     ),
-    gap("e7", "We ___ to rewrite the whole module last week.", ["had"], "Минуле → had to.", [
-      m("Last week → had to.", "have", "must"),
-    ]),
+    gap(
+      "e7",
+      "We ___ to rewrite the whole module last week.",
+      ["had"],
+      "Минуле → had to.",
+      [m("Last week → had to.", "have", "must")],
+      "have",
+    ),
     gap(
       "e8",
       "Every commit ___ to pass the tests. (have)",
@@ -1139,6 +1192,7 @@ const a2_10: Lesson = {
       "You don't have to answer today",
       ["mustn't", "to"],
       "Don't have to — «не обов'язково».",
+      ["Today you don't have to answer"],
     ),
     build(
       "e10",
@@ -1150,7 +1204,18 @@ const a2_10: Lesson = {
     translate(
       "e11",
       "Мені треба йти.",
-      ["I have to go", "I've got to go", "I need to go", "I must go"],
+      [
+        "I have to go",
+        "I've got to go",
+        "I have got to go",
+        "I need to go",
+        "I must go",
+        "I have to leave",
+        "I need to leave",
+        "I've got to leave",
+        "I must leave",
+        "I gotta go",
+      ],
       "I have to go.",
       [m("Після have — to.", "I have go"), m("Have to + базова форма.", "I have to going")],
     ),
@@ -1161,6 +1226,9 @@ const a2_10: Lesson = {
         "You don't have to come to the meeting",
         "You do not have to come to the meeting",
         "You don't need to come to the meeting",
+        "You do not need to come to the meeting",
+        "You don't have to attend the meeting",
+        "You don't need to attend the meeting",
       ],
       "Don't have to — немає потреби.",
       [
@@ -1175,7 +1243,7 @@ const a2_10: Lesson = {
     translate(
       "e13",
       "Мені довелося перезапустити сервер.",
-      ["I had to restart the server"],
+      ["I had to restart the server", "I had to reboot the server"],
       "Довелося → had to.",
       [
         m(
@@ -1279,7 +1347,7 @@ const a2_10: Lesson = {
   ],
   reading: {
     title: "Welcome to the team",
-    text: "Hi Sofia,\n\nWelcome! Here are a few rules of our team.\n\nYou have to create a new branch for every task. You don't have to ask before you start: just take a ticket from the top of the backlog. Every pull request has to pass the tests, and one person has to approve it. For changes in the payment code, two people have to approve.\n\nYou don't have to come to the office. Most of us work from home. But you have to join the daily call at ten. You don't have to turn on your camera.\n\nYou have to track your time in the tracker. I know it's boring. I had to learn it too.\n\nAnd one more thing: you don't have to know everything. You have to ask.\n\nMarta",
+    text: "Hi Sofia,\n\nWelcome! Here are a few rules for our team.\n\nYou have to create a new branch for every task. You don't have to ask before you start: just take a ticket from the top of the backlog. Every pull request has to pass the tests, and one person has to approve it. For changes in the payment code, two people have to approve.\n\nYou don't have to come to the office. Most of us work from home. But you have to join the daily call at ten. You don't have to turn on your camera.\n\nYou have to track your time in the tracker. I know it's boring. I had to learn it too.\n\nAnd one more thing: you don't have to know everything. You have to ask.\n\nMarta",
     glossary: [
       { en: "a few", uk: "кілька" },
       { en: "track your time", uk: "обліковувати свій час" },
@@ -1454,6 +1522,7 @@ const a2_11: Lesson = {
       ["shouldn't", "should not"],
       "Shouldn't + базова форма.",
       [m("Заперечення від should — shouldn't.", "don't should", "not should")],
+      "should",
     ),
     gap(
       "e6",
@@ -1461,6 +1530,7 @@ const a2_11: Lesson = {
       ["don't"],
       "Why don't you…? — порада у формі запитання.",
       [m("Стала формула: Why don't you…?", "not", "doesn't")],
+      "порада",
     ),
     gap(
       "e7",
@@ -1470,9 +1540,14 @@ const a2_11: Lesson = {
       [m("Після about — форма з -ing.", "use", "to use")],
       "use",
     ),
-    gap("e8", "What ___ I do?", ["should"], "What should I do?", [
-      m("Порада → should.", "do", "must"),
-    ]),
+    gap(
+      "e8",
+      "What ___ I do?",
+      ["should", "shall"],
+      "What should I do?",
+      [m("Порада → should.", "do", "must")],
+      "модальне дієслово поради",
+    ),
     build(
       "e9",
       "Думаю, тобі варто перейменувати цю змінну.",
@@ -1484,7 +1559,7 @@ const a2_11: Lesson = {
       "e10",
       "Не думаю, що нам варто зливати це сьогодні.",
       "I don't think we should merge it today",
-      ["shouldn't", "to"],
+      ["must", "to"],
       "Заперечення — у think.",
     ),
     translate(
@@ -1497,14 +1572,20 @@ const a2_11: Lesson = {
         m("Should не змінюється.", "You shoulds add tests"),
       ],
     ),
-    translate("e12", "Що мені робити?", ["What should I do"], "What + should + I + do.", [
-      m("Should стає перед підметом.", "What I should do"),
-      m("Should не потребує do.", "What do I should do"),
-    ]),
+    translate(
+      "e12",
+      "Що мені робити?",
+      ["What should I do", "What shall I do", "What do I do"],
+      "What + should + I + do.",
+      [
+        m("Should стає перед підметом.", "What I should do"),
+        m("Should не потребує do.", "What do I should do"),
+      ],
+    ),
     translate(
       "e13",
       "Чому б тобі не запитати Івана?",
-      ["Why don't you ask Ivan"],
+      ["Why don't you ask Ivan", "Why not ask Ivan"],
       "Why don't you + дієслово.",
       [
         m(
@@ -1741,7 +1822,7 @@ const a2_12: Lesson = {
     ),
     choice(
       "e2",
-      "Tomorrow is Sunday. You ___ come to the office.",
+      "Tomorrow is Sunday. You ___ come to the office, but you can if you want.",
       ["mustn't", "don't have to", "can't"],
       1,
       "Немає потреби → don't have to.",
@@ -1777,7 +1858,7 @@ const a2_12: Lesson = {
     gap(
       "e7",
       "You ___ have to write a long description. A short one is fine.",
-      ["don't", "do not"],
+      ["don't", "do not", "won't", "will not"],
       "Не обов'язково → don't have to.",
       [m("Тут не заборона, а відсутність потреби.", "mustn't", "must not")],
     ),
@@ -1787,6 +1868,7 @@ const a2_12: Lesson = {
       ["Can", "May", "Could"],
       "Запитання про дозвіл.",
       [m("Про дозвіл питають Can / May / Could.", "must", "do")],
+      "запитання про дозвіл",
     ),
     build(
       "e9",
@@ -1799,7 +1881,7 @@ const a2_12: Lesson = {
       "e10",
       "Нам не дозволено використовувати цю бібліотеку.",
       "We are not allowed to use this library",
-      ["must", "allow"],
+      ["allowing", "allow"],
       "Are not allowed to.",
     ),
     translate(
@@ -1827,6 +1909,12 @@ const a2_12: Lesson = {
         "You can't tell anyone your password",
         "You must not tell your password to anyone",
         "You mustn't tell anybody your password",
+        "You can't tell anybody your password",
+        "You can't tell your password to anyone",
+        "You mustn't share your password with anyone",
+        "You must not share your password with anyone",
+        "You can't share your password with anyone",
+        "You mustn't give anyone your password",
       ],
       "Заборона → mustn't.",
       [
@@ -1844,6 +1932,7 @@ const a2_12: Lesson = {
         "You do not have to do it today",
         "You don't need to do it today",
         "You don't have to do this today",
+        "You don't need to do this today",
       ],
       "Не обов'язково → don't have to.",
       [
@@ -1947,7 +2036,7 @@ const a2_12: Lesson = {
   ],
   reading: {
     title: "Security rules",
-    text: "Security rules for the team\n\n1. You must use a password manager. Your passwords must be at least twelve characters long.\n\n2. You must turn on two-factor authentication for GitHub and the hosting.\n\n3. You mustn't share passwords or keys in the chat. If you have to send a key, use the password manager.\n\n4. You mustn't commit keys to the repository. The tests check this, but they can't catch everything.\n\n5. You can use your own laptop, but it must have disk encryption.\n\n6. We are not allowed to store card numbers. The payment service does it for us.\n\n7. You don't have to change your password every month. You have to change it immediately if you think somebody knows it.\n\n8. You don't have to be a security expert. You have to tell Ivan when something looks strange.",
+    text: "Security rules for the team\n\n1. You must use a password manager. Your passwords must be at least twelve characters long.\n\n2. You must turn on two-factor authentication for GitHub and the hosting service.\n\n3. You mustn't share passwords or keys in the chat. If you have to send a key, use the password manager.\n\n4. You mustn't commit keys to the repository. The tests check this, but they can't catch everything.\n\n5. You can use your own laptop, but it must have disk encryption.\n\n6. We are not allowed to store card numbers. The payment service does it for us.\n\n7. You don't have to change your password every month. You have to change it immediately if you think somebody knows it.\n\n8. You don't have to be a security expert. You have to tell Ivan when something looks strange.",
     glossary: [
       { en: "two-factor authentication", uk: "двофакторна автентифікація" },
       { en: "disk encryption", uk: "шифрування диска" },
@@ -1991,7 +2080,7 @@ const a2_12: Lesson = {
         "must (strong obligation), mustn't / can't (prohibition), don't have to (not necessary), can / may / be allowed to (permission), had to for the past",
       steps: [
         "Name ONE place or situation at a time (an airport, a library, a production server, a job interview, a hospital). I say one thing you must do, one thing you mustn't do and one thing you don't have to do there.",
-        "Then say eight Ukrainian-style ideas in English with a gap (\"On Sunday you ___ get up early.\"). I choose mustn't or don't have to.",
+        "Then say eight English sentences with a gap (\"On Sunday you ___ get up early.\"). I choose mustn't or don't have to.",
         "Stop me every time I mix up mustn't and don't have to.",
       ],
       watch:

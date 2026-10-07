@@ -156,6 +156,10 @@ const a1_19: Lesson = {
         "There was no meeting yesterday",
         "There was not a meeting yesterday",
         "There weren't any meetings yesterday",
+        "There were no meetings yesterday",
+        "Yesterday there wasn't a meeting",
+        "Yesterday there was no meeting",
+        "We didn't have a meeting yesterday",
       ],
       "There wasn't a meeting.",
       [
@@ -417,7 +421,7 @@ const a1_20: Lesson = {
     ),
     gap(
       "e5",
-      "We ___ the release for Friday. (plan)",
+      "Yesterday we ___ the release for Friday. (plan)",
       ["planned"],
       "Подвоєння: planned.",
       [m("N подвоюється: planned.", "planed"), m("Минулий час: planned.", "plan")],
@@ -444,7 +448,7 @@ const a1_20: Lesson = {
     ),
     gap(
       "e8",
-      "He ___ the old library. (use)",
+      "He ___ the old library last year. (use)",
       ["used"],
       "Use + d.",
       [m("Use вже має e: used.", "useed"), m("Минулий час: used.", "uses", "use")],
@@ -456,6 +460,7 @@ const a1_20: Lesson = {
       "First I checked the logs",
       ["check", "was"],
       "First + I + checked.",
+      ["I checked the logs first"],
     ),
     build(
       "e10",
@@ -463,6 +468,7 @@ const a1_20: Lesson = {
       "We finished the project last week",
       ["finish", "in"],
       "Last week — без прийменника.",
+      ["Last week we finished the project"],
     ),
     translate(
       "e11",
@@ -550,7 +556,7 @@ const a1_20: Lesson = {
       "спершу, спочатку",
       "At first I thought it was easy.",
       "Спершу я думав, що це легко.",
-      "At first — «попервах» (потім думка змінилася). First — «по-перше».",
+      "At first — «попервах» (потім думка змінилася). First — «спершу» як перший крок у послідовності.",
     ),
     c20(
       "after-that",
@@ -738,7 +744,7 @@ const a1_21: Lesson = {
     ),
     gap(
       "e7",
-      "It ___ two hours. (take)",
+      "The fix ___ two hours yesterday. (take)",
       ["took"],
       "Take → took.",
       [m("Неправильне дієслово: took.", "taked", "taken", "take")],
@@ -757,7 +763,7 @@ const a1_21: Lesson = {
     ),
     gap(
       "e9",
-      "I ___ it was a cache problem. (think)",
+      "At first I ___ it was a cache problem, but I was wrong. (think)",
       ["thought"],
       "Think → thought.",
       [m("Неправильне дієслово: thought.", "thinked", "think", "though")],
@@ -1014,7 +1020,7 @@ const a1_22: Lesson = {
     ),
     choice(
       "e2",
-      "___ you test it on mobile?",
+      "___ you test it on mobile yesterday?",
       ["Did", "Do", "Were"],
       0,
       "Запитання про минуле з дієсловом дії → Did.",
@@ -1042,14 +1048,23 @@ const a1_22: Lesson = {
       [m("Після did дієслово без -ed: change.", "changed")],
       "change",
     ),
-    gap("e6", "She ___ send the report. (заперечення)", ["didn't", "did not"], "Didn't + send.", [
-      m("Про минуле — didn't.", "doesn't", "don't"),
-      m("З дієсловом дії потрібне didn't.", "wasn't", "not"),
-    ]),
-    gap("e7", "When ___ the problem start?", ["did"], "Питальне слово + did + підмет + дієслово.", [
-      m("Про минуле — did.", "does", "do"),
-      m("Start — дієслово дії → did.", "was"),
-    ]),
+    gap(
+      "e6",
+      "She ___ send the report yesterday. (заперечення)",
+      ["didn't", "did not"],
+      "Didn't + send.",
+      [
+        m("Про минуле — didn't.", "doesn't", "don't"),
+        m("З дієсловом дії потрібне didn't.", "wasn't", "not"),
+      ],
+    ),
+    gap(
+      "e7",
+      "When ___ the problem start yesterday?",
+      ["did"],
+      "Питальне слово + did + підмет + дієслово.",
+      [m("Про минуле — did.", "does", "do"), m("Start — дієслово дії → did.", "was")],
+    ),
     gap(
       "e8",
       "I didn't ___ the email. (get)",
@@ -1072,10 +1087,16 @@ const a1_22: Lesson = {
       ["tested", "weren't"],
       "Didn't + test.",
     ),
-    translate("e11", "Ти бачив моє повідомлення?", ["Did you see my message"], "Did + you + see.", [
-      m("Після did — базова форма: see.", "Did you saw my message", "Did you seen my message"),
-      m("Запитання про минуле починається з Did.", "You saw my message", "Do you see my message"),
-    ]),
+    translate(
+      "e11",
+      "Ти бачив моє повідомлення?",
+      ["Did you see my message", "Have you seen my message"],
+      "Did + you + see.",
+      [
+        m("Після did — базова форма: see.", "Did you saw my message", "Did you seen my message"),
+        m("Запитання про минуле починається з Did.", "You saw my message", "Do you see my message"),
+      ],
+    ),
     translate(
       "e12",
       "Я не знав про це.",
@@ -1315,7 +1336,7 @@ const a1_23: Lesson = {
       ],
     ),
     warn(
-      "**In two days** — «через два дні», а не «за два дні». А «два дні тому» — two days **ago**. Одне слово перевертає час.",
+      "У розмові про майбутнє **in two days** — «через два дні», а не «за два дні». А «два дні тому» — two days **ago**. Одне слово перевертає час.",
     ),
     h("Going to go"),
     p(
@@ -1377,14 +1398,15 @@ const a1_23: Lesson = {
       "e9",
       "Я збираюся взяти вихідний у п'ятницю.",
       "I am going to take a day off on Friday",
-      ["taking", "will"],
+      ["taking", "go"],
       "Am going to + take.",
+      ["On Friday I am going to take a day off"],
     ),
     build(
       "e10",
       "Що ти збираєшся робити завтра?",
       "What are you going to do tomorrow",
-      ["will", "doing"],
+      ["is", "does"],
       "What + are + you + going to + do.",
     ),
     translate(
@@ -1423,7 +1445,7 @@ const a1_23: Lesson = {
     translate(
       "e13",
       "Реліз через три дні.",
-      ["The release is in three days"],
+      ["The release is in three days", "The release is going to be in three days"],
       "In three days — «через три дні».",
       [
         m(
@@ -1810,7 +1832,7 @@ const a1_24: Lesson = {
       "nothing",
       "нічого",
       "There is nothing in the log.",
-      "У лозі нічого немає.",
+      "У лог-файлі нічого немає.",
       "Уже містить заперечення: I see nothing, не I don't see nothing.",
     ),
     c24(

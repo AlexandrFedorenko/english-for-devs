@@ -89,7 +89,9 @@ export const a0_02: Lesson = {
       options: ["I'm", "I am", "I are"],
       answer: 1,
       explain: "У стверджувальній короткій відповіді форма повна: Yes, I am.",
-      wrong: { "0": "Yes, I'm — так не кажуть. Скорочення не може стояти в кінці речення." },
+      wrong: {
+        "0": "Yes, I'm — так не кажуть. Скорочення I'm / he's / we're не може стояти в кінці речення.",
+      },
     },
     {
       id: "e4",
@@ -164,6 +166,10 @@ export const a0_02: Lesson = {
         "It's not a mistake",
         "This is not a mistake",
         "This isn't a mistake",
+        "That is not a mistake",
+        "It is not an error",
+        "This is not an error",
+        "That is not an error",
       ],
       explain: "It is + not + a mistake. Не забудь артикль a.",
       mistakes: [
@@ -295,13 +301,13 @@ export const a0_02: Lesson = {
       { en: "about", uk: "про, щодо" },
       { en: "form", uk: "форма (на сайті)" },
       { en: "on a call", uk: "на дзвінку" },
-      { en: "meeting", uk: "зустріч, мітинг" },
+      { en: "meeting", uk: "зустріч, нарада" },
     ],
     questions: [
       {
         id: "r1",
         type: "choice",
-        prompt: "Is Marta's question urgent?",
+        prompt: "Is it urgent?",
         options: ["Yes, it is.", "No, it isn't.", "We don't know."],
         answer: 1,
         explain: "Marta: No, it isn't.",

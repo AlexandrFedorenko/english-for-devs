@@ -133,7 +133,7 @@ export const a1_10: Lesson = {
       type: "gap",
       prompt: "He loves ___ new tools. (use)",
       hint: "use",
-      answers: ["using"],
+      answers: ["using", "to use"],
       explain: "Use → using: німе -e зникає.",
       mistakes: [
         { match: ["useing"], why: "Німе -e зникає: using." },
@@ -147,6 +147,7 @@ export const a1_10: Lesson = {
       answer: "I hate waiting for the build",
       extra: ["wait", "to"],
       explain: "Hate + waiting. Wait **for** something.",
+      alt: ["I hate to wait for the build"],
     },
     {
       id: "e9",
@@ -167,6 +168,10 @@ export const a1_10: Lesson = {
         "I love coding",
         "I like to write code",
         "I love to write code",
+        "I like to code",
+        "I love to code",
+        "I enjoy writing code",
+        "I enjoy coding",
       ],
       explain: "Like + writing.",
       mistakes: [
@@ -201,7 +206,13 @@ export const a1_10: Lesson = {
       id: "e12",
       type: "translate",
       promptUk: "Ти любиш подорожувати?",
-      answers: ["Do you like travelling", "Do you like traveling", "Do you like to travel"],
+      answers: [
+        "Do you like travelling",
+        "Do you like traveling",
+        "Do you like to travel",
+        "Do you enjoy travelling",
+        "Do you enjoy traveling",
+      ],
       explain: "Do you like + travelling (британський правопис) або traveling (американський).",
       mistakes: [
         {
@@ -317,7 +328,7 @@ export const a1_10: Lesson = {
       ipa: "sɒlv",
       example: "We need to solve this problem today.",
       exampleUk: "Нам треба розв'язати цю проблему сьогодні.",
-      note: "Solve a problem, solve a task. Іменник: solution.",
+      note: "Solve a problem, solve a puzzle. Іменник: solution.",
     },
     {
       id: "a1-10:boring",
@@ -378,7 +389,7 @@ export const a1_10: Lesson = {
   speaking: {
     topic: "Що я люблю й чого не люблю",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: what I like and don\'t like doing at work and in my free time. Grammar focus: love / enjoy / like / don\'t mind / don\'t like / hate + verb-ing.\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time: "What do you like doing at work?", "Do you enjoy working in a team?", "What do you hate doing?", "What do you like doing at the weekend?".\n3. I must answer with a full sentence with a verb + -ing, and add "because…" when I can.\n4. After 6 questions, switch: I ask you 5 questions with "Do you like / enjoy + -ing?".\n5. If I say "I like work", "I enjoy to work" or "I am like…", say the correct sentence, ask me to repeat it, then continue.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about things you like. What do you like doing at work?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: what I like and don\'t like doing at work and in my free time. Grammar focus: love / enjoy / like / don\'t mind / don\'t like / hate + verb-ing.\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time: "What do you like doing at work?", "Do you enjoy working in a team?", "What do you hate doing?", "What do you like doing at the weekend?".\n3. I must answer with a full sentence with a verb + -ing, and add "because…" when I can.\n4. After 6 questions, switch: I ask you 5 questions with "Do you like / enjoy + -ing?".\n5. If I say "I like work", "I enjoy to work" or "I am like…", say the correct sentence, ask me to repeat it, then continue.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about things you like. What do you like doing at work?"',
     phrases: [
       { en: "I love building new features.", uk: "Я обожнюю створювати нові функції." },
       { en: "I enjoy working with this team.", uk: "Мені приємно працювати з цією командою." },

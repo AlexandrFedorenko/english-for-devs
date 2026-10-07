@@ -88,7 +88,10 @@ export const b1Speaking: SpeakingTopic[] = [
         "My main goal this year is to improve my English.",
         "Моя головна мета цього року — покращити англійську.",
       ],
-      ["I'm planning to learn more about backend.", "Я планую глибше вивчити бекенд."],
+      [
+        "I'm planning to learn more about system design.",
+        "Я планую глибше вивчити системний дизайн.",
+      ],
       ["I've been studying every day for a month.", "Я вже місяць займаюся щодня."],
       [
         "I want to do it so that I can work with foreign clients.",
@@ -174,11 +177,11 @@ export const b1Speaking: SpeakingTopic[] = [
     ],
     role: "Daniel, my engineering manager, who is supportive but busy and likes concrete requests",
     scenario:
-      "It is our monthly one-on-one. I have been working on similar landing-page projects for a long time and want more variety, but I have not said it clearly before.",
+      "It is our monthly one-on-one. I have been working on similar marketing-website projects for a long time and want more challenging work, such as backend and AI features, but I have not said it clearly before.",
     steps: [
       "Ask how things are going, what I have been working on, what gives me energy and what drains it.",
       "When I mention a problem, ask for a specific example and then ask what exactly I would like to change.",
-      "Push back a little ('The landing projects bring most of our revenue') so that I have to argue politely, and finish by asking me to summarise what we agreed.",
+      "Push back a little ('The website projects bring most of our revenue') so that I have to argue politely, and finish by asking me to summarise what we agreed.",
     ],
     focus:
       "Present Perfect Continuous (I've been working on, I've been feeling), polite requests and wishes (I'd like to, Would it be possible to, I was wondering if), giving reasons, softening phrases: to be honest, a bit, I feel",
@@ -239,7 +242,7 @@ export const b1Speaking: SpeakingTopic[] = [
         "It can't be the backend, because the API returns the right data.",
         "Це не може бути бекенд, бо API повертає правильні дані.",
       ],
-      ["It must be something in the last release.", "Мабуть, це щось в останньому релізі."],
+      ["It must be something in the last release.", "Це має бути щось в останньому релізі."],
       ["I was able to reproduce it in Safari.", "Мені вдалося відтворити це в Safari."],
       ["I'll rule that out first.", "Спершу я це виключу."],
     ],
@@ -279,7 +282,7 @@ export const b1Speaking: SpeakingTopic[] = [
       ["Can we handle that in a separate ticket?", "Можемо зробити це окремим тікетом?"],
       ["Good catch, I'll fix it.", "Добре помітив, виправлю."],
     ],
-    role: "Stefan, a strict but fair senior developer who reviewed my pull request",
+    role: "Stefan, a strict but fair staff engineer who reviewed my pull request",
     scenario:
       "I opened a pull request with a new data-fetching layer for a Next.js site. You left comments about naming, error handling, a custom hook you think is over-engineered, and missing tests. We discuss them on a call.",
     steps: [
@@ -304,7 +307,7 @@ export const b1Speaking: SpeakingTopic[] = [
       "Перевірити розуміння й запросити запитання",
     ],
     phrases: [
-      ["Let me walk you through our process.", "Давай я проведу тебе по нашому процесу."],
+      ["Let me walk you through our process.", "Розповім, як у нас влаштований процес."],
       ["Tasks are assigned in Jira every Monday.", "Задачі призначаються в Jira щопонеділка."],
       [
         "Every pull request has to be reviewed by two people.",
@@ -407,7 +410,7 @@ export const b1Speaking: SpeakingTopic[] = [
   interview("pitch", {
     title: "Tell me about yourself (повна версія)",
     situation:
-      "Співбесіда з наймаючим менеджером. Потрібна дво-трихвилинна розповідь про себе з досягненнями та причиною, чому ти тут.",
+      "Співбесіда з керівником, який наймає в команду. Потрібна дво-трихвилинна розповідь про себе з досягненнями та причиною, чому ти тут.",
     goals: [
       "Побудувати розповідь: хто я → досвід і досягнення → чому ця роль",
       "Назвати результати з цифрами й дієсловами дії",
@@ -415,13 +418,16 @@ export const b1Speaking: SpeakingTopic[] = [
     ],
     phrases: [
       [
-        "I've been working as a frontend developer for about six years.",
-        "Я працюю фронтенд-розробником близько шести років.",
+        "I've been working as a full-stack developer for about six years.",
+        "Я працюю фулстек-розробником близько шести років.",
       ],
-      ["I specialise in React and Next.js.", "Я спеціалізуюся на React і Next.js."],
       [
-        "I was responsible for the whole frontend of the project.",
-        "Я відповідав за весь фронтенд проєкту.",
+        "I specialise in React, Next.js and Node.js.",
+        "Я спеціалізуюся на React, Next.js і Node.js.",
+      ],
+      [
+        "I was responsible for the architecture of the whole project.",
+        "Я відповідав за архітектуру всього проєкту.",
       ],
       [
         "I managed to cut the page load time in half.",
@@ -436,7 +442,7 @@ export const b1Speaking: SpeakingTopic[] = [
         "Саме тому ця вакансія привернула мою увагу.",
       ],
     ],
-    role: "Thomas, a hiring manager at a European product company interviewing me for a frontend developer position",
+    role: "Thomas, a hiring manager at a European product company interviewing me for a senior full-stack developer position with a focus on AI features",
     scenario:
       "This is the first real interview after the recruiter screening. You want to understand who I am, what I have achieved and why I want this job.",
     steps: [
@@ -477,7 +483,7 @@ export const b1Speaking: SpeakingTopic[] = [
     scenario:
       "You ask behavioural questions and expect answers in the STAR format (Situation, Task, Action, Result). You have a list: a conflict in the team, a missed deadline, a mistake I made, a time I learned something quickly, a difficult client.",
     steps: [
-      "Briefly remind me of the STAR structure, then ask the questions one by one.",
+      "After my first answer, briefly remind me of the STAR structure, then ask the other questions one by one.",
       "After each answer say which part of STAR was missing or too long and ask one probing question ('What exactly did YOU do?', 'What was the result in numbers?').",
       "Ask me to repeat my weakest answer in a better and shorter form.",
     ],
@@ -520,11 +526,11 @@ export const b1Speaking: SpeakingTopic[] = [
         "Якби я робив це знову, я б раніше додав тести.",
       ],
     ],
-    role: "Andreas, a senior frontend engineer who runs the technical interview and likes to dig deeper",
+    role: "Andreas, a principal engineer who runs the technical interview and likes to dig deeper",
     scenario:
       "You ask me to walk you through a recent project: the goal, the architecture, my part, the hardest problem and what I would do differently.",
     steps: [
-      "Ask me to describe the project in two minutes, then go deeper: how the data flows, how it is deployed, how the state is managed, how we tested it.",
+      "Ask me to describe the project in two minutes, then go deeper: how the data flows between the frontend, the API and the database, how it is deployed, how we tested it.",
       "Challenge two decisions with 'Why not …?' and ask about a trade-off.",
       "Ask what the hardest bug was and what I would change if I started again.",
     ],
@@ -563,7 +569,7 @@ export const b1Speaking: SpeakingTopic[] = [
     steps: [
       "Invite my questions and answer each in two or three sentences, then stop so that I have to react and ask the next one.",
       "Give one vague answer ('It depends') and one surprising answer (for example, the team has no QA) so that I have to follow up.",
-      "If I ask a direct question with wrong word order after 'Could you tell me', help me fix it. After at least six questions, close the interview and let me thank you and ask about next steps.",
+      "If I use question word order after 'Could you tell me' (for example 'Could you tell me what is the team size?'), help me fix it. After at least six questions, close the interview and let me thank you and ask about next steps.",
     ],
     focus:
       "indirect questions (Could you tell me how…, I was wondering whether…, Do you know if…) with statement word order, would for expectations, reacting phrases (That makes sense, That's good to hear)",
@@ -618,8 +624,8 @@ export const b1Speaking: SpeakingTopic[] = [
     ],
     phrases: [
       [
-        "Could you clarify what you mean by 'dashboard'?",
-        "Могли б ви уточнити, що ви маєте на увазі під «дашбордом»?",
+        "Could you clarify what you mean by 'account area'?",
+        "Могли б ви уточнити, що ви маєте на увазі під «особистим кабінетом»?",
       ],
       ["Who is going to use it?", "Хто цим користуватиметься?"],
       ["What should happen if the payment fails?", "Що має статися, якщо оплата не пройде?"],

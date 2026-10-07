@@ -9,7 +9,7 @@ export const a0_07: Lesson = {
   grammar: "Прикметники: місце в реченні, незмінна форма; very / really / quite / too",
   vocabulary: "Описові прикметники та кольори",
   theory: [
-    { type: "h", text: "Прикметник не змінюється ніколи" },
+    { type: "h", text: "Прикметник не змінюється за родом, числом і відмінком" },
     {
       type: "p",
       text: "Українською прикметник узгоджується з іменником: новий, нова, нове, нові, нового… Англійською в нього **одна форма** на всі випадки. Множини в прикметника теж немає.",
@@ -86,7 +86,7 @@ export const a0_07: Lesson = {
     {
       id: "e2",
       type: "choice",
-      prompt: "We have two ___ monitors.",
+      prompt: "There are two ___ monitors on my desk.",
       options: ["news", "new", "a new"],
       answer: 1,
       explain: "Прикметник не має множини: new monitors.",
@@ -186,6 +186,9 @@ export const a0_07: Lesson = {
         "This is a very useful tool",
         "It is a really useful tool",
         "It's a really useful tool",
+        "This is a really useful tool",
+        "That is a very useful tool",
+        "That is a really useful tool",
       ],
       explain: "A + very + useful + tool. Useful починається зі звуку [й] → a.",
       mistakes: [
@@ -303,8 +306,8 @@ export const a0_07: Lesson = {
       en: "dark",
       uk: "темний",
       ipa: "dɑːk",
-      example: "I use a dark theme.",
-      exampleUk: "Я користуюся темною темою.",
+      example: "It is a dark theme.",
+      exampleUk: "Це темна тема.",
     },
     {
       id: "a0-07:light",
@@ -347,7 +350,9 @@ export const a0_07: Lesson = {
     text: "Olena: This is the new home page. What do you think?\nAlex: It is a nice modern design. The header is clean, and the big green button is very clear.\nMarta: I agree. But the text is too light. It is not very easy to read.\nOlena: Good point. Dark text is not a problem.\nAlex: The images are great, but they are quite big. The page is too slow on mobile.\nOlena: OK. Small images, dark text. And the colours?\nMarta: The blue links are fine. The red banner is too bright for me.\nAlex: It is a useful banner, but it is very loud.\nOlena: A quiet red banner. That is a hard task.",
     glossary: [
       { en: "What do you think?", uk: "Що ви думаєте?" },
+      { en: "I agree", uk: "я згоден / згодна" },
       { en: "easy to read", uk: "легко читати" },
+      { en: "Good point", uk: "слушне зауваження" },
       { en: "banner", uk: "банер" },
       { en: "bright", uk: "яскравий" },
       { en: "loud", uk: "гучний; крикливий" },
@@ -386,7 +391,7 @@ export const a0_07: Lesson = {
   speaking: {
     topic: "Описую сайт, офіс і техніку",
     prompt:
-      'You are my English speaking partner. My level is beginner (A0–A1), my native language is Ukrainian. I am a frontend developer. Topic: describing things — a website, my office, my devices. Grammar focus: adjectives before a noun (a modern office) and after "to be" (the office is modern); adjectives never change form; very / really / quite / too; colours.\n\nRules:\n1. Speak slowly, use very short and simple sentences.\n2. Ask me ONE question at a time: "What is your laptop like?", "What colour is your desk?", "Is your office quiet?", "What is the home page of your project like?".\n3. I must answer with two sentences: one with an adjective before a noun and one with an adjective after "to be".\n4. If I put the adjective after the noun ("an office modern"), add -s to an adjective ("news laptops"), forget the article, or use "very" where "too" is needed, say the correct sentence, ask me to repeat it, then continue.\n5. After 8 questions, describe a simple web page in 4 sentences and ask me to repeat the description.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s describe things. What is your laptop like?"',
+      'You are my English speaking partner. My level is beginner (A0–A1), my native language is Ukrainian. I am a full-stack developer. Topic: describing things — a website, my office, my devices. Grammar focus: adjectives before a noun (a modern office) and after "to be" (the office is modern); adjectives never change form; very / really / quite / too; colours.\n\nRules:\n1. Speak slowly, use very short and simple sentences.\n2. Ask me ONE question at a time: "What is your laptop like?", "What colour is your desk?", "Is your office quiet?", "What is the home page of your project like?".\n3. I must answer with two sentences: one with an adjective before a noun and one with an adjective after "to be".\n4. If I put the adjective after the noun ("an office modern"), add -s to an adjective ("news laptops"), forget the article, or use "very" where "too" is needed, say the correct sentence, ask me to repeat it, then continue.\n5. After 8 questions, describe a simple web page in 4 sentences and ask me to repeat the description.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s describe things. What is your laptop like?"',
     phrases: [
       { en: "It is a nice modern office.", uk: "Це гарний сучасний офіс." },
       { en: "The text is too light.", uk: "Текст надто світлий." },

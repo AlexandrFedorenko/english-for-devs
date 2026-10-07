@@ -67,17 +67,17 @@ const a1_13: Lesson = {
     ),
     h("Маркери"),
     p(
-      "**now**, **right now**, **at the moment** (зараз), **today**, **this week**, **currently** (наразі), **still** (досі). Стоять здебільшого в кінці речення: I'm testing it **now**.",
+      "**now**, **right now**, **at the moment** (зараз), **today**, **this week**, **currently** (наразі), **still** (досі). Стоять здебільшого в кінці речення: I'm testing it **now**. Виняток — **still** і **currently**: вони стають після to be (I'm **still** testing it).",
     ),
   ],
   exercises: [
     choice(
       "e1",
-      "Sorry, I can't talk. I ___ a meeting.",
-      ["have", "am having", "having"],
+      "Sorry, I can't talk. I ___ the demo to the client right now.",
+      ["show", "am showing", "showing"],
       1,
-      "Саме зараз → am having.",
-      { "2": "Без to be форма на -ing не працює: I **am** having." },
+      "Саме зараз → am showing.",
+      { "2": "Без to be форма на -ing не працює: I **am** showing." },
     ),
     choice(
       "e2",
@@ -127,6 +127,11 @@ const a1_13: Lesson = {
       "I am working on the payment page now",
       ["work", "at"],
       "I am + working + on.",
+      [
+        "Now I am working on the payment page",
+        "I am now working on the payment page",
+        "I am working on the payment page",
+      ],
     ),
     build(
       "e9",
@@ -137,18 +142,39 @@ const a1_13: Lesson = {
     ),
     translate(
       "e10",
-      "Я показую свій екран.",
+      "Я зараз показую свій екран.",
       [
+        "I am sharing my screen now",
+        "I'm sharing my screen right now",
         "I am sharing my screen",
-        "I'm sharing my screen",
+        "I'm sharing my screen at the moment",
+        "Now I'm sharing my screen",
+        "Right now I'm sharing my screen",
+        "I'm now sharing my screen",
+        "I am showing my screen now",
+        "I'm showing my screen right now",
         "I am showing my screen",
-        "I'm showing my screen",
+        "I'm showing my screen at the moment",
+        "Now I'm showing my screen",
+        "Right now I'm showing my screen",
       ],
       "I'm + sharing.",
       [
-        m("Пропущено to be: I**'m** sharing.", "I sharing my screen", "I showing my screen"),
-        m("Після I'm дієслово з -ing: sharing.", "I'm share my screen", "I am share my screen"),
-        m("Це відбувається зараз, тому Present Continuous: I'm sharing.", "I share my screen"),
+        m(
+          "Пропущено to be: I**'m** sharing.",
+          "I sharing my screen",
+          "I showing my screen",
+          "I sharing my screen now",
+          "I showing my screen now",
+        ),
+        m("Після I'm дієслово з -ing: sharing.", "I'm share my screen", "I'm share my screen now"),
+        m(
+          "Це відбувається зараз, тому Present Continuous: I'm sharing.",
+          "I share my screen",
+          "I share my screen now",
+          "I show my screen now",
+          "Now I share my screen",
+        ),
       ],
     ),
     translate(
@@ -164,7 +190,7 @@ const a1_13: Lesson = {
       [
         m("Пропущено to be: She **is** still working.", "She still working on it"),
         m("Still — після is: She is still working.", "She still is working on it"),
-        m("Work **on** something.", "She is still working it", "She is still working at it"),
+        m("Work **on** something.", "She is still working it"),
       ],
     ),
     dictation(
@@ -216,8 +242,8 @@ const a1_13: Lesson = {
       "look-into",
       "look into",
       "розбиратися з, досліджувати",
-      "I need to look into this problem.",
-      "Мені треба розібратися з цією проблемою.",
+      "I can look into this problem.",
+      "Я можу розібратися з цією проблемою.",
       "I'm looking into it — «я з цим розбираюся».",
     ),
     c13(
@@ -381,7 +407,7 @@ const a1_14: Lesson = {
       ],
     ),
     tip(
-      "**What are you doing?** — «Що ти (зараз) робиш?» **What do you do?** — «Ким ти працюєш?» Одне слово — і зовсім інше запитання.",
+      "**What are you doing?** — «Що ти (зараз) робиш?» **What do you do?** — «Ким ти працюєш?» Слова схожі, а запитання зовсім інше.",
     ),
   ],
   exercises: [
@@ -425,7 +451,7 @@ const a1_14: Lesson = {
     gap(
       "e7",
       "Why ___ the page loading?",
-      ["isn't", "is not"],
+      ["isn't"],
       "The page = it → isn't.",
       [
         m("З loading потрібне to be: isn't.", "doesn't", "don't"),
@@ -437,29 +463,41 @@ const a1_14: Lesson = {
       "e8",
       "Ти мене слухаєш?",
       "Are you listening to me",
-      ["do", "listen"],
+      ["do", "does"],
       "Are + you + listening. Listen **to** somebody.",
     ),
     build(
       "e9",
       "Ми зараз не записуємо зустріч.",
       "We are not recording the meeting now",
-      ["don't", "record"],
+      ["don't", "is"],
       "We are not + recording.",
+      ["Now we are not recording the meeting", "We are not recording the meeting"],
     ),
     translate(
       "e10",
-      "Що ти робиш?",
-      ["What are you doing", "What are you doing now", "What are you doing right now"],
+      "Що ти зараз робиш?",
+      [
+        "What are you doing now",
+        "What are you doing right now",
+        "What are you doing",
+        "What are you doing at the moment",
+      ],
       "What + are + you + doing.",
       [
         m(
           "To be стає перед підметом: What **are you** doing?",
           "What you are doing",
           "What you doing",
+          "What you are doing now",
+          "What you doing now",
         ),
-        m("Це означає «Ким ти працюєш?». Про цю мить: What are you doing?", "What do you do"),
-        m("З doing потрібне are, а не do.", "What do you doing"),
+        m(
+          "Це означає «Ким ти працюєш?». Про цю мить: What are you doing?",
+          "What do you do",
+          "What do you do now",
+        ),
+        m("З doing потрібне are, а не do.", "What do you doing", "What do you doing now"),
       ],
     ),
     translate(
@@ -555,8 +593,8 @@ const a1_14: Lesson = {
       "break-up",
       "break up",
       "перериватися (про зв'язок)",
-      "You break up all the time.",
-      "Ти весь час перериваєшся.",
+      "The video and the sound break up all the time.",
+      "Відео і звук весь час перериваються.",
       "You're breaking up — «тебе погано чути».",
     ),
     c14(
@@ -777,8 +815,9 @@ const a1_15: Lesson = {
       "e10",
       "Цього тижня я працюю з офісу.",
       "I am working from the office this week",
-      ["work", "in"],
+      ["work", "of"],
       "This week — тимчасово → am working.",
+      ["This week I am working from the office"],
     ),
     translate("e11", "Я знаю відповідь.", ["I know the answer"], "Know — стан → Present Simple.", [
       m(
@@ -794,6 +833,10 @@ const a1_15: Lesson = {
         "He usually works from home, but today he is in the office",
         "He usually works from home but today he's in the office",
         "Usually he works from home, but today he is in the office",
+        "He usually works from home, but he is in the office today",
+        "He usually works from home, but today he is at the office",
+        "He normally works from home, but today he is in the office",
+        "He usually works at home, but today he is in the office",
       ],
       "Usually → works. Сьогодні → is in the office.",
       [
@@ -879,7 +922,7 @@ const a1_15: Lesson = {
       "останнім часом, цими днями",
       "I'm reading a lot these days.",
       "Останнім часом я багато читаю.",
-      "Типовий маркер Present Continuous.",
+      "Часто вживається з Present Continuous.",
     ),
     c15(
       "normally",
@@ -902,21 +945,21 @@ const a1_15: Lesson = {
     questions: [
       q(
         "r1",
-        "Where does Alex normally work?",
+        "Where does the author normally work?",
         ["in the office", "from home", "in a cafe"],
         1,
         "I normally work from home.",
       ),
       q(
         "r2",
-        "What is Alex doing this week?",
+        "What is the author doing this week?",
         ["He is doing the team lead's job.", "He is writing a lot of code.", "He is on holiday."],
         0,
         "I'm doing her job for now.",
       ),
       q(
         "r3",
-        "What does Alex know now?",
+        "What does the author know now?",
         [
           "He likes meetings.",
           "The client wants a complex site.",
@@ -1063,8 +1106,8 @@ const a1_16: Lesson = {
     gap("e5", "I'd like ___ ask a question.", ["to"], "Would like + to + дієслово.", [
       m("Після would like — to, не for.", "for"),
     ]),
-    gap("e6", "Do you want ___ see the new design? (see)", ["to"], "Want + to + дієслово.", [
-      m("Після want — to.", "for", "see"),
+    gap("e6", "Do you want ___ see the new design?", ["to"], "Want + to + дієслово.", [
+      m("Після want — to.", "for"),
     ]),
     gap(
       "e7",
@@ -1085,20 +1128,26 @@ const a1_16: Lesson = {
       "e9",
       "Я хотів би обговорити дедлайн.",
       "I would like to discuss the deadline",
-      ["discussing", "want"],
+      ["discussing", "about"],
       "Would like + to + discuss. Після discuss немає about.",
     ),
     build(
       "e10",
       "Нам треба виправити це сьогодні.",
       "We need to fix it today",
-      ["fixing", "must"],
+      ["fixing", "needs"],
       "Need + to + fix + it.",
+      ["Today we need to fix it"],
     ),
     translate(
       "e11",
       "Я хочу вивчити англійську.",
-      ["I want to learn English", "I'd like to learn English", "I would like to learn English"],
+      [
+        "I want to learn English",
+        "I want to study English",
+        "I'd like to learn English",
+        "I would like to learn English",
+      ],
       "Want + to + learn.",
       [
         m("Після want потрібне to: want **to** learn.", "I want learn English"),
@@ -1115,6 +1164,7 @@ const a1_16: Lesson = {
         "I would like some coffee, please",
         "I'd like a coffee please",
         "I'd like coffee, please",
+        "I'd like a cup of coffee, please",
       ],
       "I'd like + a coffee.",
       [
@@ -1134,6 +1184,7 @@ const a1_16: Lesson = {
         "I want you to check this",
         "I'd like you to check it",
         "I would like you to check it",
+        "I'd like you to check this",
       ],
       "Want + you + to + check.",
       [
@@ -1312,7 +1363,7 @@ const a1_17: Lesson = {
         ["приголосна + голосна + приголосна", "подвоєння + er", "big → bigger, hot → hotter"],
         ["закінчується на -y", "y → ier", "easy → easier, busy → busier, happy → happier"],
         [
-          "довгий (2+ склади)",
+          "довгий (2+ склади, крім тих, що на -y)",
           "more + прикметник",
           "more expensive, more important, more difficult",
         ],
@@ -1426,6 +1477,7 @@ const a1_17: Lesson = {
       "The new version is much better",
       ["very", "more"],
       "Much + better.",
+      ["The new version is very much better"],
     ),
     translate(
       "e11",
@@ -1435,6 +1487,10 @@ const a1_17: Lesson = {
         "This way is simpler",
         "This method is easier",
         "This method is simpler",
+        "This approach is easier",
+        "This approach is simpler",
+        "This way is more simple",
+        "This method is more simple",
       ],
       "Easy → easier, simple → simpler.",
       [
@@ -1462,7 +1518,7 @@ const a1_17: Lesson = {
       "e14",
       "Порівняй два інструменти, фреймворки або сервіси, якими ти користувався: 5–6 речень. Що швидше, простіше, дорожче, краще для чого.",
       30,
-      "Next.js is more popular than Gatsby. It is faster and easier for big projects. Gatsby is simpler for a small blog. The docs of Next.js are much better. The hosting is a bit more expensive. For me Next.js is better.",
+      "Next.js is more popular than Gatsby. It is faster and easier for big projects. Gatsby is simpler for a small blog. The Next.js docs are much better. The hosting is a bit more expensive. For me Next.js is better.",
       "-er або more + прикметник + than.",
     ),
   ],
@@ -1861,7 +1917,7 @@ const a1_18: Lesson = {
   ],
   reading: {
     title: "The team awards",
-    text: "Every December our team has funny awards. Here are the winners of this year.\n\nThe fastest developer is Ivan. He closes more tasks than anyone. But he also has the most bugs.\n\nThe best designer is Olena. It is the easiest decision: she is our only designer.\n\nThe longest meeting of the year is our planning in March. It is three hours long, and it is the worst day of the spring.\n\nThe most important person in the team is Marta. She talks to the most difficult client in the world.\n\nAnd the award for the most expensive mistake goes to me. One wrong line in the config, and the biggest sale of the year starts two days early.",
+    text: "Every December our team has funny awards. Here are the winners for this year.\n\nThe fastest developer is Ivan. He closes more tasks than anyone. But he also has the most bugs.\n\nThe best designer is Olena. It is the easiest decision: she is our only designer.\n\nThe longest meeting of the year is our planning in March. It is three hours long, and it is the worst day of the spring.\n\nThe most important person in the team is Marta. She talks to the most difficult client in the world.\n\nAnd the award for the most expensive mistake goes to me. One wrong line in the config, and the biggest sale of the year starts two days early.",
     glossary: [
       { en: "award", uk: "нагорода" },
       { en: "winner", uk: "переможець" },
@@ -1872,21 +1928,21 @@ const a1_18: Lesson = {
     questions: [
       q(
         "r1",
-        "Why was the designer award the easiest decision?",
+        "Why is the designer award the easiest decision?",
         ["Olena is the fastest.", "Olena is the only designer.", "Olena has the most bugs."],
         1,
         "She is our only designer.",
       ),
       q(
         "r2",
-        "What was the worst day of the spring?",
+        "What is the worst day of the spring?",
         ["the day of the longest meeting", "the day of the sale", "the first day of March"],
         0,
         "The longest meeting… it is the worst day of the spring.",
       ),
       q(
         "r3",
-        "Who made the most expensive mistake?",
+        "Who gets the award for the most expensive mistake?",
         ["Ivan", "Marta", "the author of the text"],
         2,
         "The award for the most expensive mistake goes to me.",

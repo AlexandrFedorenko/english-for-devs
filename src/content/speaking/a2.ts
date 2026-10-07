@@ -119,7 +119,7 @@ export const a2Speaking: SpeakingTopic[] = [
     ],
     role: "Olivia, a scrum master who runs the daily stand-up of an international team",
     scenario:
-      "It is the daily stand-up. I am a frontend developer in your team working on a marketing website. You ask for my update and then ask follow-up questions.",
+      "It is the daily stand-up. I am a developer on your team working on a web application. You ask for my update and then ask follow-up questions.",
     steps: [
       "Ask for my update: yesterday, today, blockers. Let me finish before you react.",
       "Ask three follow-up questions: is the pull request ready yet, when I will finish, who can unblock me.",
@@ -137,7 +137,7 @@ export const a2Speaking: SpeakingTopic[] = [
   work("ask-for-help", {
     title: "Попросити колегу про допомогу",
     situation:
-      "Ти застряг із задачею і пишеш у дзвінок сеньйору: треба ввічливо попросити про час і коротко описати проблему.",
+      "Ти застряг із задачею і дзвониш колезі, який найкраще знає цю частину системи: треба ввічливо попросити про час і коротко описати проблему.",
     goals: [
       "Увічливо попросити: Could you…? Do you have a minute?",
       "Описати, що вже спробував: I've tried…, I checked…",
@@ -145,13 +145,13 @@ export const a2Speaking: SpeakingTopic[] = [
     ],
     phrases: [
       ["Do you have a minute?", "Маєш хвилинку?"],
-      ["Could you help me with something?", "Міг би ти мені дещо допомогти?"],
+      ["Could you help me with something?", "Міг би ти мені з дечим допомогти?"],
       ["I've already tried clearing the cache.", "Я вже пробував очистити кеш."],
       ["I don't understand why it fails.", "Я не розумію, чому воно падає."],
       ["Can I share my screen?", "Можна я покажу екран?"],
       ["Thanks, that really helped.", "Дякую, це справді допомогло."],
     ],
-    role: "David, a busy but friendly senior developer in my team",
+    role: "David, a busy but friendly developer on my team who knows this part of the system best",
     scenario:
       "I call you because I am stuck: a form on the website does not send data on the production server but works on my computer. You are in the middle of your own task.",
     steps: [
@@ -170,7 +170,7 @@ export const a2Speaking: SpeakingTopic[] = [
     situation:
       "Тестувальниця знайшла баг і просить пояснити, що сталося, коли і що ти збираєшся робити.",
     goals: [
-      "Описати, що сталося: when I click…, the page crashed",
+      "Описати, що сталося: when I click…, the page crashes",
       "Ужити Past Continuous для тла: I was testing when…",
       "Сказати про наступні кроки: I'll fix it, I'm going to check",
     ],
@@ -221,7 +221,7 @@ export const a2Speaking: SpeakingTopic[] = [
     ],
     role: "James, a team lead who plans the week with each developer",
     scenario:
-      "It is Monday. There are five tasks for the week (a new landing page, a form bug, a blog template in WordPress, a speed problem, a small text change) and you want to know which ones I will take and when they will be ready.",
+      "It is Monday. There are five tasks for the week (a new landing page, a form bug, a new API endpoint, a speed problem, a small text change) and you want to know which ones I will take and when they will be ready.",
     steps: [
       "Read the tasks one by one and ask whether I can take each of them and how long it will take.",
       "Add a surprise: the client wants one more thing by Wednesday. Ask what I have to move.",
@@ -276,13 +276,16 @@ export const a2Speaking: SpeakingTopic[] = [
     ],
     phrases: [
       [
-        "I'm a frontend developer with six years of experience.",
-        "Я фронтенд-розробник із шістьма роками досвіду.",
+        "I'm a full-stack developer with six years of experience.",
+        "Я фулстек-розробник із шістьма роками досвіду.",
       ],
-      ["I mostly work with React and Next.js.", "Я здебільшого працюю з React і Next.js."],
       [
-        "I've built many landing pages and corporate websites.",
-        "Я зробив багато лендінгів і корпоративних сайтів.",
+        "I mostly work with React, Next.js and Node.js.",
+        "Я здебільшого працюю з React, Next.js і Node.js.",
+      ],
+      [
+        "I've built many web apps and a few AI agents.",
+        "Я зробив багато вебзастосунків і кілька ШІ-агентів.",
       ],
       ["Now I'm looking for more complex projects.", "Зараз я шукаю складніші проєкти."],
       ["I can start in a month.", "Я можу почати за місяць."],
@@ -290,7 +293,7 @@ export const a2Speaking: SpeakingTopic[] = [
     ],
     role: "Emily, a friendly recruiter from a European software company who does a short first screening call",
     scenario:
-      "This is a 10-minute screening call for a frontend developer position. You check my English and basic facts about my experience.",
+      "This is a 10-minute screening call for a senior full-stack developer position. You check my English and basic facts about my experience.",
     steps: [
       "Start with 'Tell me about yourself' and let me speak for about a minute without interrupting.",
       "Then ask simple screening questions: how long I have worked as a developer, which technologies I use, why I am looking for a new job, when I can start, whether I have worked with foreign clients.",
@@ -325,10 +328,10 @@ export const a2Speaking: SpeakingTopic[] = [
     ],
     role: "Mark, a technical recruiter who goes through a list of technologies from the job description",
     scenario:
-      "You have a checklist: React, Next.js, TypeScript, WordPress, Contentful, Docker, testing, Git, CI/CD, Figma. For each one you ask whether I have used it, for how long and on what kind of project.",
+      "You have a checklist: React, Next.js, TypeScript, Node.js, PostgreSQL, Docker, testing, CI/CD, LLM APIs, AI agents. For each one you ask whether I have used it, for how long and on what kind of project.",
     steps: [
       "Ask about the technologies one by one with 'Have you ever…?' or 'How long have you…?', then one detail question in the past ('When did you last use it? What did you build?').",
-      "Include two technologies I probably have not used, to see how I say 'no' in a positive way.",
+      "Include two technologies I probably have not used (for example Vue and Kubernetes), to see how I say 'no' in a positive way.",
       "At the end ask me which three technologies I know best and why.",
     ],
     focus:
@@ -378,7 +381,7 @@ export const a2Speaking: SpeakingTopic[] = [
     ],
     phrases: [
       [
-        "I'd like to check in for the flight to Lisbon.",
+        "I'd like to check in for the flight to Dublin.",
         "Я хотів би зареєструватися на рейс до Лісабона.",
       ],
       ["I have one bag to check in.", "У мене одна валіза в багаж."],
@@ -387,9 +390,9 @@ export const a2Speaking: SpeakingTopic[] = [
       ["I'm here for a conference.", "Я тут на конференції."],
       ["I'm staying for five days.", "Я пробуду п'ять днів."],
     ],
-    role: "first a check-in agent at the airport, then a security officer, then a border officer in Lisbon",
+    role: "first a check-in agent at the airport, then a security officer, then a border officer in Dublin",
     scenario:
-      "I am flying from Warsaw to Lisbon for a tech conference. I go through check-in, security and passport control. Tell me each time you change the role.",
+      "I am flying from Warsaw to Dublin for a tech conference. I go through check-in, security and passport control. Tell me each time you change the role.",
     steps: [
       "As the check-in agent: ask for my passport, bags, seat preference; tell me the gate and boarding time and then ask me to repeat them.",
       "As the security officer: ask about my laptop, liquids and what is in my pockets.",
@@ -420,7 +423,7 @@ export const a2Speaking: SpeakingTopic[] = [
     ],
     role: "a polite receptionist at a hotel in Vienna",
     scenario:
-      "I arrive at your hotel after a long trip. First I check in. Twenty minutes later I come back to the reception because there are problems in my room and I need the internet for work.",
+      "I arrive at your hotel after a long trip. First I check in. Twenty minutes later I come back to reception because there are problems in my room and I need the internet for work.",
     steps: [
       "Check me in: ask for my name, passport, number of nights; explain breakfast and check-out and answer my questions.",
       "Then say 'Twenty minutes later…' and ask how you can help. Ask me to describe each problem exactly.",

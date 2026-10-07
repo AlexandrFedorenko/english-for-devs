@@ -63,7 +63,7 @@ export const a1_09: Lesson = {
     { type: "h", text: "Have не тільки про речі" },
     {
       type: "p",
-      text: "З have утворюється багато сталих зв'язок: **have time** (мати час), **have a question** (мати запитання), **have an idea**, **have a problem**, **have access to** (мати доступ до), **have experience with** (мати досвід із), **have a meeting**, **have lunch**. У значенні дії (have lunch, have a meeting) замінити його на have got не можна.",
+      text: "З have утворюється багато сталих зв'язок: **have time** (мати час), **have a question** (мати запитання), **have an idea**, **have a problem**, **have access to** (мати доступ до), **have experience with** (мати досвід із), **have a meeting**, **have lunch**. У значенні дії (have lunch — «обідати») замінити його на have got не можна.",
     },
   ],
   exercises: [
@@ -150,6 +150,7 @@ export const a1_09: Lesson = {
       answer: "Do you have experience with TypeScript",
       extra: ["are", "got"],
       explain: "Do you have + experience + with.",
+      alt: ["Have you got experience with TypeScript"],
     },
     {
       id: "e10",
@@ -182,6 +183,8 @@ export const a1_09: Lesson = {
         "We do not have time",
         "We haven't got time",
         "We have no time",
+        "We've got no time",
+        "We don't have any time",
         "We don't have the time",
       ],
       explain: "We don't have time. Time тут без артикля.",
@@ -340,7 +343,7 @@ export const a1_09: Lesson = {
   ],
   reading: {
     title: "My home office",
-    text: "I work from home, so I have my own office. It is a small room, but it has everything I need.\n\nI have a MacBook and two monitors. I don't have a printer, because I don't need it. I have three devices for testing: an old iPhone, an Android phone and a tablet.\n\nMy internet is fast, but I also have a mobile router. We sometimes have problems with electricity, so I have a big battery too. It has enough power for six hours of work.\n\nMy colleague Ivan doesn't have a home office. He has two small children, so he works in a coworking space. He says he has both: silence and coffee.",
+    text: "I work from home, so I have my own office. It is a small room, but it has everything I need.\n\nI have a MacBook and two monitors. I don't have a printer, because I don't need one. I have three devices for testing: an old iPhone, an Android phone and a tablet.\n\nMy internet is fast, but I also have a mobile router. We sometimes have problems with electricity, so I have a big battery too. It has enough power for six hours of work.\n\nMy colleague Ivan doesn't have a home office. He has two small children, so he works in a coworking space. He says he has both: silence and coffee.",
     glossary: [
       { en: "everything I need", uk: "усе, що мені потрібно" },
       { en: "electricity", uk: "електрика" },
@@ -352,10 +355,10 @@ export const a1_09: Lesson = {
       {
         id: "r1",
         type: "choice",
-        prompt: "Why doesn't Alex have a printer?",
-        options: ["It is expensive.", "He doesn't need it.", "The room is small."],
+        prompt: "Why doesn't the writer have a printer?",
+        options: ["It is expensive.", "He doesn't need one.", "The room is small."],
         answer: 1,
-        explain: "I don't have a printer, because I don't need it.",
+        explain: "I don't have a printer, because I don't need one.",
       },
       {
         id: "r2",
@@ -382,7 +385,7 @@ export const a1_09: Lesson = {
   speaking: {
     topic: "Що в мене є для роботи",
     prompt:
-      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a frontend developer. Topic: my equipment, accounts, access and resources at work. Grammar focus: have / has in Present Simple — positive, negative with don\'t / doesn\'t have, questions with Do / Does … have? Also recognise "have got".\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time: "Do you have a home office?", "What devices do you have?", "Does your team have a designer?", "Do you have access to the server?".\n3. I must answer with a short answer and one more full sentence.\n4. After 6 questions, switch: I ask you 6 questions with "Do you have…?" / "Does your … have…?".\n5. If I say "I haven\'t a…", "he have", "he doesn\'t has" or "at me is…", say the correct sentence, ask me to repeat it, then continue.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about your workplace. Do you have a home office?"',
+      'You are my English speaking partner. My level is A1, my native language is Ukrainian. I am a full-stack developer. Topic: my equipment, accounts, access and resources at work. Grammar focus: have / has in Present Simple — positive, negative with don\'t / doesn\'t have, questions with Do / Does … have? Also recognise "have got".\n\nRules:\n1. Speak slowly, use short and simple sentences.\n2. Ask me ONE question at a time: "Do you have a home office?", "What devices do you have?", "Does your team have a designer?", "Do you have access to the server?".\n3. I must answer with a short answer and one more full sentence.\n4. After 6 questions, switch: I ask you 6 questions with "Do you have…?" / "Does your … have…?".\n5. If I say "I haven\'t a…", "he have", "he doesn\'t has" or "at me is…", say the correct sentence, ask me to repeat it, then continue.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s talk about your workplace. Do you have a home office?"',
     phrases: [
       { en: "I have a question.", uk: "У мене є запитання." },
       { en: "Do you have a minute?", uk: "Маєш хвилинку?" },

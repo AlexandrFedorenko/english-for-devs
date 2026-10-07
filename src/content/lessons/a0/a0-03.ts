@@ -134,9 +134,9 @@ export const a0_03: Lesson = {
     {
       id: "e6",
       type: "gap",
-      prompt: "___ is a printer over there, near the window.",
+      prompt: "What is ___ over there, near the window?",
       hint: "це/то",
-      answers: ["That"],
+      answers: ["that"],
       explain: "Over there («он там») — предмет далеко, він один: that.",
       mistakes: [
         {
@@ -166,7 +166,7 @@ export const a0_03: Lesson = {
       id: "e9",
       type: "translate",
       promptUk: "Це клавіатура.",
-      answers: ["This is a keyboard", "It is a keyboard", "It's a keyboard"],
+      answers: ["This is a keyboard", "It is a keyboard", "It's a keyboard", "That is a keyboard"],
       explain: "Один предмет → потрібен артикль a: This is a keyboard.",
       mistakes: [
         {
@@ -183,7 +183,7 @@ export const a0_03: Lesson = {
       id: "e10",
       type: "translate",
       promptUk: "Це мої файли.",
-      answers: ["These are my files"],
+      answers: ["These are my files", "Those are my files", "They are my files"],
       explain: "Files — множина, тому these + are. Після my артикль не потрібен.",
       mistakes: [
         {

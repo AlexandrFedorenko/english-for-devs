@@ -148,6 +148,7 @@ export const a0_05: Lesson = {
       type: "build",
       promptUk: "Дзвінок о третій у п'ятницю.",
       answer: "The call is at three on Friday",
+      alt: ["The call is on Friday at three"],
       extra: ["in", "to"],
       explain: "Час → at three, день → on Friday. Спочатку зазвичай час, потім день.",
     },
@@ -164,7 +165,7 @@ export const a0_05: Lesson = {
       id: "e10",
       type: "translate",
       promptUk: "Зустріч у середу.",
-      answers: ["The meeting is on Wednesday"],
+      answers: ["The meeting is on Wednesday", "The meeting's on Wednesday"],
       explain: "День тижня → on Wednesday, з великої літери. Meeting конкретний → the meeting.",
       mistakes: [
         {
@@ -192,6 +193,7 @@ export const a0_05: Lesson = {
         "I'm free at 5",
         "I am free at five o'clock",
         "I'm free at five o'clock",
+        "I am free at 5 o'clock",
       ],
       explain: "Точний час → at five.",
       mistakes: [

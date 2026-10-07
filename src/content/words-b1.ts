@@ -82,7 +82,7 @@ export const wordPacksB1: WordPack[] = [
       w(
         "w-b1-feelings:ashamed",
         "ashamed",
-        "присоромлений",
+        "засоромлений; якому соромно",
         "He felt ashamed of his rude answer.",
         "Йому було соромно за свою грубу відповідь.",
         "Ashamed of something. Не плутай з embarrassed — «ніяково».",
@@ -166,9 +166,9 @@ export const wordPacksB1: WordPack[] = [
       w(
         "w-b1-feelings:moody",
         "moody",
-        "примхливий, з мінливим настроєм",
+        "з мінливим настроєм; похмурий, не в гуморі",
         "He gets moody when he doesn't sleep enough.",
-        "Він стає дратівливим, коли не висипається.",
+        "Він стає похмурим і дратівливим, коли не висипається.",
       ),
     ],
   },
@@ -216,7 +216,7 @@ export const wordPacksB1: WordPack[] = [
         "заперечувати",
         "He didn't deny that the bug was his.",
         "Він не заперечував, що баг був його.",
-        "Після deny — герундій: deny doing something.",
+        "Deny that… або deny + герундій: deny doing something.",
       ),
       w(
         "w-b1-opinions:complain",
@@ -717,7 +717,7 @@ export const wordPacksB1: WordPack[] = [
         "assign",
         "призначати",
         "Please assign this ticket to me.",
-        "Будь ласка, признач цей тікет на мене.",
+        "Будь ласка, признач цей тікет мені.",
         "Assign something to somebody.",
       ),
       w(

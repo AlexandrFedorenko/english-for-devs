@@ -18,7 +18,7 @@ export const a0_04: Lesson = {
         ["you", "your — твій, ваш", "your code"],
         ["he", "his — його", "his task"],
         ["she", "her — її", "her idea"],
-        ["it", "its — його (про річ)", "its name"],
+        ["it", "its — його, її (про річ)", "its name"],
         ["we", "our — наш", "our team"],
         ["they", "their — їхній", "their office"],
       ],
@@ -69,7 +69,7 @@ export const a0_04: Lesson = {
     },
     {
       type: "tip",
-      text: "Так само 's буває двох видів: Olena**'s** laptop (чий?) і Olena**'s** busy (= Olena is). Після присвійного 's завжди стоїть іменник.",
+      text: "Так само 's буває двох видів: Olena**'s** laptop (чий?) і Olena**'s** busy (= Olena is). Після присвійного 's зазвичай стоїть іменник (можна з прикметником: Olena's new laptop).",
     },
   ],
   exercises: [
@@ -160,7 +160,12 @@ export const a0_04: Lesson = {
       id: "e9",
       type: "translate",
       promptUk: "Це наш новий проєкт.",
-      answers: ["This is our new project", "It is our new project", "It's our new project"],
+      answers: [
+        "This is our new project",
+        "It is our new project",
+        "It's our new project",
+        "That is our new project",
+      ],
       explain: "Our + new + project. Після our артикль не потрібен.",
       mistakes: [
         {
@@ -246,7 +251,7 @@ export const a0_04: Lesson = {
       ipa: "ˈpeərənts",
       example: "My parents are at home.",
       exampleUk: "Мої батьки вдома.",
-      note: "Хибний друг: parents — тільки мама й тато. Родичі загалом — relatives.",
+      note: "Увага: parents — тільки мама й тато. Родичі загалом — relatives.",
     },
     {
       id: "a0-04:friend",
@@ -304,7 +309,7 @@ export const a0_04: Lesson = {
   ],
   reading: {
     title: "Our team",
-    text: "This is our team. We are five people.\n\nMarta is our team lead. Her job is hard, but she is very good. Ivan is a backend developer. His code is clean, and his jokes are bad. Olena is our designer. Olena's ideas are always great.\n\nDavid is our client. He is from London. His company is small, but its app is very popular. David's emails are long, and our answers are short.\n\nAnd this is me. My name is Alex, and my desk is near the coffee machine.",
+    text: "This is our team. We are a team of five people.\n\nMarta is our team lead. Her job is hard, but she is very good. Ivan is a backend developer. His code is clean, and his jokes are bad. Olena is our designer. Olena's ideas are always great.\n\nDavid is our client. He is from London. His company is small, but its app is very popular. David's emails are long, and our answers are short.\n\nAnd this is me. My name is Alex, and my desk is near the coffee machine.",
     glossary: [
       { en: "team lead", uk: "тімлід" },
       { en: "clean code", uk: "чистий код" },

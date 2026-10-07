@@ -304,7 +304,7 @@ export const a0_01: Lesson = {
       { en: "I'm from Ukraine.", uk: "Я з України." },
       { en: "I'm a frontend developer.", uk: "Я фронтенд-розробник." },
       { en: "This is my colleague. She is a designer.", uk: "Це моя колега. Вона дизайнер." },
-      { en: "Sorry, can you repeat, please?", uk: "Вибачте, можете повторити?" },
+      { en: "Sorry, can you repeat that, please?", uk: "Вибачте, можете повторити?" },
     ],
   },
   listening: [
