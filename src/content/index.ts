@@ -24,6 +24,12 @@ import { a2Unit1 } from "./lessons/a2/unit1";
 import { a2Unit2 } from "./lessons/a2/unit2";
 import { a2Unit3 } from "./lessons/a2/unit3";
 import { a2Unit4 } from "./lessons/a2/unit4";
+import { b1Unit1 } from "./lessons/b1/unit1";
+import { b1Unit2 } from "./lessons/b1/unit2";
+import { b1Unit2b } from "./lessons/b1/unit2b";
+import { b1Unit3 } from "./lessons/b1/unit3";
+import { b1Unit4 } from "./lessons/b1/unit4";
+import { b1Unit4b } from "./lessons/b1/unit4b";
 import { levels } from "./levels";
 import { phrasePacks } from "./phrases";
 import { reference } from "./reference";
@@ -31,6 +37,7 @@ import { tenseContrasts, tenses } from "./tenses";
 import { a0Test } from "./tests/a0";
 import { a1Test } from "./tests/a1";
 import { a2Test } from "./tests/a2";
+import { b1Test } from "./tests/b1";
 import type { Card, Lesson, LevelId, LevelTest } from "./types";
 import { wordPacks } from "./words";
 
@@ -45,8 +52,14 @@ const lessonList: Lesson[] = [
   ...a2Unit2,
   ...a2Unit3,
   ...a2Unit4,
+  ...b1Unit1,
+  ...b1Unit2,
+  ...b1Unit2b,
+  ...b1Unit3,
+  ...b1Unit4,
+  ...b1Unit4b,
 ];
-const testList: LevelTest[] = [a0Test, a1Test, a2Test];
+const testList: LevelTest[] = [a0Test, a1Test, a2Test, b1Test];
 
 export { levels, phrasePacks, reference, tenseContrasts, tenses, wordPacks };
 

@@ -42,8 +42,38 @@ const CONTRACTIONS: [RegExp, string][] = [
   [/'re\b/g, " are"],
   [/'ve\b/g, " have"],
   [/'ll\b/g, " will"],
-  [/'d\b/g, " would"],
 ];
+
+/** Words that may stand between an auxiliary and the main verb. */
+const MID_ADVERBS = new Set(["not", "never", "already", "just", "also", "really", "probably"]);
+
+/** Past participles that differ from the base form: after them 'd can only be "had". */
+const PARTICIPLES = new Set(
+  (
+    "been had known seen done gone made taken written given told said found left lost broken " +
+    "forgotten chosen spoken got gotten thought brought bought built sent spent kept meant met " +
+    "paid sold heard felt held understood begun shown fallen eaten driven grown caught taught " +
+    "woken worn won slept stood sat"
+  ).split(" "),
+);
+
+/**
+ * "'d" is "had" before a past participle (and in "'d better"), otherwise "would".
+ * Forms identical to the base verb (put, read, run) stay ambiguous and resolve to "would",
+ * so lessons list "had" explicitly for those.
+ */
+function expandD(s: string): string {
+  return s.replace(/'d\b((?:\s+\w+){0,3})/g, (_all, tail: string) => {
+    const next = tail
+      .trim()
+      .split(/\s+/)
+      .find((w) => w && !MID_ADVERBS.has(w));
+    const had =
+      next !== undefined &&
+      (next === "better" || PARTICIPLES.has(next) || /\w{2,}(?<!e)ed$/.test(next));
+    return (had ? " had" : " would") + tail;
+  });
+}
 
 /** Lowercase, unify quotes, expand contractions, drop punctuation. */
 export function normalize(input: string): string {
@@ -53,7 +83,7 @@ export function normalize(input: string): string {
     .replace(/[“”]/g, '"')
     .trim();
   for (const [re, to] of CONTRACTIONS) s = s.replace(re, to);
-  return s
+  return expandD(s)
     .replace(/[.,!?;:"()]/g, " ")
     .replace(/\s+/g, " ")
     .trim();

@@ -24,16 +24,23 @@ export default async function WordsPage() {
         </p>
       </div>
 
-      <nav className="card p-4" aria-label="Набори слів">
-        <ul className="flex flex-wrap gap-x-5 gap-y-1">
-          {wordPacks.map((p) => (
-            <li key={p.id}>
-              <a href={`#${p.id}`} className="text-accent underline underline-offset-4">
-                {p.title}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <nav className="card space-y-3 p-4" aria-label="Набори слів">
+        {(["a1", "a2", "b1"] as const).map((level) => (
+          <div key={level} className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+            <span className="eyebrow w-8 shrink-0">{level.toUpperCase()}</span>
+            {wordPacks
+              .filter((p) => p.level === level)
+              .map((p) => (
+                <a
+                  key={p.id}
+                  href={`#${p.id}`}
+                  className="text-accent underline underline-offset-4"
+                >
+                  {p.title}
+                </a>
+              ))}
+          </div>
+        ))}
       </nav>
 
       {wordPacks.map((pack) => {

@@ -44,7 +44,7 @@ export type PhrasePack = z.infer<typeof PhrasePackSchema>;
 /* ------------------------------ Word packs ---------------------------- */
 
 export const WordPackSchema = z.object({
-  id: z.string().regex(/^w-[a-z-]+$/),
+  id: z.string().regex(/^w-[a-z0-9-]+$/),
   level: LevelId,
   title: z.string(),
   description: z.string(),

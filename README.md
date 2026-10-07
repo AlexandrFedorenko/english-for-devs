@@ -15,14 +15,14 @@ The interface and all explanations are in Ukrainian.
 | **Checking** | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes |
 | **AI tutor (optional)** | OpenRouter reviews free writing and explains a mistake in more detail |
 | **Flashcards** | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day) |
-| **Word packs** | Thematic vocabulary on top of lesson words (200 words for A1 so far); a pack can be added to the flashcard deck |
+| **Word packs** | Thematic vocabulary on top of lesson words (480 words: 200 for A1, 140 for A2, 140 for B1); a pack can be added to the flashcard deck |
 | **Phrasebook** | Ready-made phrases by situation (stand-up, calls, code review, small talk); a pack can be added to the flashcard deck |
 | **Tenses** | One card per tense: forms, uses, markers, typical mistakes, contrast with Ukrainian, a short drill; plus "which of the two" tables |
 | **Reference** | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions |
 | **Level tests** | A final test per level with a pass mark and a list of lessons to repeat |
 
 Course map: 85 lessons across A0, A1, A2 and B1 (`src/content/levels.ts`).
-Currently written: level A0 (8 lessons + final test) all of A1 (24 lessons + final test) and all of A2 (26 lessons + final test). Planned lessons are shown as "у розробці".
+All 85 lessons are written, and each level ends with a final test: A0 (8 lessons), A1 (24), A2 (26), B1 (27).
 
 ## Run
 

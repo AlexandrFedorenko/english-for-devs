@@ -1,6 +1,8 @@
 import type { Card, WordPack } from "./types";
+import { wordPacksA2 } from "./words-a2";
+import { wordPacksB1 } from "./words-b1";
 
-const w = (
+export const w = (
   id: string,
   en: string,
   uk: string,
@@ -15,7 +17,7 @@ const w = (
  * at A1), so these packs close the gap. A word that is already a lesson card is
  * never repeated here — the content tests enforce that.
  */
-export const wordPacks: WordPack[] = [
+const wordPacksA1: WordPack[] = [
   {
     id: "w-verbs-core",
     level: "a1",
@@ -1514,3 +1516,5 @@ export const wordPacks: WordPack[] = [
     ],
   },
 ];
+
+export const wordPacks: WordPack[] = [...wordPacksA1, ...wordPacksA2, ...wordPacksB1];

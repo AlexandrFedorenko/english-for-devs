@@ -18,6 +18,20 @@ describe("normalize", () => {
   });
 });
 
+describe("normalize: 'd", () => {
+  it('is "had" before a past participle and "would" before a base verb', () => {
+    expect(normalize("If I'd known, I'd have called")).toBe("if i had known i would have called");
+    expect(normalize("I'd already tested it")).toBe("i had already tested it");
+    expect(normalize("You'd better check")).toBe("you had better check");
+    expect(normalize("I'd need a day")).toBe("i would need a day");
+    expect(normalize("I'd like to")).toBe("i would like to");
+  });
+  it('does not let "would" pass for a past perfect', () => {
+    const r = checkText("would asked", { answers: ["had asked", "'d asked"] });
+    expect(r.verdict).toBe("wrong");
+  });
+});
+
 describe("levenshtein", () => {
   it("counts edits and treats a swap as one", () => {
     expect(levenshtein("kitten", "sitting")).toBe(3);
