@@ -13,13 +13,13 @@ import { falseFriends, rule, trap, variant } from "./kit";
  */
 export interface LessonExtras {
   goals?: string[];
-  dialogue: Dialogue;
-  rule: string;
+  dialogue?: Dialogue;
+  rule?: string;
   trap?: string;
   falseFriends?: [string, string, string][];
   variant?: string;
-  summary: { points: string[]; bridge?: string };
-  selfCheck: { q: string; a: string }[];
+  summary?: { points: string[]; bridge?: string };
+  selfCheck?: { q: string; a: string }[];
   drills?: Exercise[];
 }
 
@@ -30,7 +30,7 @@ export function withExtras(lesson: Lesson, extras?: LessonExtras): Lesson {
     ...(extras.trap ? [trap(extras.trap)] : []),
     ...(extras.falseFriends ? [falseFriends(...extras.falseFriends)] : []),
     ...(extras.variant ? [variant(extras.variant)] : []),
-    rule(extras.rule),
+    ...(extras.rule ? [rule(extras.rule)] : []),
   ];
   return {
     ...lesson,
