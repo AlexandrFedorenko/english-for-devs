@@ -41,6 +41,69 @@ if (!existsSync(path.join(standalone, "server.js"))) {
   throw new Error("Run `npm run desktop:build` (it builds Next.js first).");
 }
 
+/** A drag-to-Applications disk image, made with the system hdiutil. */
+async function makeDmg(bundle, label) {
+  const dmg = path.join(out, `Help-English-${label}.dmg`);
+  const stage = await mkdtemp(path.join(tmpdir(), "help-english-dmg-"));
+  try {
+    await run("ditto", [
+      path.join(bundle, "Help English.app"),
+      path.join(stage, "Help English.app"),
+    ]);
+    await run("ln", ["-s", "/Applications", path.join(stage, "Applications")]);
+    await rm(dmg, { force: true });
+    await run("hdiutil", [
+      "create",
+      "-volname",
+      "Help English",
+      "-srcfolder",
+      stage,
+      "-ov",
+      "-format",
+      "UDZO",
+      dmg,
+    ]);
+  } finally {
+    await rm(stage, { recursive: true, force: true });
+  }
+  return dmg;
+}
+
+/** A Windows installer (NSIS, per user, Start menu and desktop shortcuts) built by electron-builder. */
+async function makeWindowsSetup(bundle) {
+  const config = path.join(staging, "electron-builder.json");
+  await writeFile(
+    config,
+    JSON.stringify({
+      appId: "com.agendojo.helpenglish",
+      productName: "Help English",
+      directories: { output: path.join(staging, "setup") },
+      publish: null,
+      win: {
+        target: [{ target: "nsis", arch: ["x64"] }],
+        icon: path.join(root, "desktop", "icon.ico"),
+      },
+      nsis: {
+        oneClick: false,
+        perMachine: false,
+        allowToChangeInstallationDirectory: true,
+        createDesktopShortcut: true,
+        createStartMenuShortcut: true,
+        shortcutName: "Help English",
+        artifactName: "Help-English-Setup-${version}.exe",
+      },
+    }),
+  );
+  await run(
+    path.join(root, "node_modules", ".bin", "electron-builder"),
+    ["--win", "nsis", "--x64", "--prepackaged", bundle, "--config", config, "--publish", "never"],
+    { cwd: root, maxBuffer: 64 * 1024 * 1024 },
+  );
+  const name = `Help-English-Setup-${project.version}.exe`;
+  await copyFile(path.join(staging, "setup", name), path.join(out, name));
+  return path.join(out, name);
+}
+
 const staging = await mkdtemp(path.join(tmpdir(), "help-english-desktop-"));
 try {
   const desktop = path.join(staging, "desktop");
@@ -56,6 +119,8 @@ try {
       productName: "Help English",
       version: project.version,
       main: "main.mjs",
+      // "owner/repo" on GitHub; the app checks its latest release for updates.
+      releases: project.helpEnglish?.releases ?? null,
     }),
   );
 
@@ -151,6 +216,9 @@ try {
     }
     console.log(`${label}: ${isMac ? path.join(bundle, "Help English.app") : bundle}`);
     console.log(`  zip: ${zip}`);
+    console.log(
+      `  installer: ${isMac ? await makeDmg(bundle, label) : await makeWindowsSetup(bundle)}`,
+    );
   }
 } finally {
   await rm(staging, { recursive: true, force: true });

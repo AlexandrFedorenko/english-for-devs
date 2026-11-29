@@ -13,7 +13,14 @@ import {
   Tray,
   utilityProcess,
 } from "electron";
-import { appendFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { copyFile, readdir, readFile, rename, rm } from "node:fs/promises";
 import net from "node:net";
 import path from "node:path";
@@ -398,6 +405,7 @@ function buildMenu() {
       { type: "separator" },
       { label: "Відкрити папку з даними", click: () => shell.openPath(dataDir()) },
       { label: "Відкрити журнал роботи", click: () => shell.openPath(logPath()) },
+      ...(isMac ? [] : [{ label: "Перевірити оновлення…", click: () => checkForUpdates(true) }]),
       ...(isMac ? [] : [{ type: "separator" }, { role: "quit", label: "Вийти" }]),
     ],
   };
@@ -408,6 +416,7 @@ function buildMenu() {
             label: app.name,
             submenu: [
               { role: "about", label: "Про Help English" },
+              { label: "Перевірити оновлення…", click: () => checkForUpdates(true) },
               { type: "separator" },
               { role: "hide", label: "Сховати" },
               { role: "hideOthers", label: "Сховати інші" },
@@ -445,6 +454,67 @@ function buildMenu() {
     { role: "windowMenu", label: "Вікно" },
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
+/* ------------------------------- Updates ------------------------------- */
+
+/** GitHub "owner/repo" from the app's package.json, set in the project's package.json. */
+function releasesRepo() {
+  try {
+    const pkg = JSON.parse(readFileSync(path.join(import.meta.dirname, "package.json"), "utf8"));
+    return typeof pkg.releases === "string" && /^[\w.-]+\/[\w.-]+$/.test(pkg.releases)
+      ? pkg.releases
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+const newer = (a, b) => {
+  const pa = a.split(".").map(Number);
+  const pb = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) > (pb[i] ?? 0);
+  return false;
+};
+
+async function checkForUpdates(manual) {
+  const repo = releasesRepo();
+  if (!repo) {
+    if (manual) {
+      await dialog.showMessageBox(mainWindow, {
+        message: "Оновлення ще не налаштовані",
+        detail: "Нові версії з'являтимуться тут, щойно для застосунку з'явиться сторінка релізів.",
+      });
+    }
+    return;
+  }
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "help-english-desktop" },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const release = await res.json();
+    const latest = String(release.tag_name ?? "").replace(/^v/, "");
+    settings.lastUpdateCheck = stamp().slice(0, 10);
+    saveSettings();
+    if (latest && newer(latest, app.getVersion())) {
+      const { response } = await dialog.showMessageBox(mainWindow, {
+        type: "info",
+        buttons: ["Завантажити", "Пізніше"],
+        defaultId: 0,
+        cancelId: 1,
+        message: `Доступна нова версія Help English ${latest}`,
+        detail: `У вас версія ${app.getVersion()}. Прогрес збережеться: він зберігається окремо від застосунку.`,
+      });
+      if (response === 0) void shell.openExternal(release.html_url);
+    } else if (manual) {
+      await dialog.showMessageBox(mainWindow, { message: "У вас остання версія Help English." });
+    }
+  } catch (error) {
+    log(`Update check failed: ${error.message}`);
+    if (manual) dialog.showErrorBox("Не вдалося перевірити оновлення", error.message);
+  }
 }
 
 /* ------------------------- Reminders and tray -------------------------- */
@@ -586,6 +656,7 @@ async function start() {
   await startServer();
   await shown;
   await mainWindow.loadURL(origin);
+  if (settings.lastUpdateCheck !== stamp().slice(0, 10)) void checkForUpdates(false);
 }
 
 if (!app.requestSingleInstanceLock()) {
