@@ -23,6 +23,8 @@ interface Props {
   allowRevision?: boolean;
   writingDraft?: { value: string; onChange: (value: string) => void };
   onChecked?: (outcome: Outcome) => void;
+  /** Offers "Мій варіант теж правильний" after a wrong gap or translation answer. */
+  onAcceptOwn?: (answer: string) => Promise<boolean>;
 }
 
 export interface WritingContext {
@@ -49,6 +51,7 @@ export function ExerciseView({
   allowRevision,
   writingDraft,
   onChecked,
+  onAcceptOwn,
 }: Props) {
   const [result, setResult] = useState<CheckResult | null>(null);
   const [answer, setAnswer] = useState("");
@@ -102,7 +105,17 @@ export function ExerciseView({
         />
       )}
 
-      {done && !quiet && ex.type !== "write" && <Feedback result={result} explain={ex.explain} />}
+      {done && !quiet && ex.type !== "write" && (
+        <Feedback
+          result={result}
+          explain={ex.explain}
+          accept={
+            onAcceptOwn && (ex.type === "gap" || ex.type === "translate")
+              ? () => onAcceptOwn(answer)
+              : undefined
+          }
+        />
+      )}
     </div>
   );
 }
@@ -422,8 +435,17 @@ const VERDICT: Record<Verdict, { title: string; cls: string }> = {
   wrong: { title: "Не зовсім", cls: "border-bad bg-bad-soft" },
 };
 
-function Feedback({ result, explain }: { result: CheckResult; explain: string }) {
-  const v = VERDICT[result.verdict];
+function Feedback({
+  result,
+  explain,
+  accept,
+}: {
+  result: CheckResult;
+  explain: string;
+  accept?: () => Promise<boolean>;
+}) {
+  const [accepted, setAccepted] = useState<"no" | "saving" | "yes" | "failed">("no");
+  const v = VERDICT[accepted === "yes" ? "correct" : result.verdict];
 
   return (
     <div className={`space-y-3 rounded-lg border-l-4 px-4 py-3 ${v.cls}`} role="status">
@@ -464,6 +486,32 @@ function Feedback({ result, explain }: { result: CheckResult; explain: string })
       <p className="text-sm">
         <Rich text={explain} />
       </p>
+
+      {accept && result.verdict === "wrong" && accepted !== "yes" && (
+        <div className="space-y-1 border-t border-line pt-3">
+          <button
+            type="button"
+            className="btn"
+            disabled={accepted === "saving"}
+            onClick={async () => {
+              setAccepted("saving");
+              setAccepted((await accept()) ? "yes" : "failed");
+            }}
+          >
+            Мій варіант теж правильний
+          </button>
+          <p className="text-xs text-muted">
+            Натискай, лише якщо впевнений: відповідь зарахується, прийматиметься надалі й не
+            потрапить у повторення помилок. Сумніваєшся — спитай ChatGPT.
+          </p>
+          {accepted === "failed" && <p className="text-sm text-bad">Не вдалося зберегти.</p>}
+        </div>
+      )}
+      {accepted === "yes" && (
+        <p className="border-t border-line pt-3 text-sm text-good">
+          Зараховано. Цей варіант прийматиметься й надалі.
+        </p>
+      )}
     </div>
   );
 }

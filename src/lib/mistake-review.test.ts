@@ -57,3 +57,16 @@ describe("mistake review", () => {
     expect(getMistakeQueue(day(1))).toMatchObject([{ attemptId: newest }]);
   });
 });
+
+describe("accepted answers", () => {
+  it("removes the mistake and accepts the answer afterwards", async () => {
+    const { acceptAnswer, getAcceptedAnswers, withAcceptedAnswers } = await import("./progress");
+    const { getLesson } = await import("@/content");
+    recordAttempt("a0-01", "e9", "wrong", "I'm a dev");
+    acceptAnswer("a0-01", "e9", "I'm a dev");
+    expect(getAcceptedAnswers("a0-01").e9).toContain("I'm a dev");
+    expect(getMistakeQueue(day(0)).some((m) => m.exercise.id === "e9")).toBe(false);
+    const ex = withAcceptedAnswers(getLesson("a0-01")!).exercises.find((e) => e.id === "e9");
+    expect(ex?.type === "translate" && ex.answers).toContain("I'm a dev");
+  });
+});

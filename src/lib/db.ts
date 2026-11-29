@@ -193,6 +193,15 @@ const MIGRATIONS: string[] = [
     value TEXT NOT NULL
   );
   `,
+  `
+  CREATE TABLE accepted_answers (
+    lesson_id   TEXT NOT NULL,
+    exercise_id TEXT NOT NULL,
+    answer      TEXT NOT NULL,
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (lesson_id, exercise_id, answer)
+  );
+  `,
 ];
 
 export function databasePath(): string {

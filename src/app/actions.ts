@@ -21,6 +21,7 @@ import {
   recordAttempt,
   recordMistakeReview,
   saveTestResult,
+  acceptAnswer,
   setSetting,
 } from "@/lib/progress";
 import type { Grade } from "@/lib/srs";
@@ -218,4 +219,17 @@ export async function startFromLesson(lessonId: string | null) {
   setSetting("start_lesson", id);
   revalidatePath("/", "layout");
   redirect(id ? `/lesson/${id}` : "/course");
+}
+
+/** "Мій варіант теж правильний": accept the learner's answer for this exercise from now on. */
+export async function acceptOwnAnswer(lessonId: string, exerciseId: string, answer: string) {
+  return guard(async () => {
+    acceptAnswer(
+      z.string().max(40).parse(lessonId),
+      z.string().max(60).parse(exerciseId),
+      z.string().trim().min(1).max(500).parse(answer),
+    );
+    revalidatePath("/mistakes");
+    revalidatePath("/");
+  });
 }

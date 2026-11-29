@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
-import { finishLesson, logAttempt } from "@/app/actions";
+import { acceptOwnAnswer, finishLesson, logAttempt } from "@/app/actions";
 import type { Lesson } from "@/content/types";
 import {
   emptyLessonSession,
@@ -267,6 +267,15 @@ function ExerciseRun({
             onChange: (value) => updateSession({ draft: value }),
           }}
           onChecked={onChecked}
+          onAcceptOwn={async (answer) => {
+            const res = await acceptOwnAnswer(lesson.id, exercise.id, answer);
+            if (res.ok && !isRetry) {
+              const firstResults = [...firstTry];
+              firstResults[pos] = true;
+              updateSession({ firstTry: firstResults });
+            }
+            return res.ok;
+          }}
         />
       </div>
       {checked && (

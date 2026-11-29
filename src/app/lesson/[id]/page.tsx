@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { LessonPlayer } from "@/components/LessonPlayer";
 import { getLesson, lexicon, nextLessonId } from "@/content";
-import { getLessonProgress } from "@/lib/progress";
+import { getLessonProgress, withAcceptedAnswers } from "@/lib/progress";
 
 export async function generateMetadata({ params }: PageProps<"/lesson/[id]">) {
   const lesson = getLesson((await params).id);
@@ -29,7 +29,7 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
         </p>
       </div>
       <LessonPlayer
-        lesson={lesson}
+        lesson={withAcceptedAnswers(lesson)}
         lexicon={[...lexicon]}
         nextLessonId={nextLessonId(lesson.id)}
         alreadyDone={getLessonProgress().has(lesson.id)}
