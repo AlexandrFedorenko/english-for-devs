@@ -1,4 +1,5 @@
 import { drills, type LessonExtras } from "../extras";
+import { ex, h, p, table, tip } from "../kit";
 
 const say = (speaker: string, en: string, uk: string) => ({ speaker, en, uk });
 
@@ -173,6 +174,26 @@ export const a0Extras: Record<string, LessonExtras> = {
     ),
   },
   "a0-03": {
+    addTheory: [
+      h("Як вимовляти the"),
+      p(
+        "Перед приголосним звуком **the** звучить коротко [ðə]: the laptop, the user. Перед голосним звуком — [ðiː]: **the** app, **the** hour. Знову вирішує звук, а не буква.",
+      ),
+      h("Артикль змінює зміст"),
+      ex(
+        ["I need a room.", "Мені потрібна кімната (одна, окреме приміщення)."],
+        ["I need room.", "Мені потрібне місце (простір, незлічуване)."],
+        ["Coffee, please.", "Кави, будь ласка (кава взагалі)."],
+        ["A coffee, please.", "Одну каву, будь ласка (чашку)."],
+      ),
+      h("«Це» — this чи it?"),
+      p(
+        "Якщо «це» вказує на предмет поруч — **this**: This is my laptop. Якщо «це» просто означає «воно», про що вже говорили, — **it**: I like **it**. **It** works. Українське «я хочу це» — **I want it**, а не ~~I want this~~, коли не показуємо на щось конкретне.",
+      ),
+      tip(
+        "Ще кілька винятків у множині, які трапляються в житті: foot → **feet**, tooth → **teeth**, mouse → **mice** (але комп'ютерні миші часто теж mice).",
+      ),
+    ],
     goals: [
       "назвати речі з **a** чи **an**: a laptop, an app;",
       "утворити множину: bugs, boxes, people;",
@@ -286,6 +307,29 @@ export const a0Extras: Record<string, LessonExtras> = {
     ),
   },
   "a0-05": {
+    addTheory: [
+      h("Час «по-класичному»: past і to"),
+      p(
+        "Окрім простого «ten fifteen», англійці й американці кажуть про час через **past** (після) і **to** (до). До половини години рахуємо хвилини **після** минулої години, після половини — хвилини **до** наступної.",
+      ),
+      table(
+        ["Час", "Цифрами", "Через past / to"],
+        [
+          ["7:10", "seven ten", "ten past seven"],
+          ["7:15", "seven fifteen", "a quarter past seven"],
+          ["7:30", "seven thirty", "half past seven"],
+          ["7:45", "seven forty-five", "a quarter to eight"],
+          ["7:50", "seven fifty", "ten to eight"],
+        ],
+      ),
+      tip(
+        "В американській англійській замість past часто кажуть **after**: ten after seven. Британці в розмові кажуть **half seven** — це 7:30, а не 6:30!",
+      ),
+      h("Ціни"),
+      p(
+        "Запитання про ціну — **How much is it?** або **How much does it cost?** Валюту називаємо **після** числа: **five dollars**, **twenty euros**. Пишемо знак перед числом: $5, €20. Копійки: $4.99 — **four ninety-nine** або four dollars and ninety-nine cents.",
+      ),
+    ],
     goals: [
       "називати числа, час і ціни;",
       "домовлятися про час: **at ten**, **on Monday**, **in May**;",
@@ -335,6 +379,30 @@ export const a0Extras: Record<string, LessonExtras> = {
       ["Реліз у травні.", "The release is in May"],
       ["Зустріч уранці.", "The meeting is in the morning"],
       ["О котрій зустріч?", "What time is the meeting"],
+      [
+        "Зараз пів на восьму.",
+        "It's half past seven",
+        "It's seven thirty",
+        "It is half past seven",
+      ],
+      [
+        "За чверть восьма (7:45).",
+        "It's a quarter to eight",
+        "It's seven forty-five",
+        "It is a quarter to eight",
+      ],
+      [
+        "Десять хвилин на восьму (7:10).",
+        "It's ten past seven",
+        "It's ten after seven",
+        "It's seven ten",
+      ],
+      [
+        "Це коштує п'ять доларів.",
+        "It costs five dollars",
+        "It's five dollars",
+        "It is five dollars",
+      ],
     ),
   },
   "a0-06": {

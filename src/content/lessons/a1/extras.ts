@@ -1,4 +1,5 @@
 import { drills, type LessonExtras } from "../extras";
+import { h, p, tip } from "../kit";
 
 const say = (speaker: string, en: string, uk: string) => ({ speaker, en, uk });
 
@@ -388,6 +389,11 @@ export const a1Extras: Record<string, LessonExtras> = {
     ),
   },
   "a1-08": {
+    addTheory: [
+      tip(
+        "Навіть після **and** форма залежить від місця в реченні: **between you and me**, **for him and me** — не ~~between you and I~~. Цю помилку роблять навіть носії, але правильно саме **me**.",
+      ),
+    ],
     goals: [
       "вживати me, you, him, her, it, us, them після дієслова;",
       "давати інструкції: **Send me the link. Don't push to main.**;",
@@ -506,6 +512,12 @@ export const a1Extras: Record<string, LessonExtras> = {
     ),
   },
   "a1-10": {
+    addTheory: [
+      h("«Мені подобається» = I like"),
+      p(
+        "Українською той, кому подобається, стоїть у давальному відмінку: «**мені** подобається», «**йому** подобається». Англійською він — підмет: **I** like, **he** likes. Тому не ~~Me like~~ і не ~~To me likes~~, а **I like it**, **She likes it**.",
+      ),
+    ],
     goals: [
       "розповісти, що подобається: **I like coding. I hate meetings.**;",
       "вживати -ing після like, love, enjoy, hate;",
@@ -832,6 +844,12 @@ export const a1Extras: Record<string, LessonExtras> = {
     ),
   },
   "a1-16": {
+    addTheory: [
+      h("«Мені потрібно» = I need"),
+      p(
+        "Як і з like, українське «**мені** потрібно / треба» англійською будується від «я»: **I need** a laptop. **I need to** go. Про іншу людину — з -s: **She needs** more time. Не ~~Me need~~ і не ~~To me is needed~~.",
+      ),
+    ],
     goals: [
       "ввічливо попросити: **I'd like a coffee. I'd like to ask…**;",
       "вживати want / need / would like + **to** + дієслово;",

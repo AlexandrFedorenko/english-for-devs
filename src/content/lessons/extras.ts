@@ -1,4 +1,4 @@
-import type { Dialogue, Exercise, Lesson } from "../types";
+import type { Block, Dialogue, Exercise, Lesson } from "../types";
 import { falseFriends, rule, trap, variant } from "./kit";
 
 /**
@@ -21,12 +21,22 @@ export interface LessonExtras {
   summary?: { points: string[]; bridge?: string };
   selfCheck?: { q: string; a: string }[];
   drills?: Exercise[];
+  /** Extra explanation added after a book check: points the reference books cover. */
+  addTheory?: Block[];
+}
+
+/** Lessons that already end with their own rule get extra blocks just before it. */
+function insertBeforeRule(theory: Lesson["theory"], extra: Lesson["theory"]): Lesson["theory"] {
+  if (!extra.length) return theory;
+  const at = theory.findIndex((b) => b.type === "rule");
+  return [...theory.slice(0, at), ...extra, ...theory.slice(at)];
 }
 
 /** Adds extras to a lesson. Fields already written inside the lesson win. */
 export function withExtras(lesson: Lesson, extras?: LessonExtras): Lesson {
   if (!extras) return lesson;
   const callouts = [
+    ...(extras.addTheory ?? []),
     ...(extras.trap ? [trap(extras.trap)] : []),
     ...(extras.falseFriends ? [falseFriends(...extras.falseFriends)] : []),
     ...(extras.variant ? [variant(extras.variant)] : []),
@@ -39,7 +49,7 @@ export function withExtras(lesson: Lesson, extras?: LessonExtras): Lesson {
     summary: lesson.summary ?? extras.summary,
     selfCheck: lesson.selfCheck ?? extras.selfCheck,
     theory: lesson.theory.some((b) => b.type === "rule")
-      ? lesson.theory
+      ? insertBeforeRule(lesson.theory, extras.addTheory ?? [])
       : [...lesson.theory, ...callouts],
     exercises: [...lesson.exercises, ...(extras.drills ?? [])],
   };

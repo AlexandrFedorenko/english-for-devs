@@ -388,50 +388,76 @@ function Reading({
           </div>
         ))}
       </section>
-      {active && reading.extra && (
-        <section aria-labelledby="reading-extra" className="card space-y-4 p-4 sm:p-6">
-          <h2 id="reading-extra" className="eyebrow">
-            Додатковий текст
-          </h2>
-          <ReadAloud text={reading.extra.text} title={reading.extra.title} />
-          <p className="border-t border-line pt-3 text-sm text-muted">{reading.extra.task}</p>
-        </section>
-      )}
     </div>
   );
 }
 
 /* ------------------------- Listening & conversation ------------------- */
 
+/** Text for listening practice: the extra text (new to the learner), else the dialogue, else the reading. */
+function listeningSource(lesson: Lesson): { title: string; text: string; task?: string } {
+  if (lesson.reading.extra) return lesson.reading.extra;
+  if (lesson.dialogue)
+    return { title: lesson.dialogue.title, text: lesson.dialogue.lines.map((l) => l.en).join(" ") };
+  return { title: lesson.reading.title, text: lesson.reading.text };
+}
+
 function Practice({ lesson }: { lesson: Lesson }) {
+  const source = listeningSource(lesson);
   return (
     <div className="space-y-8">
-      <section className="space-y-3" aria-labelledby="lesson-listening">
+      <section className="card space-y-4 p-4 sm:p-6" aria-labelledby="lesson-listening">
         <div>
           <div className="eyebrow">Аудіювання · 5–10 хв</div>
           <h2 id="lesson-listening" className="text-xl">
-            Що послухати
+            Слухай без тексту
           </h2>
         </div>
-        <ul className="divide-y divide-line border-y border-line">
-          {lesson.listening.map((item) => (
-            <li key={item.url} className="space-y-1 py-3">
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-lg font-semibold text-accent underline underline-offset-4"
-              >
-                {item.title}
-              </a>
-              <p className="eyebrow">{item.source}</p>
-              <p className="text-sm text-muted">{item.note}</p>
-            </li>
-          ))}
-        </ul>
+        <ol className="list-decimal space-y-1 pl-5 text-sm">
+          <li>Прослухай запис двічі, не дивлячись у текст.</li>
+          <li>Скажи вголос, про що він: хто, що, де, коли — кількома реченнями англійською.</li>
+          <li>Відкрий текст і перевір, що пропустив.</li>
+          <li>Увімкни «Пауза, щоб повторити» й повтори кожне речення за диктором.</li>
+        </ol>
+        <div className="flex flex-wrap gap-2">
+          <SpeakButton text={source.text} rate={1}>
+            Прослухати
+          </SpeakButton>
+          <SpeakButton text={source.text} rate={0.7}>
+            Повільніше
+          </SpeakButton>
+        </div>
+        {source.task && <p className="text-sm text-muted">Завдання: {source.task}</p>}
+        <details className="border-t border-line pt-2">
+          <summary className="min-h-11 cursor-pointer py-2 text-accent">Показати текст</summary>
+          <ReadAloud text={source.text} title={source.title} />
+        </details>
       </section>
 
       <LessonConversation speaking={lesson.speaking} />
+
+      {lesson.listening.length > 0 && (
+        <details className="border-t border-line pt-2">
+          <summary className="min-h-11 cursor-pointer py-2 text-sm text-muted">
+            Додатково в інтернеті (необов&apos;язково)
+          </summary>
+          <ul className="divide-y divide-line">
+            {lesson.listening.map((item) => (
+              <li key={item.url} className="space-y-1 py-3">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-accent underline underline-offset-4"
+                >
+                  {item.title}
+                </a>
+                <p className="text-sm text-muted">{item.note}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
