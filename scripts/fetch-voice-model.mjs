@@ -1,5 +1,6 @@
 /*
- * Downloads the offline neural voice (Kokoro-82M, Apache-2.0) into models/kokoro.
+ * Downloads the offline models: the neural voice (Kokoro-82M, Apache-2.0) into
+ * models/kokoro and speech recognition (Whisper base.en, MIT) into models/whisper-base.en.
  * Run once after cloning: npm run voice:fetch. Without it the app uses system voices.
  */
 import { createHash } from "node:crypto";
@@ -22,6 +23,19 @@ const files = [
   { url: `${base}/tokenizer.json`, to: "tokenizer.json" },
   ...voices.map((v) => ({ url: `${base}/voices/${v}.bin`, to: `voices/${v}.bin` })),
 ];
+
+const whisper = "https://huggingface.co/Xenova/whisper-base.en/resolve/main";
+files.push(
+  ...[
+    "config.json",
+    "generation_config.json",
+    "preprocessor_config.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "onnx/encoder_model_quantized.onnx",
+    "onnx/decoder_model_merged_quantized.onnx",
+  ].map((file) => ({ url: `${whisper}/${file}`, to: `../whisper-base.en/${file}` })),
+);
 
 for (const file of files) {
   const target = path.join(dir, file.to);

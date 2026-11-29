@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Dialogue, Lesson } from "@/content/types";
 import { voiceForSpeaker } from "@/lib/tts/voices";
+import { PronounceToggle } from "./PronounceCheck";
 import { Rich } from "./Rich";
 import {
   getVoiceChoice,
@@ -175,7 +176,10 @@ export function DialogueView({ dialogue }: { dialogue: Dialogue }) {
               </span>
               {translation && <span className="block text-sm text-muted">{line.uk}</span>}
             </span>
-            <SpeakButton text={line.en} label={`Прослухати репліку: ${line.en}`} />
+            <span className="flex gap-1">
+              <SpeakButton text={line.en} label={`Прослухати репліку: ${line.en}`} />
+              <PronounceToggle text={line.en} />
+            </span>
           </li>
         ))}
       </ol>

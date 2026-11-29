@@ -74,11 +74,17 @@ try {
     recursive: true,
   });
   await cp(path.join(root, "public"), path.join(server, "public"), { recursive: true });
-  const voiceModel = path.join(root, "models", "kokoro");
-  if (existsSync(path.join(voiceModel, "model.onnx"))) {
-    await cp(voiceModel, path.join(server, "models", "kokoro"), { recursive: true });
-  } else {
-    console.warn("No voice model: run `npm run voice:fetch` for the neural voice.");
+  // Offline models: the neural voice (Kokoro) and speech recognition (Whisper).
+  for (const [dir, check, name] of [
+    ["kokoro", "model.onnx", "neural voice"],
+    ["whisper-base.en", "onnx/encoder_model_quantized.onnx", "pronunciation check"],
+  ]) {
+    const model = path.join(root, "models", dir);
+    if (existsSync(path.join(model, check))) {
+      await cp(model, path.join(server, "models", dir), { recursive: true });
+    } else {
+      console.warn(`No ${name} model: run \`npm run voice:fetch\`.`);
+    }
   }
 
   for (const target of targets) {
@@ -112,6 +118,10 @@ try {
         ? {
             appBundleId: "com.agendojo.helpenglish",
             appCategoryType: "public.app-category.education",
+            extendInfo: {
+              NSMicrophoneUsageDescription:
+                "Help English використовує мікрофон, щоб перевірити вашу вимову. Запис обробляється лише на цьому комп'ютері.",
+            },
             osxSign: {
               identity: "-",
               identityValidation: false,

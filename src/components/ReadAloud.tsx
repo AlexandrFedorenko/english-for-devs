@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { readingLines } from "@/lib/lesson-reading";
+import { PronounceCheck } from "./PronounceCheck";
 import { prefetchSpeech, repeatPause, speak, SpeakerIcon, speechUnavailable } from "./Speak";
 
 export function ReadAloud({ text, title }: { text: string; title: string }) {
@@ -9,6 +10,8 @@ export function ReadAloud({ text, title }: { text: string; title: string }) {
   const [shadow, setShadow] = useState(false);
   const pauseTimer = useRef<number | undefined>(undefined);
   const [playing, setPlaying] = useState<number | null>(null);
+  /** The sentence the learner clicked last: offered for the pronunciation check. */
+  const [practice, setPractice] = useState<number | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   const cancel = useRef<(() => void) | undefined>(undefined);
   const lines = useMemo(() => readingLines(text), [text]);
@@ -109,6 +112,17 @@ export function ReadAloud({ text, title }: { text: string; title: string }) {
       <div aria-live="polite">
         {unavailable && <p className="text-sm text-warn">{speechUnavailable}</p>}
       </div>
+      {practice !== null && sentences[practice] && (
+        <div className="card space-y-2 p-3">
+          <p className="text-sm text-muted">
+            Повтори речення вголос:{" "}
+            <span lang="en" className="en text-ink">
+              {sentences[practice].text}
+            </span>
+          </p>
+          <PronounceCheck key={practice} text={sentences[practice].text} />
+        </div>
+      )}
       <div className="space-y-2">
         {lines.map((line) => (
           <p className="text-lg leading-relaxed" key={line[0].index}>
@@ -117,7 +131,10 @@ export function ReadAloud({ text, title }: { text: string; title: string }) {
                 <button
                   type="button"
                   aria-current={playing === index ? "true" : undefined}
-                  onClick={() => play(index, index)}
+                  onClick={() => {
+                    setPractice(index);
+                    play(index, index);
+                  }}
                   className={`inline min-h-11 cursor-pointer rounded-sm px-1 text-start hover:bg-accent-soft ${
                     playing === index
                       ? "bg-accent-soft text-accent underline underline-offset-4"

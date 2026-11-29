@@ -13,6 +13,7 @@ import {
 import { CopyButton } from "./CopyButton";
 import { ExerciseView, type Outcome } from "./ExerciseView";
 import { DialogueView, Goals, LessonSummary } from "./LessonExtras";
+import { PronounceCheck } from "./PronounceCheck";
 import { ReadAloud } from "./ReadAloud";
 import { Blocks } from "./Rich";
 import { SpeakButton } from "./Speak";
@@ -324,6 +325,7 @@ function Words({ lesson }: { lesson: Lesson }) {
               <SpeakButton text={c.example} label={`Прослухати приклад: ${c.example}`} />
             </div>
             {c.note && <p className="text-sm text-muted">{c.note}</p>}
+            <PronounceCheck text={c.example} />
           </li>
         ))}
       </ul>

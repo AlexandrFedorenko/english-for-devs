@@ -1,4 +1,14 @@
-import { app, BrowserWindow, dialog, Menu, screen, session, shell, utilityProcess } from "electron";
+import {
+  app,
+  BrowserWindow,
+  dialog,
+  Menu,
+  screen,
+  session,
+  shell,
+  systemPreferences,
+  utilityProcess,
+} from "electron";
 import { appendFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { copyFile, readdir, readFile, rename, rm } from "node:fs/promises";
 import net from "node:net";
@@ -425,12 +435,26 @@ async function start() {
   await loadSettings();
   log(`Starting ${app.getVersion()} on ${process.platform}-${process.arch}`);
   buildMenu();
-  session.defaultSession.setPermissionRequestHandler((_contents, permission, callback, details) =>
-    callback(permission === "clipboard-sanitized-write" && sameOrigin(details.requestingUrl)),
-  );
+  // Clipboard for "copy prompt" and the microphone for the pronunciation check, only for the course.
+  session.defaultSession.setPermissionRequestHandler((_contents, permission, callback, details) => {
+    if (!sameOrigin(details.requestingUrl)) return callback(false);
+    if (permission === "clipboard-sanitized-write") return callback(true);
+    const audioOnly =
+      permission === "media" && (details.mediaTypes ?? []).every((type) => type === "audio");
+    if (!audioOnly) return callback(false);
+    if (isMac) {
+      systemPreferences
+        .askForMediaAccess("microphone")
+        .then(callback)
+        .catch(() => callback(false));
+    } else {
+      callback(true);
+    }
+  });
   session.defaultSession.setPermissionCheckHandler(
     (_contents, permission, requestingOrigin) =>
-      permission === "clipboard-sanitized-write" && requestingOrigin === origin,
+      requestingOrigin === origin &&
+      (permission === "clipboard-sanitized-write" || permission === "media"),
   );
   const shown = createWindow();
   await dailyBackup().catch((error) => log(`Daily backup failed: ${error.stack ?? error}`));
