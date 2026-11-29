@@ -187,7 +187,7 @@ export const b2Test: LevelTest = {
     tc(
       "t16",
       "b2-08",
-      "The meeting was cancelled, so I ___ the slides. I wasted two hours on them.",
+      "The meeting was canceled, so I ___ the slides. I wasted two hours on them.",
       ["needn't to have prepared", "needn't have prepared", "shouldn't prepare"],
       1,
       "Зробив, але даремно → needn't have + V3, без to після needn't.",

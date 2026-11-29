@@ -69,7 +69,7 @@ export const c2Speaking: SpeakingTopic[] = [
       ],
       ["I'd push back slightly on that assumption.", "Я б трохи заперечив це припущення."],
     ],
-    role: "a conference moderator and then several audience members, including one sceptical expert",
+    role: "a conference moderator and then several audience members, including one skeptical expert",
     scenario:
       "I am giving a talk at a European tech conference about a lesson my team learned (for example, building reliable AI agents or surviving a major outage).",
     steps: [
@@ -109,7 +109,7 @@ export const c2Speaking: SpeakingTopic[] = [
       "End only when I lead them to two concrete agreements for future releases.",
     ],
     focus:
-      "mediation language (what I'm hearing is, the underlying concern, you both want), de-escalation, neutral reframing, summarising agreements",
+      "mediation language (what I'm hearing is, the underlying concern, you both want), de-escalation, neutral reframing, summarizing agreements",
     start: "(as Anna) Honestly, I don't know why I bother making designs if nobody looks at them.",
   }),
   client("contract-review", {
@@ -141,7 +141,7 @@ export const c2Speaking: SpeakingTopic[] = [
       "Read out one proposed clause at a time in formal legal English.",
       "Ask me whether we accept it; if I am vague, ask me to be specific.",
       "Refuse one of my counter-proposals and see if I can find a compromise.",
-      "Finish by asking me to summarise the agreed changes formally.",
+      "Finish by asking me to summarize the agreed changes formally.",
     ],
     focus:
       "legal English (shall, may, notwithstanding, subject to, provided that, liable, indemnify), precise clarification, formal negotiation",
@@ -201,14 +201,14 @@ export const c2Speaking: SpeakingTopic[] = [
     ],
     role: "Oliver, a dry-witted British colleague who uses heavy understatement and sarcasm",
     scenario:
-      "We're at the office party after a chaotic quarter with outages, a reorganisation and a failed product launch.",
+      "We're at the office party after a chaotic quarter with outages, a reorganization and a failed product launch.",
     steps: [
       "Make small talk full of understatement, sarcasm and deadpan jokes.",
       "Occasionally say something ironic that could be taken literally; if I take it literally, gently explain afterwards.",
       "Ask me to tell a funny story about my own work, and react with British humour.",
     ],
     focus:
-      "understanding sarcasm, understatement and deadpan humour; responding naturally (tell me about it, living the dream); safe self-deprecating jokes",
+      "understanding sarcasm, understatement and deadpan humor; responding naturally (tell me about it, living the dream); safe self-deprecating jokes",
     start:
       "Well, what a quarter. Three outages, a reorg and the launch. Honestly, I can't remember when I last had this much fun.",
   }),
@@ -235,7 +235,7 @@ export const c2Speaking: SpeakingTopic[] = [
       "Ask open, difficult questions and follow each of my answers with a 'but what if…'.",
       "Introduce a concrete dilemma from AI or social media and ask what I would do.",
       "Play devil's advocate against my position at least twice.",
-      "Ask me to summarise where I've landed and what remains unresolved for me.",
+      "Ask me to summarize where I've landed and what remains unresolved for me.",
     ],
     focus:
       "abstract vocabulary and precise distinctions (a matter of degree, draw a distinction, nuance), hedging, concession, sophisticated linking",
@@ -292,12 +292,12 @@ export const c2Speaking: SpeakingTopic[] = [
     scenario:
       "I arrive at 11 p.m. with a prepaid, confirmed booking, and you tell me there is no room because the hotel is overbooked.",
     steps: [
-      "Apologise but initially offer a much worse alternative far away.",
+      "Apologize but initially offer a much worse alternative far away.",
       "Resist my requests at first, citing hotel policy.",
       "Improve the offer only if I stay calm, firm and specific about what I expect.",
     ],
     focus:
-      "assertive but polite language, conditionals and requests, consumer-rights vocabulary (confirmed booking, compensation, refund, equivalent), summarising agreements",
+      "assertive but polite language, conditionals and requests, consumer-rights vocabulary (confirmed booking, compensation, refund, equivalent), summarizing agreements",
     start:
       "Good evening. I'm terribly sorry, but there seems to be a problem with your reservation tonight.",
   }),
@@ -317,7 +317,7 @@ export const c2Speaking: SpeakingTopic[] = [
       ["Success would look like…", "Успіх виглядав би так:…"],
       ["I'd recommend proceeding, provided that…", "Я раджу рухатися далі, за умови що…"],
     ],
-    role: "a board of directors represented by Eleanor, the chair, sharp, sceptical and short on time",
+    role: "a board of directors represented by Eleanor, the chair, sharp, skeptical and short on time",
     scenario:
       "The client's board is considering AI agents for customer support. I build such systems and must give an honest recommendation in five minutes.",
     steps: [

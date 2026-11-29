@@ -123,12 +123,12 @@ const c2_01: Lesson = {
         [
           "We are sorry.",
           "We're really sorry about this.",
-          "We sincerely apologise for the inconvenience.",
+          "We sincerely apologize for the inconvenience.",
         ],
       ],
     ),
     trap(
-      "Українське «вибачте за незручності» англійською легко стає кліше **We apologise for any inconvenience**, яке звучить формально й порожньо. На C2 краще конкретно: **We're sorry that you couldn't complete payments this morning.**",
+      "Українське «вибачте за незручності» англійською легко стає кліше **We apologize for any inconvenience**, яке звучить формально й порожньо. На C2 краще конкретно: **We're sorry that you couldn't complete payments this morning.**",
     ),
     variant(
       "Американський діловий тон зазвичай тепліший і прямолінійніший (Thanks so much! Great news!), британський — стриманіший і з більшою кількістю пом'якшень (I wonder if you might…, slightly).",
@@ -181,9 +181,9 @@ const c2_01: Lesson = {
     gap(
       "c2-01-e5",
       "We sincerely ___ for the disruption. (просимо вибачення — офіційно)",
-      ["apologise", "apologize"],
-      "We sincerely apologise — офіційне вибачення.",
-      [m("Офіційно — apologise.", "sorry", "regret")],
+      ["apologize", "apologize"],
+      "We sincerely apologize — офіційне вибачення.",
+      [m("Офіційно — apologize.", "sorry", "regret")],
     ),
     gap(
       "c2-01-e6",
@@ -324,7 +324,7 @@ const c2_01: Lesson = {
         [
           "Too many technical details",
           "A message so cautious it says nothing",
-          "Apologising too much",
+          "Apologizing too much",
         ],
         1,
         "…a customer message so cautious that it says nothing.",
@@ -346,7 +346,7 @@ const c2_01: Lesson = {
         "Finally, play a CEO with one minute; I must give impact, decision and confidence in two or three sentences. Afterwards, compare my three versions and point out where the tone slipped.",
       ],
       watch:
-        "clichés (we apologise for any inconvenience), blaming vendors in front of clients, excessive hedging that sounds evasive, too much detail for the executive",
+        "clichés (we apologize for any inconvenience), blaming vendors in front of clients, excessive hedging that sounds evasive, too much detail for the executive",
       start:
         "Here's the situation: the mobile release is three weeks late because a key library was deprecated. I'm your teammate — what happened?",
     }),
@@ -674,9 +674,9 @@ const c2_02: Lesson = {
   ],
   reading: {
     title: "Why your English sounds 'foreign' even when it's correct",
-    text: 'Many advanced learners write sentences that are grammatically flawless yet somehow sound foreign. The reason is rarely grammar. It is collocation: the invisible preferences of native speakers for which words go together.\n\nA native speaker says "heavy rain" but "strong wind", "make a mistake" but "do a favour", "a fast car" but "a quick shower". None of this follows a rule; it is simply what people say. Learners who translate word by word from their first language produce combinations that are understandable but unusual, and readers notice.\n\nThe good news is that collocations can be learned. Reading widely, noting phrases rather than single words, and checking unfamiliar combinations in a collocation dictionary will gradually make your writing sound less translated and more natural.',
+    text: 'Many advanced learners write sentences that are grammatically flawless yet somehow sound foreign. The reason is rarely grammar. It is collocation: the invisible preferences of native speakers for which words go together.\n\nA native speaker says "heavy rain" but "strong wind", "make a mistake" but "do a favor", "a fast car" but "a quick shower". None of this follows a rule; it is simply what people say. Learners who translate word by word from their first language produce combinations that are understandable but unusual, and readers notice.\n\nThe good news is that collocations can be learned. Reading widely, noting phrases rather than single words, and checking unfamiliar combinations in a collocation dictionary will gradually make your writing sound less translated and more natural.',
     translation:
-      "Багато просунутих учнів пишуть граматично бездоганні речення, які все ж звучать «не по-рідному». Причина рідко в граматиці. Вона в колокаціях — невидимих уподобаннях носіїв щодо того, які слова поєднуються.\n\nНосій каже «heavy rain», але «strong wind», «make a mistake», але «do a favour», «a fast car», але «a quick shower». Жодного правила тут немає — просто так кажуть. Учні, що перекладають слово в слово з рідної мови, створюють поєднання зрозумілі, але незвичні, і читачі це помічають.\n\nДобра новина: колокації можна вивчити. Читати багато, записувати фрази, а не окремі слова, і перевіряти незнайомі поєднання в словнику колокацій — і поступово твої тексти звучатимуть менш перекладено й природніше.",
+      "Багато просунутих учнів пишуть граматично бездоганні речення, які все ж звучать «не по-рідному». Причина рідко в граматиці. Вона в колокаціях — невидимих уподобаннях носіїв щодо того, які слова поєднуються.\n\nНосій каже «heavy rain», але «strong wind», «make a mistake», але «do a favor», «a fast car», але «a quick shower». Жодного правила тут немає — просто так кажуть. Учні, що перекладають слово в слово з рідної мови, створюють поєднання зрозумілі, але незвичні, і читачі це помічають.\n\nДобра новина: колокації можна вивчити. Читати багато, записувати фрази, а не окремі слова, і перевіряти незнайомі поєднання в словнику колокацій — і поступово твої тексти звучатимуть менш перекладено й природніше.",
     glossary: [
       { en: "flawless", uk: "бездоганний" },
       { en: "word by word", uk: "слово в слово" },
@@ -824,7 +824,7 @@ const c2_03: Lesson = {
         ["in order to", "to"],
         ["due to the fact that", "because"],
         ["at this point in time", "now"],
-        ["make use of / utilise", "use"],
+        ["make use of / utilize", "use"],
         ["it is necessary that you…", "you must… / наказовий"],
         ["in the event that", "if"],
         ["has the ability to", "can"],
@@ -900,7 +900,7 @@ const c2_03: Lesson = {
       [m("Одне сильне слово замість very important.", "very important", "really important")],
     ),
     gap("c2-03-e6", "Make use of → ___", ["use"], "make use of → use.", [
-      m("Стисло — use.", "utilise", "utilize", "make use of"),
+      m("Стисло — use.", "utilize", "utilize", "make use of"),
     ]),
     gap(
       "c2-03-e7",
@@ -1242,8 +1242,8 @@ const c2_04: Lesson = {
     gap(
       "c2-04-e6",
       "The repetition ___ his frustration. (підкреслює)",
-      ["underlines", "emphasises", "emphasizes", "highlights"],
-      "underline / emphasise — підкреслювати.",
+      ["underlines", "emphasizes", "emphasizes", "highlights"],
+      "underline / emphasize — підкреслювати.",
       [m("Підкреслювати — underlines.", "shows up", "draws")],
     ),
     translate(
@@ -1367,7 +1367,7 @@ const c2_04: Lesson = {
     questions: [
       q(
         "c2-04-r1",
-        "How does Daniel really feel about the reorganisation?",
+        "How does Daniel really feel about the reorganization?",
         ["Excited", "Quietly unhappy and sarcastic", "Indifferent"],
         1,
         'Іронія ("Plants!", "to an asset") показує приховане невдоволення.',
@@ -1399,7 +1399,7 @@ const c2_04: Lesson = {
         "Ask me which short story, novel or essay I have read recently in English; if none, read me a short paragraph of your own with some irony and subtext.",
         "Ask me about whose voice we hear, what is implied rather than said, and how the tone changes.",
         "Challenge my interpretation once, offering a different reading, and ask me to defend or revise mine.",
-        "At the end, ask me to summarise the text's main idea and its effect on me in three sentences.",
+        "At the end, ask me to summarize the text's main idea and its effect on me in three sentences.",
       ],
       watch:
         "confusing the author with the narrator or character, retelling the plot instead of interpreting, 'infer' instead of 'imply', vague words (interesting, nice) instead of precise ones (poignant, wry, bitter)",
@@ -1778,11 +1778,11 @@ const c2_05: Lesson = {
     prompt: tutorPrompt({
       level: "c2",
       topic:
-        "reading clauses from software contracts, SLAs, NDAs and open-source licences, and explaining them in plain English",
+        "reading clauses from software contracts, SLAs, NDAs and open-source licenses, and explaining them in plain English",
       focus:
         "legal English (shall, shall not, may, hereby, herein, notwithstanding, subject to, provided that, liable, indemnify, terminate) and translating it into plain language",
       steps: [
-        "Read me one realistic clause at a time (an SLA, a confidentiality clause, a liability cap, part of the MIT or Apache licence).",
+        "Read me one realistic clause at a time (an SLA, a confidentiality clause, a liability cap, part of the MIT or Apache license).",
         "Ask me to explain each clause to a developer colleague in plain English, and then to point out any risk for our company.",
         "Ask follow-up questions like 'Is that an obligation or a right?' and 'What's the exception here?'.",
         "At the end, ask me which clause I would try to negotiate and how I would phrase my request politely.",

@@ -223,7 +223,7 @@ export const a1_04: Lesson = {
       task: "Ти знайомишся з новим колегою з іншої країни. Напиши 6 запитань «так чи ні» про його роботу й життя. Використай і Do / Does, і Are / Is.",
       minWords: 25,
       sample:
-        "Do you work remotely? Are you a backend developer? Do you like your project? Does your team use TypeScript? Is your office in the city centre? Do you travel a lot?",
+        "Do you work remotely? Are you a backend developer? Do you like your project? Does your team use TypeScript? Is your office in the city center? Do you travel a lot?",
       explain: "Do / Does + хто + дієслово…? Are / Is + хто + прикметник, іменник чи місце?",
     },
   ],

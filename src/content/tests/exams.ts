@@ -41,11 +41,7 @@ export const b2Exam: Exam = {
       q(
         "x-l3",
         "What will happen to the web version?",
-        [
-          "It will also wait until Monday",
-          "It will be released as planned",
-          "It will be cancelled",
-        ],
+        ["It will also wait until Monday", "It will be released as planned", "It will be canceled"],
         1,
         "…the web version will go out as planned.",
       ),
@@ -113,7 +109,7 @@ export const c1Exam: Exam = {
     questions: [
       q(
         "x-l1",
-        "Why does the speaker favour the more expensive platform?",
+        "Why does the speaker favor the more expensive platform?",
         [
           "It was easier to use",
           "It has a proper audit log, important for the regulatory review",
@@ -169,7 +165,7 @@ export const c1Exam: Exam = {
           "Documentation is overrated",
         ],
         1,
-        "…organisations chasing mythical individuals may be neglecting the conditions…",
+        "…organizations chasing mythical individuals may be neglecting the conditions…",
       ),
     ],
   },

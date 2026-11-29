@@ -419,7 +419,7 @@ const c2_07: Lesson = {
     lines: [
       say(
         "Tom",
-        "Oh, brilliant. Production's down at five to six on a Friday. My favourite.",
+        "Oh, brilliant. Production's down at five to six on a Friday. My favorite.",
         "О, чудово. Продакшен ліг о 17:55 у п'ятницю. Моє улюблене.",
       ),
       say(
@@ -443,7 +443,7 @@ const c2_07: Lesson = {
         "«Трохи» — це ж understatement, так? Тобто буде жахливо.",
       ),
     ],
-    snag: "Олена сприйняла ~~Oh, brilliant… My favourite~~ буквально. Це **сарказм**: слова позитивні, ситуація жахлива, інтонація підкреслено рівна. А Марків «slightly less relaxing» — **understatement**: применшення, яким англійці кажуть про серйозне.",
+    snag: "Олена сприйняла ~~Oh, brilliant… My favorite~~ буквально. Це **сарказм**: слова позитивні, ситуація жахлива, інтонація підкреслено рівна. А Марків «slightly less relaxing» — **understatement**: применшення, яким англійці кажуть про серйозне.",
   },
   theory: [
     h("Види англійського гумору"),
@@ -624,7 +624,7 @@ const c2_07: Lesson = {
       "self-deprecating",
       "self-deprecating",
       "самоіронічний",
-      "His self-deprecating humour made everyone relax.",
+      "His self-deprecating humor made everyone relax.",
       "Його самоіронія всіх розслабила.",
       undefined,
       "ˌselfˈdeprəkeɪtɪŋ",
@@ -688,7 +688,7 @@ const c2_07: Lesson = {
       level: "c2",
       topic: "office small talk and team banter, full of irony, sarcasm, understatement and puns",
       focus:
-        "recognising and responding to sarcasm, understatement, overstatement, puns and deadpan humour; making safe self-deprecating jokes",
+        "recognising and responding to sarcasm, understatement, overstatement, puns and deadpan humor; making safe self-deprecating jokes",
       steps: [
         "Chat with me as a witty British colleague after a tough week; use plenty of understatement and dry humour.",
         "Sometimes say something ironic and see if I respond appropriately; if I take it literally, explain the joke afterwards.",
@@ -767,7 +767,7 @@ const c2_08: Lesson = {
     lines: [
       say(
         "Olena",
-        "\"Good morning. First, I'd like to thank the organisers, the sponsors and the catering team. Today's agenda has three parts…\"",
+        "\"Good morning. First, I'd like to thank the organizers, the sponsors and the catering team. Today's agenda has three parts…\"",
         "«Доброго ранку. Спершу хочу подякувати організаторам, спонсорам і кейтерингу. Порядок денний складається з трьох частин…»",
       ),
       say(
@@ -1424,7 +1424,7 @@ const c2_09: Lesson = {
         "all of C2: tone and register shifts, precise word choice, concise phrasing, mediation, understanding irony, a short speech",
       steps: [
         "Ask me to reflect on my learning journey: what was hardest, what changed, what I'm proud of.",
-        "Then give me a quick mixed challenge: explain a technical idea to a child, then to a CTO; react to an ironic remark; summarise a vague client request.",
+        "Then give me a quick mixed challenge: explain a technical idea to a child, then to a CTO; react to an ironic remark; summarize a vague client request.",
         "Ask me to describe my plan for the next six months of English practice, and challenge it if it's vague.",
         "Finish by asking me for a 60-second closing speech about my journey, with a hook and a memorable last line, and give honest C2-level feedback.",
       ],

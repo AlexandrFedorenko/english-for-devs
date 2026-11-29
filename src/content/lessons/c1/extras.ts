@@ -128,9 +128,9 @@ export const c1Extras: Record<string, LessonExtras> = {
       ],
       [
         "Прія звертає увагу, що ліцензії дорогі.",
-        "Priya points out that the licences are expensive",
         "Priya points out that the licenses are expensive",
-        "Priya points out that licences are expensive",
+        "Priya points out that the licenses are expensive",
+        "Priya points out that licenses are expensive",
       ],
       ["Марк відкинув ідею як надто ризиковану.", "Mark dismissed the idea as too risky"],
       ["Спільної думки поки немає.", "There is no consensus yet"],
@@ -170,7 +170,7 @@ export const c1Extras: Record<string, LessonExtras> = {
       ],
       [
         "Наприкінці місяця зростання вирівнялося.",
-        "Growth levelled off at the end of the month",
+        "Growth leveled off at the end of the month",
         "Growth leveled off at the end of the month",
       ],
       [

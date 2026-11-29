@@ -181,7 +181,7 @@ export const b1Speaking: SpeakingTopic[] = [
     steps: [
       "Ask how things are going, what I have been working on, what gives me energy and what drains it.",
       "When I mention a problem, ask for a specific example and then ask what exactly I would like to change.",
-      "Push back a little ('The website projects bring most of our revenue') so that I have to argue politely, and finish by asking me to summarise what we agreed.",
+      "Push back a little ('The website projects bring most of our revenue') so that I have to argue politely, and finish by asking me to summarize what we agreed.",
     ],
     focus:
       "Present Perfect Continuous (I've been working on, I've been feeling), polite requests and wishes (I'd like to, Would it be possible to, I was wondering if), giving reasons, softening phrases: to be honest, a bit, I feel",
@@ -352,11 +352,11 @@ export const b1Speaking: SpeakingTopic[] = [
     ],
     role: "Mr Brown, a marketing director on the client side who is not technical and cares about results and dates",
     scenario:
-      "I present the results of a two-week sprint on your company website: a new home page, a product catalogue with filters and a contact form. One feature (the multi-language switch) is not ready.",
+      "I present the results of a two-week sprint on your company website: a new home page, a product catalog with filters and a contact form. One feature (the multi-language switch) is not ready.",
     steps: [
       "Let me run the demo. Interrupt with business questions: why this is better for users, when it goes live, whether it works on phones.",
       "Notice that the language switch is missing and ask why; show mild disappointment.",
-      "Ask for one change that was not agreed before, and finish by asking me to summarise the next steps.",
+      "Ask for one change that was not agreed before, and finish by asking me to summarize the next steps.",
     ],
     focus:
       "presenting language (let me show you, as you can see, moving on to), Present Perfect active and passive (we've added, it has been fixed), future forms for next steps, handling questions (let me get back to you, the reason is)",
@@ -422,7 +422,7 @@ export const b1Speaking: SpeakingTopic[] = [
         "Я працюю фулстек-розробником близько шести років.",
       ],
       [
-        "I specialise in React, Next.js and Node.js.",
+        "I specialize in React, Next.js and Node.js.",
         "Я спеціалізуюся на React, Next.js і Node.js.",
       ],
       [
@@ -488,7 +488,7 @@ export const b1Speaking: SpeakingTopic[] = [
       "Ask me to repeat my weakest answer in a better and shorter form.",
     ],
     focus:
-      "narrative tenses for the situation, first-person action verbs in Past Simple, Past Perfect for background, result language (as a result, which meant that, eventually), reflection (I realised, I learned, next time I would)",
+      "narrative tenses for the situation, first-person action verbs in Past Simple, Past Perfect for background, result language (as a result, which meant that, eventually), reflection (I realized, I learned, next time I would)",
     start:
       "Now I'd like to ask a few questions about your past experience. Tell me about a time when you had a conflict with a colleague.",
     followUps: ["Підготуй п'ять історій наперед і розкажи кожну за 90 секунд."],
@@ -554,7 +554,7 @@ export const b1Speaking: SpeakingTopic[] = [
         "Could you tell me what a typical day looks like?",
         "Могли б ви розповісти, як виглядає типовий день?",
       ],
-      ["I was wondering how the team is organised.", "Мені цікаво, як організована команда."],
+      ["I was wondering how the team is organized.", "Мені цікаво, як організована команда."],
       [
         "What would you expect from me in the first three months?",
         "Чого б ви очікували від мене в перші три місяці?",
@@ -684,7 +684,7 @@ export const b1Speaking: SpeakingTopic[] = [
     steps: [
       "Say you like the proposal but the price is too high, and ask why it costs so much.",
       "Push three times with different tactics: a cheaper competitor, a promise of future projects, a request for a rush without extra pay.",
-      "Agree only if I offer a reasonable trade (smaller scope, phases, a deposit) and ask me to summarise the final deal.",
+      "Agree only if I offer a reasonable trade (smaller scope, phases, a deposit) and ask me to summarize the final deal.",
     ],
     focus:
       "Second Conditional for trade-offs (if we removed…, I could…), polite refusal (I'm afraid, unfortunately, I'd rather not), numbers, percentages and dates, would for offers, linkers: however, instead, in that case",
@@ -739,7 +739,7 @@ export const b1Speaking: SpeakingTopic[] = [
       "Зрозуміти й уточнити варіанти та компенсацію",
     ],
     phrases: [
-      ["My flight has been cancelled.", "Мій рейс скасували."],
+      ["My flight has been canceled.", "Мій рейс скасували."],
       ["I was told to come to this desk.", "Мені сказали підійти до цієї стійки."],
       [
         "I need to be in Berlin by tomorrow morning.",
@@ -751,14 +751,14 @@ export const b1Speaking: SpeakingTopic[] = [
     ],
     role: "first an airline agent at the transfer desk in Frankfurt, later a lost-luggage officer in Berlin",
     scenario:
-      "My connecting flight to Berlin is cancelled and I have an important client meeting tomorrow at ten. Later, when I finally arrive, my suitcase with my laptop charger and clothes is missing.",
+      "My connecting flight to Berlin is canceled and I have an important client meeting tomorrow at ten. Later, when I finally arrive, my suitcase with my laptop charger and clothes is missing.",
     steps: [
       "As the airline agent: be polite but offer only a flight tomorrow afternoon at first. Offer better options (an earlier flight via another city, a train, a hotel voucher) only if I ask and insist.",
       "Say 'Next scene: Berlin, the luggage desk'. Ask me to describe the suitcase and its contents in detail, and my address in Berlin.",
       "Tell me the bag will arrive in three days so that I have to ask about compensation and essentials.",
     ],
     focus:
-      "Present Perfect and passive for news (has been cancelled, hasn't arrived, I was told), need to / have to, polite insistence (I understand, but…; Is there any way…), describing objects (it's made of, it's got, medium-sized)",
+      "Present Perfect and passive for news (has been canceled, hasn't arrived, I was told), need to / have to, polite insistence (I understand, but…; Is there any way…), describing objects (it's made of, it's got, medium-sized)",
     start: "Next, please. How can I help you?",
     followUps: [
       "Розв'яжи ту саму проблему телефоном із кол-центром: поганий зв'язок, просять повторювати.",
@@ -791,12 +791,12 @@ export const b1Speaking: SpeakingTopic[] = [
       ],
       ["It depends on how you use it.", "Залежить від того, як цим користуватися."],
     ],
-    role: "Oliver, a colleague who is very sceptical about AI coding tools and enjoys a friendly argument",
+    role: "Oliver, a colleague who is very skeptical about AI coding tools and enjoys a friendly argument",
     scenario:
       "At a team lunch we discuss AI tools in software development: how I use them, what they are good and bad at, what will change in five years.",
     steps: [
       "Ask how I use AI tools in my daily work and ask for a concrete example of when one helped and when one failed.",
-      "Take the sceptical side: say that AI code is low quality and juniors will stop learning. Make me defend or adjust my opinion.",
+      "Take the skeptical side: say that AI code is low quality and juniors will stop learning. Make me defend or adjust my opinion.",
       "Ask for my predictions for the next five years and what I am doing to prepare.",
     ],
     focus:

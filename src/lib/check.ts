@@ -76,6 +76,74 @@ function expandD(s: string): string {
 }
 
 /** Lowercase, unify quotes, expand contractions, drop punctuation. */
+/**
+ * British spellings accepted as equivalent to the American forms the course uses.
+ * Covers the -our, -ise, -yse, -ll-, -re and -ence patterns plus common one-offs.
+ */
+const BRITISH: Record<string, string> = Object.fromEntries(
+  [
+    "colour color",
+    "colours colors",
+    "favour favor",
+    "favourite favorite",
+    "favourites favorites",
+    "humour humor",
+    "neighbour neighbor",
+    "neighbours neighbors",
+    "behaviour behavior",
+    "rumour rumor",
+    "rumours rumors",
+    "labour labor",
+    "honour honor",
+    "programme program",
+    "programmes programs",
+    "travelling traveling",
+    "travelled traveled",
+    "cancelled canceled",
+    "cancelling canceling",
+    "levelled leveled",
+    "labelled labeled",
+    "modelling modeling",
+    "licence license",
+    "licences licenses",
+    "metre meter",
+    "metres meters",
+    "centre center",
+    "centres centers",
+    "theatre theater",
+    "defence defense",
+    "catalogue catalog",
+    "judgement judgment",
+    "grey gray",
+    "sceptical skeptical",
+    "sceptic skeptic",
+    "enrol enroll",
+    "fulfil fulfill",
+    "mum mom",
+  ].map((pair) => pair.split(" ") as [string, string]),
+);
+
+const IZE_STEMS = new Set(
+  (
+    "real organ reorgan apolog summar priorit emphas special critic recogn optim minim maxim util " +
+    "standard stabil final normal custom author categor visual memor personal initial serial " +
+    "synchron character modern capital digit central local global sanit token random emphas " +
+    "symbol vapor general special fantas social familiar legal penal harmon itemis"
+  ).split(" "),
+);
+
+function americanize(s: string): string {
+  return s.replace(/[a-z]+/g, (word) => {
+    if (BRITISH[word]) return BRITISH[word];
+    // realise → realize, organisation → organization: only stems known to take -ize.
+    const ise = word.match(/^([a-z]{3,})is(e|es|ed|ing|ation|ations|er|ers)$/);
+    if (ise && IZE_STEMS.has(ise[1])) return `${ise[1]}iz${ise[2]}`;
+    const yse = word.match(/^(anal|paral|catal)ys(e|es|ed|ing)$/);
+    if (yse) return `${yse[1]}yz${yse[2]}`;
+    return word;
+  });
+}
+
 export function normalize(input: string): string {
   let s = input
     .toLowerCase()
@@ -83,7 +151,7 @@ export function normalize(input: string): string {
     .replace(/[“”]/g, '"')
     .trim();
   for (const [re, to] of CONTRACTIONS) s = s.replace(re, to);
-  return expandD(s)
+  return americanize(expandD(s))
     .replace(/[.,!?;:"()]/g, " ")
     .replace(/\s+/g, " ")
     .trim();

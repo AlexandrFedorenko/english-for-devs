@@ -56,7 +56,7 @@ export const a1_10: Lesson = {
     {
       type: "examples",
       items: [
-        { en: "She loves travelling.", uk: "Вона обожнює подорожувати." },
+        { en: "She loves traveling.", uk: "Вона обожнює подорожувати." },
         { en: "He doesn't like working late.", uk: "Він не любить працювати допізна." },
         { en: "Do you like cooking?", uk: "Ти любиш готувати?" },
         {
@@ -206,22 +206,16 @@ export const a1_10: Lesson = {
       id: "e12",
       type: "translate",
       promptUk: "Ти любиш подорожувати?",
-      answers: [
-        "Do you like travelling",
-        "Do you like traveling",
-        "Do you like to travel",
-        "Do you enjoy travelling",
-        "Do you enjoy traveling",
-      ],
+      answers: ["Do you like traveling", "Do you like to travel", "Do you enjoy traveling"],
       explain: "Do you like + travelling (британський правопис) або traveling (американський).",
       mistakes: [
         {
-          match: ["You like travelling", "You like traveling"],
-          why: "Запитання починається з Do: **Do** you like travelling?",
+          match: ["You like traveling"],
+          why: "Запитання починається з Do: **Do** you like traveling?",
         },
-        { match: ["Do you like travel"], why: "Після like — travelling." },
+        { match: ["Do you like travel"], why: "Після like — traveling." },
         {
-          match: ["Are you like travelling", "Are you like traveling"],
+          match: ["Are you like traveling"],
           why: "Like — дієслово дії → Do you like…?",
         },
       ],

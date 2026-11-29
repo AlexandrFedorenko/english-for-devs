@@ -495,7 +495,7 @@ const b2_16: Lesson = {
     prompt: tutorPrompt({
       level: "b2",
       topic:
-        "summarising an incident or a finished task in a concise, report-like style, and then saying the same thing in a natural spoken way",
+        "summarizing an incident or a finished task in a concise, report-like style, and then saying the same thing in a natural spoken way",
       focus:
         "participle clauses: -ing for active and simultaneous actions, past participle for passive meaning, having + past participle for an earlier action, not + -ing; reduced relative clauses (the bugs found during testing, users trying to log in); the same-subject rule",
       steps: [
@@ -902,10 +902,10 @@ const b2_17: Lesson = {
       "That's the whole point! — «У цьому ж і суть!»",
     ),
     c17(
-      "emphasise",
-      "emphasise",
+      "emphasize",
+      "emphasize",
       "наголошувати, підкреслювати",
-      "I want to emphasise that nobody is being blamed.",
+      "I want to emphasize that nobody is being blamed.",
       "Я хочу наголосити, що нікого не звинувачують.",
       "Без прийменника: ~~emphasise on~~. Американське написання — emphasize. Іменник: emphasis (put emphasis on).",
       "ˈemfəsaɪz",
@@ -945,9 +945,9 @@ const b2_17: Lesson = {
   ],
   reading: {
     title: "What really happened on Thursday",
-    text: "Hi everyone,\n\nThere have been a lot of rumours about Thursday's release, so let me make a few things clear.\n\nFirst, it wasn't the new design that broke the site. The design had been tested for two weeks and worked well. What caused the problem was a small change to the cache settings, made an hour before the release. It was this change that made old prices appear in the shop.\n\nSecond, some people say that nobody checked anything. That is not true. We did run all the tests, and they did pass. What the tests didn't cover was the cache, and that is exactly what we need to fix.\n\nThird, I've heard that Maksym is being blamed. All Maksym did was follow our release checklist, which says nothing about cache settings. The reason why the mistake got through is that our process has a gap, not that one person was careless.\n\nSo what happens now? What we need is not another long meeting. What we need is one extra step in the checklist and one automatic test. Iryna has already written both.\n\nThe bottom line is this: the process failed, not the people. And it is the process that we are going to change.\n\nThanks,\nDana",
+    text: "Hi everyone,\n\nThere have been a lot of rumors about Thursday's release, so let me make a few things clear.\n\nFirst, it wasn't the new design that broke the site. The design had been tested for two weeks and worked well. What caused the problem was a small change to the cache settings, made an hour before the release. It was this change that made old prices appear in the shop.\n\nSecond, some people say that nobody checked anything. That is not true. We did run all the tests, and they did pass. What the tests didn't cover was the cache, and that is exactly what we need to fix.\n\nThird, I've heard that Maksym is being blamed. All Maksym did was follow our release checklist, which says nothing about cache settings. The reason why the mistake got through is that our process has a gap, not that one person was careless.\n\nSo what happens now? What we need is not another long meeting. What we need is one extra step in the checklist and one automatic test. Iryna has already written both.\n\nThe bottom line is this: the process failed, not the people. And it is the process that we are going to change.\n\nThanks,\nDana",
     glossary: [
-      { en: "rumour", uk: "чутка" },
+      { en: "rumor", uk: "чутка" },
       { en: "get through", uk: "прослизнути, пройти непоміченим" },
       { en: "gap", uk: "прогалина" },
     ],
@@ -1102,7 +1102,7 @@ const b2_18: Lesson = {
           "Ваші дані жодної миті не були під загрозою.",
         ],
         [
-          "**Little** (+ know / realise / suspect)",
+          "**Little** (+ know / realize / suspect)",
           "Little **did we know** that the server was already down.",
           "Ми й гадки не мали, що сервер уже не працює.",
         ],
@@ -1126,7 +1126,7 @@ const b2_18: Lesson = {
         "Лише після того, як ми перезапустили сервер, сайт знову запрацював.",
       ],
       [
-        "Not until I read the logs did I realise what had happened.",
+        "Not until I read the logs did I realize what had happened.",
         "Лише прочитавши логи, я усвідомив, що сталося.",
       ],
       [
@@ -1389,7 +1389,7 @@ const b2_18: Lesson = {
       "e14",
       "Напиши формальний лист клієнтам від імені компанії (6–8 речень): повідом про збій або про зміну правил, перепроси й поясни, що буде далі. Використай щонайменше п'ять речень з інверсією: одне з Not only…, одне з At no point або Under no circumstances, одне з Only after / Only then, одне з Had… і заверши формулою Should you have any questions…",
       80,
-      "Dear customers,\n\nWe are writing to apologise for the interruption to our service on Monday. At no point was your personal data at risk. Not only did our engineers restore the service within an hour, but they also checked every account by hand. Only after this check had been completed did we reopen the website. Had we tested the update more carefully, the problem would not have occurred. From now on, under no circumstances will an update be released without a full review. Should you have any questions, please do not hesitate to contact us.\n\nYours faithfully,\nThe Support Team",
+      "Dear customers,\n\nWe are writing to apologize for the interruption to our service on Monday. At no point was your personal data at risk. Not only did our engineers restore the service within an hour, but they also checked every account by hand. Only after this check had been completed did we reopen the website. Had we tested the update more carefully, the problem would not have occurred. From now on, under no circumstances will an update be released without a full review. Should you have any questions, please do not hesitate to contact us.\n\nYours faithfully,\nThe Support Team",
       "Заперечний зворот на початку → допоміжне дієслово перед підметом. В умовних: Had / Should / Were замість if.",
     ),
   ],
@@ -1535,7 +1535,7 @@ const b2_18: Lesson = {
       steps: [
         "Say eight formal sentences with inversion, ONE at a time, as if they came from a contract, a security notice or an official email, and ask me to say each one in plain everyday English.",
         "Then do the opposite with six everyday sentences, ONE at a time (for example 'If you need help, call us', 'I have never seen such a mess', 'If we had known, we would have told you'), and ask me to make each one formal by starting with the word you give me (Should, Never, Had, Not only, Under no circumstances, Only then).",
-        "Finally ask me to dictate a short formal email to a client apologising for a service outage, with at least three inverted sentences, and help me polish it.",
+        "Finally ask me to dictate a short formal email to a client apologizing for a service outage, with at least three inverted sentences, and help me polish it.",
       ],
       watch:
         "no inversion after a fronted negative adverbial ('Never I have seen', 'Not only he fixed'), a past form after did ('Rarely did we saw'), 'if' together with inversion ('If had we known'), contracted negatives in inverted conditionals ('Hadn't we known'), 'will' after should ('Should you will need'), 'when' after no sooner, and inversion in the wrong clause after Only after / Not until",
@@ -1560,7 +1560,7 @@ const b2_18: Lesson = {
         uk: "Ніколи ще я не бачив такого чіткого звіту.",
       },
       {
-        en: "Only then did we realise what had gone wrong.",
+        en: "Only then did we realize what had gone wrong.",
         uk: "Лише тоді ми усвідомили, що пішло не так.",
       },
     ],

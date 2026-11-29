@@ -218,7 +218,7 @@ export const b2Extras: Record<string, LessonExtras> = {
       ],
       [
         "Вона працювала над цим місяць, коли проєкт скасували.",
-        "She had been working on it for a month when the project was cancelled",
+        "She had been working on it for a month when the project was canceled",
         "She had been working on it for a month when the project was canceled",
       ],
       [

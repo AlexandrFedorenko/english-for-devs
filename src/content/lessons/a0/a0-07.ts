@@ -69,7 +69,7 @@ export const a0_07: Lesson = {
       type: "examples",
       items: [
         { en: "What is your new office like?", uk: "Який твій новий офіс?" },
-        { en: "What colour is the button?", uk: "Якого кольору кнопка?" },
+        { en: "What color is the button?", uk: "Якого кольору кнопка?" },
         { en: "How big is the file?", uk: "Наскільки великий файл?" },
       ],
     },
@@ -136,11 +136,9 @@ export const a0_07: Lesson = {
       id: "e7",
       type: "gap",
       prompt: "What ___ is the logo? — It's blue.",
-      answers: ["colour", "color"],
-      explain: "What colour is…? — «Якого кольору…?»",
-      mistakes: [
-        { match: ["a colour", "the colour"], why: "Без артикля: What colour is the logo?" },
-      ],
+      answers: ["color"],
+      explain: "What color is…? — «Якого кольору…?»",
+      mistakes: [{ match: ["a color", "the color"], why: "Без артикля: What color is the logo?" }],
     },
     {
       id: "e8",
@@ -347,7 +345,7 @@ export const a0_07: Lesson = {
   ],
   reading: {
     title: "A design review",
-    text: "Olena: This is the new home page. What do you think?\nAlex: It is a nice modern design. The header is clean, and the big green button is very clear.\nMarta: I agree. But the text is too light. It is not very easy to read.\nOlena: Good point. Dark text is not a problem.\nAlex: The images are great, but they are quite big. The page is too slow on mobile.\nOlena: OK. Small images, dark text. And the colours?\nMarta: The blue links are fine. The red banner is too bright for me.\nAlex: It is a useful banner, but it is very loud.\nOlena: A quiet red banner. That is a hard task.",
+    text: "Olena: This is the new home page. What do you think?\nAlex: It is a nice modern design. The header is clean, and the big green button is very clear.\nMarta: I agree. But the text is too light. It is not very easy to read.\nOlena: Good point. Dark text is not a problem.\nAlex: The images are great, but they are quite big. The page is too slow on mobile.\nOlena: OK. Small images, dark text. And the colors?\nMarta: The blue links are fine. The red banner is too bright for me.\nAlex: It is a useful banner, but it is very loud.\nOlena: A quiet red banner. That is a hard task.",
     translation:
       "Олена: Це нова головна сторінка. Що думаєте?\nАлекс: Гарний сучасний дизайн. Шапка проста, а велику зелену кнопку добре видно.\nМарта: Згодна. Але текст надто світлий. Його важко читати.\nОлена: слушно. Зробити текст темним нескладно.\nАлекс: Зображення чудові, але досить великі. На телефоні сторінка завантажується надто повільно.\nОлена: Добре. Менші зображення, темний текст. А кольори?\nМарта: Сині посилання гарні. Як на мене, червоний банер надто яскравий.\nАлекс: Банер корисний, але дуже кричущий.\nОлена: Непомітний червоний банер. Складне завдання.",
     glossary: [
@@ -383,7 +381,7 @@ export const a0_07: Lesson = {
       {
         id: "r3",
         type: "choice",
-        prompt: "What colour is the banner?",
+        prompt: "What color is the banner?",
         options: ["blue", "green", "red"],
         answer: 2,
         explain: "The red banner is too bright for me.",
@@ -393,12 +391,12 @@ export const a0_07: Lesson = {
   speaking: {
     topic: "Описую сайт, офіс і техніку",
     prompt:
-      'You are my English speaking partner. My level is beginner (A0–A1), my native language is Ukrainian. I am a full-stack developer. Topic: describing things — a website, my office, my devices. Grammar focus: adjectives before a noun (a modern office) and after "to be" (the office is modern); adjectives never change form; very / really / quite / too; colours.\n\nRules:\n1. Speak slowly, use very short and simple sentences.\n2. Ask me ONE question at a time: "What is your laptop like?", "What colour is your desk?", "Is your office quiet?", "What is the home page of your project like?".\n3. I must answer with two sentences: one with an adjective before a noun and one with an adjective after "to be".\n4. If I put the adjective after the noun ("an office modern"), add -s to an adjective ("news laptops"), forget the article, or use "very" where "too" is needed, say the correct sentence, ask me to repeat it, then continue.\n5. After 8 questions, describe a simple web page in 4 sentences and ask me to repeat the description.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s describe things. What is your laptop like?"',
+      'You are my English speaking partner. My level is beginner (A0–A1), my native language is Ukrainian. I am a full-stack developer. Topic: describing things — a website, my office, my devices. Grammar focus: adjectives before a noun (a modern office) and after "to be" (the office is modern); adjectives never change form; very / really / quite / too; colours.\n\nRules:\n1. Speak slowly, use very short and simple sentences.\n2. Ask me ONE question at a time: "What is your laptop like?", "What color is your desk?", "Is your office quiet?", "What is the home page of your project like?".\n3. I must answer with two sentences: one with an adjective before a noun and one with an adjective after "to be".\n4. If I put the adjective after the noun ("an office modern"), add -s to an adjective ("news laptops"), forget the article, or use "very" where "too" is needed, say the correct sentence, ask me to repeat it, then continue.\n5. After 8 questions, describe a simple web page in 4 sentences and ask me to repeat the description.\n6. At the end give me short feedback in Ukrainian: 2 things I did well and 2 mistakes to work on.\n\nStart with: "Let\'s describe things. What is your laptop like?"',
     phrases: [
       { en: "It is a nice modern office.", uk: "Це гарний сучасний офіс." },
       { en: "The text is too light.", uk: "Текст надто світлий." },
       { en: "It is quite simple.", uk: "Це досить просто." },
-      { en: "What colour is the button?", uk: "Якого кольору кнопка?" },
+      { en: "What color is the button?", uk: "Якого кольору кнопка?" },
       { en: "It is a really useful tool.", uk: "Це справді корисний інструмент." },
     ],
   },

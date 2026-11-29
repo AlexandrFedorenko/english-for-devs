@@ -48,7 +48,7 @@ export const phrasePacksAi: PhrasePack[] = [
       },
       {
         id: "ph-ai-explain:good-bad",
-        en: "It's good at drafting and summarising, and weak at exact calculations.",
+        en: "It's good at drafting and summarizing, and weak at exact calculations.",
         uk: "Вона добре пише чернетки й підсумки, але слабка в точних обчисленнях.",
         note: "Good at / weak at + іменник або -ing.",
       },

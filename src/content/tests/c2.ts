@@ -148,7 +148,7 @@ export const c2Test: LevelTest = {
       "c2-08",
       "The best opening for a two-minute talk:",
       [
-        "First, I'd like to thank the organisers…",
+        "First, I'd like to thank the organizers…",
         "A year ago, our app crashed during our biggest sale.",
         "Today's agenda has five parts.",
       ],

@@ -271,7 +271,7 @@ export const a0_01: Lesson = {
       { en: "small / big", uk: "малий / великий" },
     ],
     extra: {
-      title: "A new neighbour",
+      title: "A new neighbor",
       text: "Hi! I'm Danylo. I'm new here. I'm from Odesa. I'm a student.\n\nThis is my sister, Ira. She is a teacher. This is our dog, Bruno. He is very friendly.\n\nWe are in flat six. Nice to meet you!",
       task: "Знайди, хто навчається і хто викладає. Потім скажи про себе два речення з I am.",
     },

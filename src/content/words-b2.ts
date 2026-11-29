@@ -61,7 +61,7 @@ export const wordPacksB2: WordPack[] = [
         "упереджений",
         "The article is clearly biased against startups.",
         "Стаття явно упереджена проти стартапів.",
-        "Biased against / towards / in favour of.",
+        "Biased against / towards / in favor of.",
       ),
       w(
         "w-b2-opinions:convincing",

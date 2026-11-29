@@ -211,7 +211,7 @@ export const b2Speaking: SpeakingTopic[] = [
         "Я волів би, щоб ми спершу провели невеликий пілот.",
       ],
     ],
-    role: "Dr Weber, a sceptical CTO who has seen many failed migrations and challenges every proposal",
+    role: "Dr Weber, a skeptical CTO who has seen many failed migrations and challenges every proposal",
     scenario:
       "I propose to rebuild a large WordPress marketing site as a Next.js application with a headless CMS. You think WordPress is good enough and the migration is risky and expensive.",
     steps: [
@@ -264,12 +264,12 @@ export const b2Speaking: SpeakingTopic[] = [
     steps: [
       "Present the request as non-negotiable and appeal to emotions and team spirit.",
       "Reject my first alternative. Ask what exactly is possible by Friday and what it would take to do everything.",
-      "Accept a solution only when I state the conditions and consequences clearly; then ask me to summarise the agreement as I would write it in the chat.",
+      "Accept a solution only when I state the conditions and consequences clearly; then ask me to summarize the agreement as I would write it in the chat.",
     ],
     focus:
       "conditional linkers (provided that, as long as, unless, otherwise, even if, in case), diplomatic refusal (I'd love to, but…; I'm afraid that's not realistic), preferences (I'd rather + past, it's time we…), negotiating verbs: drop, postpone, trade off, commit to",
     start:
-      "I know the sprint is full, but I really need a favour. Sales promised a promo page by Friday. We can do that, right?",
+      "I know the sprint is full, but I really need a favor. Sales promised a promo page by Friday. We can do that, right?",
   }),
 
   work("difficult-feedback", {
@@ -298,16 +298,16 @@ export const b2Speaking: SpeakingTopic[] = [
       ["Is there anything getting in your way?", "Тобі щось заважає?"],
       ["What would help you most right now?", "Що допомогло б тобі найбільше просто зараз?"],
     ],
-    role: "Sam, a developer in my team who is talented but has recently been delivering late and with bugs, and gets defensive when criticised",
+    role: "Sam, a developer in my team who is talented but has recently been delivering late and with bugs, and gets defensive when criticized",
     scenario:
       "I asked you for a private call. In the last month three of your pull requests broke the build, two tasks were a week late and you were silent in stand-ups. There is a personal reason behind it (you are exhausted after moving house and caring for a parent), but you will mention it only if I ask with empathy.",
     steps: [
-      "Start neutral. When I criticise in general terms ('you are careless'), get defensive; when I give facts and their impact, listen.",
+      "Start neutral. When I criticize in general terms ('you are careless'), get defensive; when I give facts and their impact, listen.",
       "Give one excuse and one counter-accusation ('The tasks were badly described') so that I have to acknowledge it without dropping my point.",
       "Open up if I ask a caring question, then let me propose concrete next steps and check that you agree.",
     ],
     focus:
-      "tentative and softening language (it seems, I've noticed, I get the impression, tend to, a bit), feedback structure (situation, behaviour, impact), verb patterns after reporting and suggesting verbs (suggest + -ing, encourage someone to), empathetic questions",
+      "tentative and softening language (it seems, I've noticed, I get the impression, tend to, a bit), feedback structure (situation, behavior, impact), verb patterns after reporting and suggesting verbs (suggest + -ing, encourage someone to), empathetic questions",
     start: "Hey. You wanted to talk? Is something wrong?",
     followUps: ["Поміняйтеся ролями: складний фідбек отримуєш ти — прийми його без виправдань."],
   }),
@@ -395,7 +395,7 @@ export const b2Speaking: SpeakingTopic[] = [
     steps: [
       "State the task in one sentence and wait: I should ask clarifying questions first. If I start designing immediately, ask 'What would you like to know before you start?'.",
       "Guide me through the stages: requirements, rendering strategy (SSR, static, client), API and data model, caching, performance, failure cases.",
-      "Change one requirement in the middle (traffic grows tenfold, or the feed must update in real time) and ask how the design changes; at the end ask me to summarise the design in one minute.",
+      "Change one requirement in the middle (traffic grows tenfold, or the feed must update in real time) and ask how the design changes; at the end ask me to summarize the design in one minute.",
     ],
     focus:
       "thinking-aloud signposting (let me start with, moving on to, coming back to), trade-off language (at the cost of, in exchange for, whereas), hedging and probability (is likely to, tends to, I'd assume), conditionals for scaling scenarios, passive for data flow",
@@ -432,7 +432,7 @@ export const b2Speaking: SpeakingTopic[] = [
     ],
     role: "Catherine, a VP of Engineering who does the final interview and deliberately asks uncomfortable questions",
     scenario:
-      "This is the last round. You ask about my biggest professional failure, a serious conflict, my weaknesses, why I stayed at one company for so long, and what my manager would criticise about me.",
+      "This is the last round. You ask about my biggest professional failure, a serious conflict, my weaknesses, why I stayed at one company for so long, and what my manager would criticize about me.",
     steps: [
       "Ask the questions one by one and follow each answer with a probing question ('Why didn't you act sooner?', 'What would the other person say?').",
       "Do not accept clichés such as 'I am a perfectionist': say so and ask for a real answer.",
@@ -473,7 +473,7 @@ export const b2Speaking: SpeakingTopic[] = [
     steps: [
       "Ask for my salary expectations first and try to make me name a single number.",
       "Make a lower offer and explain it with internal salary bands. Reveal benefits (extra days off, equipment budget, a salary review in six months, a sign-on bonus) only if I ask about them.",
-      "Press me to decide today; accept if I ask for time politely, and ask me to summarise what was offered.",
+      "Press me to decide today; accept if I ask for time politely, and ask me to summarize what was offered.",
     ],
     focus:
       "negotiation language (I was hoping for, is there any flexibility, would you be able to), numbers, ranges and percentages, conditionals (if you could match…, I'd be happy to…), contract vocabulary: base salary, notice period, probation, paid leave, contractor",
@@ -595,7 +595,7 @@ export const b2Speaking: SpeakingTopic[] = [
     ],
     role: "Angela, a marketing lead on the client side who has already announced the launch date to her director",
     scenario:
-      "The website launch is planned for Monday. On Thursday I realise that the payment integration will not be ready because the provider's API behaves differently from the documentation. I call you to tell you.",
+      "The website launch is planned for Monday. On Thursday I realize that the payment integration will not be ready because the provider's API behaves differently from the documentation. I call you to tell you.",
     steps: [
       "React with frustration and ask why you are hearing about it only now.",
       "Ask what exactly went wrong, whether it could have been prevented, and what the options are. Reject the first option.",
@@ -679,7 +679,7 @@ export const b2Speaking: SpeakingTopic[] = [
     scenario:
       "I booked an apartment for two weeks to work remotely. On arrival: no desk, the Wi-Fi is unusable, there is mould in the bathroom and construction noise next door. I talk to the host first, then to the platform's support.",
     steps: [
-      "As the host: minimise each problem and offer a small discount instead of a refund.",
+      "As the host: minimize each problem and offer a small discount instead of a refund.",
       "Say 'Next scene: platform support'. As the agent: ask for facts and evidence, quote the policy and offer a voucher first.",
       "Agree to a proper solution only if I state clearly what I want, refer to the listing and stay polite; then confirm the outcome.",
     ],

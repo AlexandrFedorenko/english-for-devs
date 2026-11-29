@@ -303,8 +303,8 @@ const c1_07: Lesson = {
   },
   listening: [
     bc(
-      "listening/b2/talking-about-rumours",
-      "Talking about rumours",
+      "listening/b2/talking-about-rumors",
+      "Talking about rumors",
       "аудіювання B2",
       "Невимушена розмова колег: випиши заповнювачі й скорочення, які почуєш.",
     ),
@@ -1294,7 +1294,7 @@ const c1_10: Lesson = {
         "At the end, rate each answer on structure, specificity and confidence, and suggest one stronger phrase for each.",
       ],
       watch:
-        "excessive modesty, 'we' when I mean 'I', missing numbers, 'leaded', vague verbs (do, make, work on), apologising when negotiating",
+        "excessive modesty, 'we' when I mean 'I', missing numbers, 'leaded', vague verbs (do, make, work on), apologizing when negotiating",
       start:
         "Thanks for joining. To start, could you tell me a bit about yourself and what you're most proud of in your career?",
     }),
@@ -1487,7 +1487,7 @@ const c1_11: Lesson = {
     gap(
       "c1-11-e7",
       "Let me just ___ what we've agreed. (підсумувати)",
-      ["recap", "summarise", "summarize"],
+      ["recap", "summarize", "summarize"],
       "recap — коротко підсумувати.",
       [m("Підсумувати — recap.", "repeat", "resume")],
     ),
@@ -1618,11 +1618,7 @@ const c1_11: Lesson = {
       q(
         "c1-11-r2",
         "What did they agree on?",
-        [
-          "A two-week delay",
-          "A phased approach with the dashboard first",
-          "Cancelling the project",
-        ],
+        ["A two-week delay", "A phased approach with the dashboard first", "Canceling the project"],
         1,
         "…agreed to the phased approach, provided that… the dashboard was delivered first.",
       ),
@@ -1642,7 +1638,7 @@ const c1_11: Lesson = {
         "At the end, ask me to recap what we agreed, then give me feedback on diplomacy and clarity.",
       ],
       watch:
-        "blunt refusals (No, impossible), missing conditionals in offers, 'If you will…', forgetting to recap, apologising too much",
+        "blunt refusals (No, impossible), missing conditionals in offers, 'If you will…', forgetting to recap, apologizing too much",
       start:
         "Hi! Great news — our board loved the demo. We'd like to add three more features, and ideally launch two weeks earlier. That's doable, right?",
     }),
@@ -1982,7 +1978,7 @@ const c1_12: Lesson = {
         "all of C1: register, nominalisation, hedging, describing numbers, argument with concession, cohesion and signposting",
       steps: [
         "Ask me to present the main idea of a technical article in three minutes: a strong opening, context, two or three points with numbers, and takeaways.",
-        "Then ask three audience questions: one friendly, one sceptical about my data, one asking me to simplify for a non-technical listener.",
+        "Then ask three audience questions: one friendly, one skeptical about my data, one asking me to simplify for a non-technical listener.",
         "After my answers, give feedback using a C1 checklist: register, structure, hedging, numbers, concession, cohesion.",
         "Finish by asking me to give the one-sentence takeaway of my talk.",
       ],

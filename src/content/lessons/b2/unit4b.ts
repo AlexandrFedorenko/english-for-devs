@@ -364,7 +364,7 @@ const b2_22: Lesson = {
       "e14",
       "Напиши аргументований абзац (8–10 речень) на тему, про яку сперечаються у твоїй команді: віддалена робота чи офіс, готова бібліотека чи власний код, переписати чи підтримувати. Структура: думка → два доводи → інший бік → висновок. Використай щонайменше шість різних маркерів, серед них один на додавання, один на контраст, один на наслідок і as for або as far as … is concerned.",
       80,
-      "Our team has been arguing for weeks about whether to build our own date picker or use a ready-made library. To be honest, I am in favour of the library. First of all, it has been tested by thousands of projects, so most of the bugs have already been found. Moreover, it supports keyboard navigation and screen readers out of the box, which would take us weeks to implement properly. On the other hand, the library adds about forty kilobytes to the bundle, and we cannot change everything about the way it looks. As far as the design is concerned, however, our designer has confirmed that the default styles can be adapted to our brand. As for performance, the component is only loaded on two pages. Therefore, I believe the extra weight is acceptable. In other words, we would be paying a small price for a great deal of saved time. Nevertheless, if the library stops being maintained, we should be ready to replace it.",
+      "Our team has been arguing for weeks about whether to build our own date picker or use a ready-made library. To be honest, I am in favor of the library. First of all, it has been tested by thousands of projects, so most of the bugs have already been found. Moreover, it supports keyboard navigation and screen readers out of the box, which would take us weeks to implement properly. On the other hand, the library adds about forty kilobytes to the bundle, and we cannot change everything about the way it looks. As far as the design is concerned, however, our designer has confirmed that the default styles can be adapted to our brand. As for performance, the component is only loaded on two pages. Therefore, I believe the extra weight is acceptable. In other words, we would be paying a small price for a great deal of saved time. Nevertheless, if the library stops being maintained, we should be ready to replace it.",
       "Маркер показує логіку: moreover додає, on the other hand протиставляє, therefore підсумовує. Перед маркером — крапка, після — кома.",
     ),
   ],
@@ -447,7 +447,7 @@ const b2_22: Lesson = {
   ],
   reading: {
     title: "Should we rewrite the admin panel?",
-    text: "Last week Olena, our team lead, asked everyone for their opinion on rewriting the admin panel. Here is the reply that convinced the team.\n\nTo be honest, I was in favour of a full rewrite at first. The current code is eight years old, and hardly anyone understands it. Moreover, the library it is built on is no longer maintained. As a result, every small change takes twice as long as it should.\n\nOn the other hand, a rewrite would take at least six months. Furthermore, we would have to support two versions during that time. In other words, the team would be doing double work, and new features would have to wait.\n\nAs far as the budget is concerned, the client has already made it clear that there is no money for a project with no visible results. Nevertheless, they are ready to pay for improvements that users will notice.\n\nTherefore, I suggest a third option: replacing the panel page by page. Each new page would be written with the new stack, while the old ones keep working. As for the risks, the main one is that we end up with two styles of code for a year or so. Having said that, I believe it is a price worth paying.\n\nBy the way, I have already tried this on the settings page, and it took only four days.",
+    text: "Last week Olena, our team lead, asked everyone for their opinion on rewriting the admin panel. Here is the reply that convinced the team.\n\nTo be honest, I was in favor of a full rewrite at first. The current code is eight years old, and hardly anyone understands it. Moreover, the library it is built on is no longer maintained. As a result, every small change takes twice as long as it should.\n\nOn the other hand, a rewrite would take at least six months. Furthermore, we would have to support two versions during that time. In other words, the team would be doing double work, and new features would have to wait.\n\nAs far as the budget is concerned, the client has already made it clear that there is no money for a project with no visible results. Nevertheless, they are ready to pay for improvements that users will notice.\n\nTherefore, I suggest a third option: replacing the panel page by page. Each new page would be written with the new stack, while the old ones keep working. As for the risks, the main one is that we end up with two styles of code for a year or so. Having said that, I believe it is a price worth paying.\n\nBy the way, I have already tried this on the settings page, and it took only four days.",
     glossary: [
       { en: "no longer maintained", uk: "більше не підтримується" },
       { en: "double work", uk: "подвійна робота" },
@@ -1394,10 +1394,10 @@ const b2_24: Lesson = {
       "Звідси назва уроку: making the case.",
     ),
     c24(
-      "in-favour-of",
-      "in favour of",
+      "in-favor-of",
+      "in favor of",
       "за, на користь",
-      "Most of the team voted in favour of the second option.",
+      "Most of the team voted in favor of the second option.",
       "Більшість команди проголосувала за другий варіант.",
       "Американське написання — in favor of.",
     ),

@@ -121,13 +121,13 @@ export const a1Speaking: SpeakingTopic[] = [
       ["My desk is next to the window.", "Мій стіл стоїть біля вікна."],
       ["It's a quiet and green city.", "Це тихе й зелене місто."],
       ["There aren't many tourists.", "Тут небагато туристів."],
-      ["My favourite place is the river.", "Моє улюблене місце — річка."],
+      ["My favorite place is the river.", "Моє улюблене місце — річка."],
     ],
     role: "Marco, an Italian friend who wants to visit Ukraine next year",
     scenario:
       "You have never been to my city. You ask me about the city, my street and my flat because you want to imagine them.",
     steps: [
-      "First ask about my city: is it big, what is there in the centre, what is there near my house, what I like and do not like about it.",
+      "First ask about my city: is it big, what is there in the center, what is there near my house, what I like and do not like about it.",
       "Then ask about my flat and my work desk: rooms, furniture, what is on the desk and where things are.",
       "At the end describe my flat back to me with two mistakes and ask me to correct them.",
     ],
@@ -255,7 +255,7 @@ export const a1Speaking: SpeakingTopic[] = [
       "I am a tourist and my phone is dead. I ask you how to get to my hotel, then to a pharmacy and to the railway station.",
     steps: [
       "Give me short directions with three steps. Then ask me to repeat the directions back to you to check that I understood.",
-      "After two places, change roles: you are a tourist in my city and you ask me how to get from my home to the nearest shop and to the city centre.",
+      "After two places, change roles: you are a tourist in my city and you ask me how to get from my home to the nearest shop and to the city center.",
       "Ask extra questions: is it far, how long does it take, is there a bus.",
     ],
     focus:

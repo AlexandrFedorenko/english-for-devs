@@ -316,7 +316,7 @@ const b1_13: Lesson = {
   ],
   reading: {
     title: "How an order is processed",
-    text: "This page explains how an order is processed in our shop.\n\nWhen a customer clicks 'Buy', the order is sent to the server. The data is validated, and the price is calculated again, because prices are never taken from the browser. Then the order is saved in the database and a confirmation email is generated.\n\nPayments are not handled by our code. The customer is redirected to the payment service, and card details are never stored on our servers.\n\nThe system was designed in 2021 by a team of three developers. At first, orders were checked manually by a manager, and many mistakes were made. Last year this step was replaced by an automatic check.\n\nEvery night a report is created and sent to the shop owner. If an order is not paid within two hours, it is cancelled by default and the products are returned to stock.",
+    text: "This page explains how an order is processed in our shop.\n\nWhen a customer clicks 'Buy', the order is sent to the server. The data is validated, and the price is calculated again, because prices are never taken from the browser. Then the order is saved in the database and a confirmation email is generated.\n\nPayments are not handled by our code. The customer is redirected to the payment service, and card details are never stored on our servers.\n\nThe system was designed in 2021 by a team of three developers. At first, orders were checked manually by a manager, and many mistakes were made. Last year this step was replaced by an automatic check.\n\nEvery night a report is created and sent to the shop owner. If an order is not paid within two hours, it is canceled by default and the products are returned to stock.",
     glossary: [
       { en: "redirect", uk: "перенаправляти" },
       { en: "within two hours", uk: "протягом двох годин" },
@@ -347,10 +347,10 @@ const b1_13: Lesson = {
         [
           "A report is sent to the customer.",
           "The customer is redirected again.",
-          "The order is cancelled.",
+          "The order is canceled.",
         ],
         2,
-        "It is cancelled by default and the products are returned to stock.",
+        "It is canceled by default and the products are returned to stock.",
       ),
     ],
   },
@@ -1125,12 +1125,12 @@ const b1_15: Lesson = {
       "Можеш занотовувати під час дзвінка?",
     ),
     c15(
-      "summarise",
-      "summarise",
+      "summarize",
+      "sum up",
       "підсумувати, стисло переказати",
-      "Let me summarise the main points.",
+      "Let me sum up the main points.",
       "Дозволь підсумувати головне.",
-      "Американський правопис: summarize.",
+      "Формальніше — summarize.",
     ),
     c15(
       "announce",
@@ -1596,8 +1596,8 @@ const b1_16: Lesson = {
       "Порядок слів у переказаних запитаннях із вправами.",
     ),
     bc(
-      "speaking/b1/asking-favour",
-      "Asking a favour",
+      "speaking/b1/asking-favor",
+      "Asking a favor",
       "говоріння B1",
       "Відео про ввічливі прохання: зверни увагу на Could you…? і I was wondering if…",
     ),
@@ -1849,7 +1849,7 @@ const b1_17: Lesson = {
       "e14",
       "Опиши проєкт або сервіс для нового колеги (7–8 речень): з чого він складається, хто за що відповідає, де що лежить. Використай щонайменше три означальні речення (одне з них без займенника), два неозначальні з комами, одне з whose або where і одне «, which means…».",
       60,
-      "Our project is an online shop which sells sports equipment. The part that I work on is the catalogue. The API, which was written two years ago, is maintained by Ivan. He is also the person you should ask about the database. The components we use most are kept in a separate folder. Olena, who joined us last month, is responsible for the design. Customers whose orders are not paid get a reminder. The folder where we keep the tests is not in the main repository, which means you need separate access.",
+      "Our project is an online shop which sells sports equipment. The part that I work on is the catalog. The API, which was written two years ago, is maintained by Ivan. He is also the person you should ask about the database. The components we use most are kept in a separate folder. Olena, who joined us last month, is responsible for the design. Customers whose orders are not paid get a reminder. The folder where we keep the tests is not in the main repository, which means you need separate access.",
       "Означальне — без ком, можна that. Неозначальне — з комами, тільки who / which.",
     ),
   ],
@@ -1931,7 +1931,7 @@ const b1_17: Lesson = {
   ],
   reading: {
     title: "The Orders service: an overview",
-    text: "This document describes the Orders service, which is the part of the system that handles everything after a customer clicks 'Buy'.\n\nThe service has three endpoints. The endpoint that creates an order is public. The other two, which are used only by the admin panel, require a token.\n\nEvery order has a status that shows where it is in the process. An order whose payment has failed is kept for two hours and then cancelled.\n\nThe data is stored in a database which is shared with the Catalogue service. Olena Koval, who designed the database, is the person you should ask about its structure.\n\nThe environment variables the service needs are listed in the README. The file where the secret keys are kept is not in the repository, which means you have to ask the team lead for it.\n\nThe service was written by a developer who no longer works here, so some parts that look strange may have a reason we don't know.",
+    text: "This document describes the Orders service, which is the part of the system that handles everything after a customer clicks 'Buy'.\n\nThe service has three endpoints. The endpoint that creates an order is public. The other two, which are used only by the admin panel, require a token.\n\nEvery order has a status that shows where it is in the process. An order whose payment has failed is kept for two hours and then canceled.\n\nThe data is stored in a database which is shared with the Catalog service. Olena Koval, who designed the database, is the person you should ask about its structure.\n\nThe environment variables the service needs are listed in the README. The file where the secret keys are kept is not in the repository, which means you have to ask the team lead for it.\n\nThe service was written by a developer who no longer works here, so some parts that look strange may have a reason we don't know.",
     glossary: [
       { en: "overview", uk: "огляд" },
       { en: "require", uk: "вимагати, потребувати" },

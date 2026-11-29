@@ -1267,7 +1267,7 @@ const a2_22: Lesson = {
       "e15",
       "Напиши баг-репорт із 6 речень: на якій сторінці, які користувачі, яка помилка з'являється, який крок її викликає. У кожному реченні — who, which, that або where.",
       40,
-      "The bug appears on the page where users change their password. Users who log in with Google can't save the new password. The error that appears is 'invalid token'. The button which sends the form stays grey. The step that causes the problem is the second one. This is the same bug that Olena reported last week.",
+      "The bug appears on the page where users change their password. Users who log in with Google can't save the new password. The error that appears is 'invalid token'. The button which sends the form stays gray. The step that causes the problem is the second one. This is the same bug that Olena reported last week.",
       "who — люди · which / that — речі · where — місця. Без ком.",
     ),
   ],
@@ -1958,7 +1958,7 @@ const a2_24: Lesson = {
       "straight",
       "straight",
       "прямо",
-      "Go straight on for two hundred metres.",
+      "Go straight on for two hundred meters.",
       "Іди прямо двісті метрів.",
     ),
     c24(
@@ -2091,7 +2091,7 @@ const a2_25: Lesson = {
         ["do your best", "make a decision"],
         ["do research", "make a plan"],
         ["do business with", "make money"],
-        ["do a favour", "make a call"],
+        ["do a favor", "make a call"],
         ["do the shopping, the dishes", "make coffee, lunch"],
         ["do well / badly", "make progress"],
         ["do nothing / something", "make a change, make changes"],
@@ -2141,7 +2141,7 @@ const a2_25: Lesson = {
   exercises: [
     choice("e1", "I ___ a mistake in the config.", ["did", "made", "took"], 1, "Make a mistake."),
     choice("e2", "We need to ___ a decision today.", ["do", "make", "have"], 1, "Make a decision."),
-    choice("e3", "Can you ___ me a favour?", ["do", "make", "give"], 0, "Do a favour."),
+    choice("e3", "Can you ___ me a favor?", ["do", "make", "give"], 0, "Do a favor."),
     choice(
       "e4",
       "Let's ___ a break.",
@@ -2246,10 +2246,10 @@ const a2_25: Lesson = {
       "Я зроблю все, що зможу.",
     ),
     c25(
-      "do-favour",
-      "do me a favour",
+      "do-favor",
+      "do me a favor",
       "зробити мені послугу",
-      "Can you do me a favour?",
+      "Can you do me a favor?",
       "Можеш зробити мені послугу?",
       "Американський правопис: favor.",
     ),
@@ -2315,9 +2315,9 @@ const a2_25: Lesson = {
       level: "a2",
       topic: "everyday actions at work using fixed verb + noun combinations",
       focus:
-        "collocations with do (a task, your best, a favour, research, business), make (a mistake, a decision, a call, progress, sure, a change), take (a break, a look, notes, care of), have (a meeting, lunch, a look) and the meanings of get (receive, arrive, become, understand)",
+        "collocations with do (a task, your best, a favor, research, business), make (a mistake, a decision, a call, progress, sure, a change), take (a break, a look, notes, care of), have (a meeting, lunch, a look) and the meanings of get (receive, arrive, become, understand)",
       steps: [
-        "Quick-fire: say a noun or phrase (a mistake, a decision, your best, a break, a favour, progress, research, a call, sure, notes…). I answer with the right verb in a full sentence. Do 20, ONE at a time.",
+        "Quick-fire: say a noun or phrase (a mistake, a decision, your best, a break, a favor, progress, research, a call, sure, notes…). I answer with the right verb in a full sentence. Do 20, ONE at a time.",
         "Then ask me about my last working day so that I use at least eight of these combinations.",
         'Then ask five questions with get in different meanings ("What time did you get home?", "Did you get my message?", "Do you get tired after calls?").',
       ],

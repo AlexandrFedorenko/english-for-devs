@@ -146,7 +146,7 @@ const tasks: Record<LevelId, readonly WeeklyTask[]> = {
       prompt:
         "За 90 секунд розкажи, як змінилися затримка API й кількість помилок за тиждень і що, на твою думку, на це вплинуло.",
       checks: [
-        "Використай щонайменше три вирази зміни (rose sharply, levelled off, a slight dip).",
+        "Використай щонайменше три вирази зміни (rose sharply, leveled off, a slight dip).",
         "Відокрем факти від припущень обережними формулюваннями.",
       ],
     },

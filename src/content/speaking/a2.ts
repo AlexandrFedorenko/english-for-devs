@@ -256,7 +256,7 @@ export const a2Speaking: SpeakingTopic[] = [
     steps: [
       "Describe four problems in your code one by one in simple words (one very long component, no tests, unclear variable names like 'data2', a password written in the code) and ask what I think about each.",
       "Sometimes ask 'Why?' so that I explain the reason, and once say you do not agree.",
-      "At the end ask me to summarise the three most important changes.",
+      "At the end ask me to summarize the three most important changes.",
     ],
     focus:
       "should / shouldn't and could for advice, must / mustn't / have to for rules, comparatives (shorter, clearer, easier to read), because / so",
@@ -362,7 +362,7 @@ export const a2Speaking: SpeakingTopic[] = [
     steps: [
       "Let me lead the call: wait for my questions and answer them briefly. If I am silent for too long, ask 'What do you need to know from me?'.",
       "Ask me two simple questions as a client: how long it will take and whether I have made similar websites.",
-      "At the end ask me to summarise what I understood and what happens next.",
+      "At the end ask me to summarize what I understood and what happens next.",
     ],
     focus:
       "polite questions (Could you tell me, Do you have, Would you like), will for promises (I'll send, I'll call), numbers, dates and deadlines",

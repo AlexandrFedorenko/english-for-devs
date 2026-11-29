@@ -324,7 +324,7 @@ export const assessments: Record<LevelId, Assessment> = {
   },
   c2: {
     listening: {
-      text: "Oh, it’s a brilliant plan — provided nobody needs to sleep for the next three weeks. Look, I’m not saying we shouldn’t ship it. I’m saying that if we promise the client everything by the twelfth, we’ll be spending January apologising for what we cut. Let’s promise less and actually deliver it.",
+      text: "Oh, it’s a brilliant plan — provided nobody needs to sleep for the next three weeks. Look, I’m not saying we shouldn’t ship it. I’m saying that if we promise the client everything by the twelfth, we’ll be spending January apologizing for what we cut. Let’s promise less and actually deliver it.",
       questions: [
         question(
           "Як спікер насправді оцінює план?",

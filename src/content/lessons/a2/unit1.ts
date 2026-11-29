@@ -305,7 +305,7 @@ const a2_01: Lesson = {
       steps: [
         "You are a scrum master. Run a short retrospective with me: ask what went well, what didn't go well, why it happened, and how long things took. ONE question at a time.",
         "Ask follow-up questions with When…?, Why…?, How long…? so that I use ago, for and during.",
-        "At the end ask me to summarise the sprint in four sentences.",
+        "At the end ask me to summarize the sprint in four sentences.",
       ],
       watch:
         '"didn\'t went", "Did you were", present tense for past events, "during two hours" instead of "for two hours", and "before two days" instead of "two days ago"',

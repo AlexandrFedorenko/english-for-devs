@@ -44,7 +44,7 @@ const b1_24: Lesson = {
         ],
         [
           "for",
-          "apply for, wait for, look for, ask for, pay for, apologise for",
+          "apply for, wait for, look for, ask for, pay for, apologize for",
           "I **applied for** the senior position.",
         ],
         [
@@ -65,8 +65,8 @@ const b1_24: Lesson = {
         ["of", "consist of, think of, approve of", "The team **consists of** five people."],
         [
           "in",
-          "succeed in, specialise in, believe in, result in",
-          "She **specialises in** accessibility.",
+          "succeed in, specialize in, believe in, result in",
+          "She **specializes in** accessibility.",
         ],
       ],
     ),
@@ -128,7 +128,7 @@ const b1_24: Lesson = {
       "Після будь-якого прийменника дієслово стоїть у формі **-ing**, ніколи не в інфінітиві: I'm good at **explaining** things. She succeeded in **finding** the cause. Thank you for **helping** me. He insisted on **rewriting** the module. We're thinking about **moving** to TypeScript.",
     ),
     warn(
-      "~~I'm interested in learn~~, ~~good at to write~~ → interested in **learning**, good at **writing**. Заперечення — not перед -ing: I apologise for **not replying** earlier.",
+      "~~I'm interested in learn~~, ~~good at to write~~ → interested in **learning**, good at **writing**. Заперечення — not перед -ing: I apologize for **not replying** earlier.",
     ),
     h("Прийменник у кінці запитання"),
     p(
@@ -336,10 +336,10 @@ const b1_24: Lesson = {
       "Старий сервер не дає ради трафіку.",
     ),
     c24(
-      "specialise-in",
-      "specialise in",
+      "specialize-in",
+      "specialize in",
       "спеціалізуватися на",
-      "I'd like to specialise in accessibility.",
+      "I'd like to specialize in accessibility.",
       "Я хотів би спеціалізуватися на доступності.",
       "Американський варіант: specialize.",
     ),
@@ -650,7 +650,7 @@ const b1_25: Lesson = {
       "e14",
       "Напиши відгук із 7–8 речень про конференцію, курс, книжку чи інструмент: що тебе вразило, що розчарувало, що було заплутаним. Використай щонайменше чотири прикметники на -ed, чотири на -ing, а також so, such і одну конструкцію з that.",
       60,
-      "Last month I went to a frontend conference in Lviv. I was really excited about it, because the programme looked so interesting. The first talk was amazing: the speaker explained such a difficult topic in a simple way. I was impressed by her examples. The second talk was a bit disappointing. The slides were so confusing that half of the room stopped listening, and I got bored quickly. The day was long and tiring, but I wasn't disappointed in the end. It was such a useful event that I've already bought a ticket for next year.",
+      "Last month I went to a frontend conference in Lviv. I was really excited about it, because the program looked so interesting. The first talk was amazing: the speaker explained such a difficult topic in a simple way. I was impressed by her examples. The second talk was a bit disappointing. The slides were so confusing that half of the room stopped listening, and I got bored quickly. The day was long and tiring, but I wasn't disappointed in the end. It was such a useful event that I've already bought a ticket for next year.",
       "-ed — про себе, -ing — про доповіді й день; so + прикметник, such a + прикметник + іменник.",
     ),
   ],

@@ -113,3 +113,18 @@ describe("seededShuffle", () => {
     expect(a).not.toEqual(items);
   });
 });
+
+describe("British spelling", () => {
+  it("is accepted as equivalent to American", async () => {
+    const { normalize } = await import("./check");
+    expect(normalize("What colour is the logo?")).toBe(normalize("What color is the logo?"));
+    expect(normalize("I realised it")).toBe(normalize("I realized it"));
+    expect(normalize("an organisation")).toBe(normalize("an organization"));
+    expect(normalize("We analysed the logs")).toBe(normalize("We analyzed the logs"));
+    expect(normalize("She loves travelling")).toBe(normalize("She loves traveling"));
+    expect(normalize("rise")).toBe("rise");
+    expect(normalize("advertise")).toBe("advertise");
+    expect(normalize("exercise")).toBe("exercise");
+    expect(normalize("promise")).toBe("promise");
+  });
+});

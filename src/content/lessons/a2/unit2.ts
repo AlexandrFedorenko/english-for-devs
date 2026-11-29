@@ -1035,7 +1035,7 @@ const a2_09: Lesson = {
     topic: "Домовляюся про зустріч",
     prompt: tutorPrompt({
       level: "a2",
-      topic: "arranging, moving and cancelling meetings",
+      topic: "arranging, moving and canceling meetings",
       focus:
         "Present Continuous for fixed arrangements (I'm meeting the client on Friday), Present Simple for timetables (the train leaves at nine), and phrases for scheduling (Does Thursday work for you? Can we move it to…?)",
       steps: [

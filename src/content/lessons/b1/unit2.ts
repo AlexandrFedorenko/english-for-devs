@@ -139,7 +139,7 @@ const b1_07: Lesson = {
     ),
     choice(
       "e3",
-      "According to the programme, the conference ___ at 9:30 on Monday.",
+      "According to the program, the conference ___ at 9:30 on Monday.",
       ["starts", "going to start", "will starts"],
       0,
       "Програма, розклад → Present Simple.",
@@ -336,10 +336,10 @@ const b1_07: Lesson = {
       "Ми вже не можемо змінити дату релізу.",
     ),
     c07(
-      "prioritise",
-      "prioritise",
+      "prioritize",
+      "prioritize",
       "визначати пріоритети, ставити на перше місце",
-      "We need to prioritise the bug fixes.",
+      "We need to prioritize the bug fixes.",
       "Нам треба поставити виправлення багів на перше місце.",
       "Американське написання: prioritize.",
     ),
@@ -410,8 +410,8 @@ const b1_07: Lesson = {
   },
   listening: [
     bc(
-      "reading/b1/conference-programme",
-      "A conference programme",
+      "reading/b1/conference-program",
+      "A conference program",
       "читання B1",
       "Програма конференції: зверни увагу на Present Simple для розкладу подій.",
     ),
@@ -734,12 +734,12 @@ const b1_08: Lesson = {
       "поводитися",
       "The app can behave differently on old phones.",
       "Застосунок може поводитися інакше на старих телефонах.",
-      "Іменник: behaviour.",
+      "Іменник: behavior.",
     ),
   ],
   reading: {
     title: "How the sign-in form works",
-    text: "This page explains the logic of our sign-in form.\n\nWhen the user opens the page, the cursor is in the email field by default. If the email has the wrong format, a red message appears under the field. The 'Sign in' button stays grey unless both fields are filled in.\n\nIf the password is correct, the system creates a session and the user goes to the dashboard. If it is wrong, the form shows an error and clears the password field. If the user enters the wrong password five times, the account locks for fifteen minutes. The user can't try again until this time is over.\n\nA session lasts for two weeks. As soon as it expires, the user sees the sign-in page again.\n\nWe are planning one change. If the client approves the budget, we will add sign-in with a phone number next quarter. If that happens, we will update this page.",
+    text: "This page explains the logic of our sign-in form.\n\nWhen the user opens the page, the cursor is in the email field by default. If the email has the wrong format, a red message appears under the field. The 'Sign in' button stays gray unless both fields are filled in.\n\nIf the password is correct, the system creates a session and the user goes to the dashboard. If it is wrong, the form shows an error and clears the password field. If the user enters the wrong password five times, the account locks for fifteen minutes. The user can't try again until this time is over.\n\nA session lasts for two weeks. As soon as it expires, the user sees the sign-in page again.\n\nWe are planning one change. If the client approves the budget, we will add sign-in with a phone number next quarter. If that happens, we will update this page.",
     glossary: [
       { en: "session", uk: "сесія" },
       { en: "lock", uk: "блокувати(ся)" },
@@ -755,7 +755,7 @@ const b1_08: Lesson = {
           "when the email has the wrong format",
         ],
         1,
-        "The button stays grey unless both fields are filled in.",
+        "The button stays gray unless both fields are filled in.",
       ),
       q(
         "r2",

@@ -109,7 +109,7 @@ const b2_13: Lesson = {
     ),
     h("Безособовий пасив: кажуть, вважають, повідомляють"),
     p(
-      "Щоб передати загальну думку, чутку чи новину без джерела, є дві моделі. Їх уживають із дієсловами **say, think, believe, report, know, expect, consider, claim, allege, rumour**. Перша модель простіша, друга типова для новин і ділового письма.",
+      "Щоб передати загальну думку, чутку чи новину без джерела, є дві моделі. Їх уживають із дієсловами **say, think, believe, report, know, expect, consider, claim, allege, rumor**. Перша модель простіша, друга типова для новин і ділового письма.",
     ),
     table(
       ["Модель", "Приклад"],
@@ -420,7 +420,7 @@ const b2_13: Lesson = {
       "renew",
       "renew",
       "продовжувати (договір, підписку, ліцензію)",
-      "We need to renew the licence before it expires.",
+      "We need to renew the license before it expires.",
       "Нам треба продовжити ліцензію, поки вона не закінчилася.",
     ),
     c13(
@@ -460,11 +460,11 @@ const b2_13: Lesson = {
   ],
   reading: {
     title: "Who actually built it?",
-    text: "When our agency won the contract for a new banking app, the client assumed that everything would be done in-house. In fact, a small team like ours cannot do everything itself, so we have quite a lot done by other people.\n\nWe had the logo and the illustrations designed by a freelancer in Lviv. We got a contractor to set up the cloud infrastructure, and we have the servers monitored around the clock by a third-party service. Before the launch we had the whole codebase audited by a security firm, which cost a fortune but revealed two serious problems. We also had the contract checked by a lawyer, because the first version made us responsible for every delay.\n\nNot everything went smoothly. We tried to get the bank's IT department to give us test accounts, and it took them six weeks. Meanwhile, one of our developers had his laptop stolen on a train, so we had to get all the passwords changed overnight.\n\nThe app is now said to be one of the most reliable in the country. The bank is reported to have doubled the number of its mobile users, and it is rumoured that a second project is on the way. We are expected to hear the news next month.",
+    text: "When our agency won the contract for a new banking app, the client assumed that everything would be done in-house. In fact, a small team like ours cannot do everything itself, so we have quite a lot done by other people.\n\nWe had the logo and the illustrations designed by a freelancer in Lviv. We got a contractor to set up the cloud infrastructure, and we have the servers monitored around the clock by a third-party service. Before the launch we had the whole codebase audited by a security firm, which cost a fortune but revealed two serious problems. We also had the contract checked by a lawyer, because the first version made us responsible for every delay.\n\nNot everything went smoothly. We tried to get the bank's IT department to give us test accounts, and it took them six weeks. Meanwhile, one of our developers had his laptop stolen on a train, so we had to get all the passwords changed overnight.\n\nThe app is now said to be one of the most reliable in the country. The bank is reported to have doubled the number of its mobile users, and it is rumored that a second project is on the way. We are expected to hear the news next month.",
     glossary: [
       { en: "around the clock", uk: "цілодобово" },
       { en: "cost a fortune", uk: "коштувати шалених грошей" },
-      { en: "it is rumoured that", uk: "ходять чутки, що" },
+      { en: "it is rumored that", uk: "ходять чутки, що" },
     ],
     questions: [
       q(
@@ -503,13 +503,13 @@ const b2_13: Lesson = {
     prompt: tutorPrompt({
       level: "b2",
       topic:
-        "services and contractors: what my team and I do ourselves and what we have done by other people; rumours about companies and tools",
+        "services and contractors: what my team and I do ourselves and what we have done by other people; rumors about companies and tools",
       focus:
         "causative have / get something done, have someone do, get someone to do; impersonal passive (it is said that…, he is said to be / to have done)",
       steps: [
         "Ask me which jobs my team does in-house and which ones we have done by freelancers, agencies or contractors, and why. Ask follow-up questions about the last time we had something done.",
         "Then ask about my everyday life: where I get my laptop repaired, my hair cut, my car or bike serviced, and whether I have ever had something stolen or lost.",
-        "Finally tell me five rumours about tech companies or tools as 'People say that…' sentences, ONE at a time, and ask me to rephrase each one twice: with 'It is said that…' and with '… is said to…'.",
+        "Finally tell me five rumors about tech companies or tools as 'People say that…' sentences, ONE at a time, and ask me to rephrase each one twice: with 'It is said that…' and with '… is said to…'.",
       ],
       watch:
         "the active instead of the causative when someone else did the job ('I repaired my laptop'), wrong word order ('I had repaired my laptop' instead of 'I had my laptop repaired'), 'have him to do', 'get him do', mixing the two impersonal patterns ('it is said the company to be'), and a simple infinitive for an earlier action ('is said to lose' instead of 'is said to have lost')",
@@ -538,8 +538,8 @@ const b2_13: Lesson = {
       "Огляд складніших пасивних конструкцій: зверни увагу на моделі на кшталт it is said that… і is said to….",
     ),
     bc(
-      "listening/b2/talking-about-rumours",
-      "Talking about rumours",
+      "listening/b2/talking-about-rumors",
+      "Talking about rumors",
       "аудіювання B2",
       "Розмова про чутки: слухай, якими словами мовці передають неперевірену інформацію.",
     ),
@@ -569,7 +569,7 @@ const b2_14: Lesson = {
         ["«I won't sign this.»", "The client **refused to sign** it."],
         ["«Don't deploy on Friday!»", "She **warned us not to deploy** on Friday."],
         ["«Yes, I deleted the branch.»", "He **admitted deleting** the branch."],
-        ["«Sorry I'm late.»", "He **apologised for being** late."],
+        ["«Sorry I'm late.»", "He **apologized for being** late."],
         ["«You broke the build!»", "She **accused him of breaking** the build."],
       ],
     ),
@@ -594,8 +594,8 @@ const b2_14: Lesson = {
       [
         [
           "дієслово + прийменник + -ing",
-          "**insist on, apologise for, object to, complain about**",
-          "The client **insisted on keeping** the old logo. He **apologised for missing** the call.",
+          "**insist on, apologize for, object to, complain about**",
+          "The client **insisted on keeping** the old logo. He **apologized for missing** the call.",
         ],
         [
           "дієслово + людина + прийменник + -ing",
@@ -605,7 +605,7 @@ const b2_14: Lesson = {
       ],
     ),
     p(
-      "Після прийменника завжди стоїть -ing (або іменник), ніколи не інфінітив: ~~insisted to keep~~, ~~apologised to miss~~. В object **to** слово to — прийменник, тому object to **changing**, а не ~~object to change~~.",
+      "Після прийменника завжди стоїть -ing (або іменник), ніколи не інфінітив: ~~insisted to keep~~, ~~apologized to miss~~. В object **to** слово to — прийменник, тому object to **changing**, а не ~~object to change~~.",
     ),
     h("Модель 5: дієслово + that"),
     p(
@@ -616,7 +616,7 @@ const b2_14: Lesson = {
     ),
     h("Заперечення"),
     p(
-      "**Not** ставиться перед to або перед -ing: He promised **not to** be late. She warned us **not to** touch it. He admitted **not testing** the fix. She apologised for **not replying**.",
+      "**Not** ставиться перед to або перед -ing: He promised **not to** be late. She warned us **not to** touch it. He admitted **not testing** the fix. She apologized for **not replying**.",
     ),
     warn(
       "Ще кілька пасток. **Deny** уже містить заперечення: ~~He denied not doing it~~ → He **denied doing** it. Зі **say** і **explain** адресат іде тільки через to: ~~She explained me the problem~~ → She explained the problem **to me**. А **tell** без адресата не вживається: ~~He told that…~~ → He **told us** that… / He **said** that…",
@@ -663,16 +663,16 @@ const b2_14: Lesson = {
     ),
     gap(
       "e6",
-      "Marta apologised ___ not replying to the email sooner.",
+      "Marta apologized ___ not replying to the email sooner.",
       ["for"],
-      "Apologise for + -ing.",
+      "Apologize for + -ing.",
       [
-        m("З apologise вживається for: apologise for (not) doing something.", "about", "of", "on"),
+        m("З apologize вживається for: apologize for (not) doing something.", "about", "of", "on"),
         m(
           "Після that потрібне ціле речення з підметом, а тут -ing, тож потрібен прийменник for.",
           "that",
         ),
-        m("Apologise to — це перед ким (to the client), а за що — for.", "to"),
+        m("Apologize to — це перед ким (to the client), а за що — for.", "to"),
       ],
     ),
     gap(
@@ -759,43 +759,43 @@ const b2_14: Lesson = {
       "e12",
       "Він вибачився за те, що запізнився на зустріч.",
       [
-        "He apologised for being late for the meeting",
         "He apologized for being late for the meeting",
-        "He apologised for being late to the meeting",
+        "He apologized for being late for the meeting",
         "He apologized for being late to the meeting",
-        "He apologised for coming late to the meeting",
+        "He apologized for being late to the meeting",
         "He apologized for coming late to the meeting",
-        "He apologised for arriving late for the meeting",
+        "He apologized for coming late to the meeting",
         "He apologized for arriving late for the meeting",
-        "He apologised for arriving late at the meeting",
-        "He apologised for arriving late to the meeting",
+        "He apologized for arriving late for the meeting",
+        "He apologized for arriving late at the meeting",
         "He apologized for arriving late to the meeting",
-        "He apologised for having been late for the meeting",
-        "He apologised for having been late to the meeting",
-        "He apologised for his being late for the meeting",
+        "He apologized for arriving late to the meeting",
+        "He apologized for having been late for the meeting",
+        "He apologized for having been late to the meeting",
+        "He apologized for his being late for the meeting",
         "He said sorry for being late for the meeting",
         "He said sorry for being late to the meeting",
       ],
-      "Apologise for + -ing: apologised for being late.",
+      "Apologize for + -ing: apologized for being late.",
       [
         m(
-          "Apologise не вживається з that: потрібно for + -ing.",
-          "He apologised that he was late for the meeting",
+          "Apologize не вживається з that: потрібно for + -ing.",
           "He apologized that he was late for the meeting",
-          "He apologised that he was late to the meeting",
-          "He apologised that he had been late for the meeting",
+          "He apologized that he was late for the meeting",
+          "He apologized that he was late to the meeting",
+          "He apologized that he had been late for the meeting",
         ),
         m(
           "Після прийменника for — форма на -ing: for being late.",
-          "He apologised for be late for the meeting",
-          "He apologised for to be late for the meeting",
-          "He apologised for he was late for the meeting",
-          "He apologised to be late for the meeting",
+          "He apologized for be late for the meeting",
+          "He apologized for to be late for the meeting",
+          "He apologized for he was late for the meeting",
+          "He apologized to be late for the meeting",
         ),
         m(
           "Запізнитися — be late, а не просто late: for being late.",
-          "He apologised for late for the meeting",
-          "He apologised for lating for the meeting",
+          "He apologized for late for the meeting",
+          "He apologized for lating for the meeting",
         ),
       ],
     ),
@@ -806,10 +806,10 @@ const b2_14: Lesson = {
     ),
     write(
       "e14",
-      "Напиши колегам підсумок робочої зустрічі (8–9 речень): хто що запропонував, з чим погодився чи не погодився, що пообіцяв зробити, про що попередив. Використай щонайменше сім різних дієслів передачі мови (suggest, agree, refuse, promise, offer, warn, remind, admit, deny, insist on, apologise for, accuse of, blame for) і жодного разу не вживай said.",
+      "Напиши колегам підсумок робочої зустрічі (8–9 речень): хто що запропонував, з чим погодився чи не погодився, що пообіцяв зробити, про що попередив. Використай щонайменше сім різних дієслів передачі мови (suggest, agree, refuse, promise, offer, warn, remind, admit, deny, insist on, apologize for, accuse of, blame for) і жодного разу не вживай said.",
       80,
-      "Here is a summary of today's meeting. Taras admitted that the search page was still too slow and suggested moving it to a separate service. Nadiia objected to the idea and warned us not to change the architecture two weeks before the release. She recommended caching the results instead. The client insisted on keeping the release date and refused to pay for any extra work. After a long discussion, everyone agreed to try Nadiia's solution first. Taras promised to measure the speed by Thursday, and Yurii offered to help him with the tests. Finally, Nadiia reminded everyone to update their tasks in the tracker and apologised for not sending the agenda in advance.",
-      "Перевір модель після кожного дієслова: suggest / recommend / admit + -ing; agree / refuse / promise / offer + to do; warn / remind + somebody + to do; insist on / apologise for + -ing.",
+      "Here is a summary of today's meeting. Taras admitted that the search page was still too slow and suggested moving it to a separate service. Nadiia objected to the idea and warned us not to change the architecture two weeks before the release. She recommended caching the results instead. The client insisted on keeping the release date and refused to pay for any extra work. After a long discussion, everyone agreed to try Nadiia's solution first. Taras promised to measure the speed by Thursday, and Yurii offered to help him with the tests. Finally, Nadiia reminded everyone to update their tasks in the tracker and apologized for not sending the agenda in advance.",
+      "Перевір модель після кожного дієслова: suggest / recommend / admit + -ing; agree / refuse / promise / offer + to do; warn / remind + somebody + to do; insist on / apologize for + -ing.",
     ),
   ],
   cards: [
@@ -895,7 +895,7 @@ const b2_14: Lesson = {
   ],
   reading: {
     title: "Summary of Thursday's meeting",
-    text: "Hi all,\n\nHere is a short summary of Thursday's meeting for those who couldn't attend.\n\nDmytro opened by admitting that the checkout module had become almost impossible to maintain, and he suggested rewriting it from scratch. Iryna objected to the idea: she pointed out that a full rewrite would take at least two months and warned us not to underestimate the testing. She recommended refactoring the module step by step instead.\n\nThe client's representative, Mr Novak, insisted on keeping the release date and refused to discuss any delay. He also blamed our team for the bugs in the last release, although Dmytro denied having changed anything in the payment logic. After some discussion, Mr Novak apologised for raising his voice and agreed to look at the data first.\n\nIn the end, everyone agreed to go along with Iryna's proposal. Dmytro promised to prepare a refactoring plan by Wednesday, and Olha offered to write the missing tests. Iryna reminded everyone to update their estimates in the tracker, and she urged us to raise any concerns before the plan is approved, not after.\n\nThe next meeting is on Thursday at 10:00.\n\nBest,\nSvitlana",
+    text: "Hi all,\n\nHere is a short summary of Thursday's meeting for those who couldn't attend.\n\nDmytro opened by admitting that the checkout module had become almost impossible to maintain, and he suggested rewriting it from scratch. Iryna objected to the idea: she pointed out that a full rewrite would take at least two months and warned us not to underestimate the testing. She recommended refactoring the module step by step instead.\n\nThe client's representative, Mr Novak, insisted on keeping the release date and refused to discuss any delay. He also blamed our team for the bugs in the last release, although Dmytro denied having changed anything in the payment logic. After some discussion, Mr Novak apologized for raising his voice and agreed to look at the data first.\n\nIn the end, everyone agreed to go along with Iryna's proposal. Dmytro promised to prepare a refactoring plan by Wednesday, and Olha offered to write the missing tests. Iryna reminded everyone to update their estimates in the tracker, and she urged us to raise any concerns before the plan is approved, not after.\n\nThe next meeting is on Thursday at 10:00.\n\nBest,\nSvitlana",
     glossary: [
       { en: "from scratch", uk: "з нуля" },
       { en: "underestimate", uk: "недооцінювати" },
@@ -938,16 +938,16 @@ const b2_14: Lesson = {
     prompt: tutorPrompt({
       level: "b2",
       topic:
-        "summarising a work meeting: who suggested, promised, refused, admitted or denied what",
+        "summarizing a work meeting: who suggested, promised, refused, admitted or denied what",
       focus:
-        "reporting verbs and their patterns: suggest / recommend / admit / deny + -ing; agree / refuse / promise / offer + to-infinitive; warn / remind / advise + somebody + to-infinitive; insist on / apologise for / accuse somebody of / blame somebody for + -ing",
+        "reporting verbs and their patterns: suggest / recommend / admit / deny + -ing; agree / refuse / promise / offer + to-infinitive; warn / remind / advise + somebody + to-infinitive; insist on / apologize for / accuse somebody of / blame somebody for + -ing",
       steps: [
-        "Ask me to summarise the last meeting I took part in: who suggested what, who disagreed, what was decided and who promised to do what. Ask follow-up questions that push me to use different reporting verbs.",
+        "Ask me to summarize the last meeting I took part in: who suggested what, who disagreed, what was decided and who promised to do what. Ask follow-up questions that push me to use different reporting verbs.",
         "Then play the meeting game: say eight short direct-speech lines from a project meeting, ONE at a time (for example 'Let's postpone the release', 'I didn't touch the config', 'Sorry I forgot to call the client'), and ask me to report each one with a suitable reporting verb, not with 'said' or 'told'.",
         "Finally ask me to describe a disagreement with a client or a colleague and how it was resolved.",
       ],
       watch:
-        "'suggested to do' or 'suggested me to do' instead of 'suggested doing', a missing preposition ('insisted to keep', 'apologised that', 'accused him in'), an infinitive after a preposition ('apologised for be late'), 'denied not doing', 'explained me' instead of 'explained to me', and 'told that' without a person",
+        "'suggested to do' or 'suggested me to do' instead of 'suggested doing', a missing preposition ('insisted to keep', 'apologized that', 'accused him in'), an infinitive after a preposition ('apologized for be late'), 'denied not doing', 'explained me' instead of 'explained to me', and 'told that' without a person",
       start:
         "Tell me about the last meeting you had at work. What was it about, and what did people suggest?",
     }),
@@ -1258,7 +1258,7 @@ const b2_15: Lesson = {
       "e14",
       "Опиши проєкт, інструмент або команду так точно, як у супровідному листі чи документації (8–9 речень). Використай: одне формальне підрядне з прийменником перед which або whom, одне розмовне з прийменником у кінці, which про все речення, what на початку речення, where або why, і два звороти на кшталт most of which / some of whom.",
       80,
-      "The project I am working on now is an online shop for a furniture company. It consists of about thirty pages, most of which were built with Next.js. The framework with which we started was much older, which is why the first version was so slow. What I like most about the new version is the speed. The team is small: there are six of us, two of whom work remotely. The designer I work with lives in Poland, so we talk online. The office where the rest of the team sits is in the city centre. The client changes the requirements almost every week, which makes planning rather difficult. That is the main reason why we release in small steps.",
+      "The project I am working on now is an online shop for a furniture company. It consists of about thirty pages, most of which were built with Next.js. The framework with which we started was much older, which is why the first version was so slow. What I like most about the new version is the speed. The team is small: there are six of us, two of whom work remotely. The designer I work with lives in Poland, so we talk online. The office where the rest of the team sits is in the city center. The client changes the requirements almost every week, which makes planning rather difficult. That is the main reason why we release in small steps.",
       "Перевір: після прийменника — which / whom, а не that; про всю думку — кома + which; без іменника попереду — what; після коми — of which / of whom, а не of them.",
     ),
   ],

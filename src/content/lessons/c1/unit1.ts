@@ -90,7 +90,7 @@ const c1_01: Lesson = {
     ),
     h("Як номіналізувати"),
     ex(
-      ["We **analysed** the logs → **An analysis** of the logs showed…", "Аналіз логів показав…"],
+      ["We **analyzed** the logs → **An analysis** of the logs showed…", "Аналіз логів показав…"],
       [
         "The team **responded** quickly → The team's quick **response**…",
         "Швидка реакція команди…",
@@ -157,11 +157,11 @@ const c1_01: Lesson = {
     ),
     gap(
       "c1-01-e6",
-      "A detailed ___ of the logs was carried out. (analyse)",
+      "A detailed ___ of the logs was carried out. (analyze)",
       ["analysis"],
       "Analyse → analysis (амер. analyze).",
-      [m("Іменник від analyse — analysis.", "analyse", "analyze", "analysing")],
-      "analyse",
+      [m("Іменник від analyze — analysis.", "analyze", "analyze", "analyzing")],
+      "analyze",
     ),
     gap(
       "c1-01-e7",
@@ -651,7 +651,7 @@ const c1_02: Lesson = {
         "hedging (suggest, indicate, appear to, may, likely, it is unclear whether), impersonal structures (it is assumed that, there is evidence that), citing sources",
       steps: [
         "Ask me to describe an experiment, benchmark or A/B test from my work, with its numbers.",
-        "Challenge my conclusions like a sceptical reviewer: ask about sample size, duration and other explanations.",
+        "Challenge my conclusions like a skeptical reviewer: ask about sample size, duration and other explanations.",
         "Whenever I overclaim (prove, always, definitely, the best), ask me to rephrase more carefully.",
         "Finish by asking me to give a three-sentence conclusion: the fact, the cautious interpretation, the limitation.",
       ],
@@ -706,13 +706,13 @@ const c1_03: Lesson = {
   grammar: "Переказ і резюме: перефразування, reporting verbs, стиснення тексту",
   vocabulary: "Підсумок обговорення, TL;DR",
   dialogue: {
-    title: "Summarise the thread",
+    title: "Summarize the thread",
     setting:
       "Марк просить Олену коротко переказати тред на 80 повідомлень. Перша версія — це переказ усього підряд.",
     lines: [
       say(
         "Mark",
-        "Can you summarise the thread about the logging tool?",
+        "Can you summarize the thread about the logging tool?",
         "Можеш коротко переказати тред про інструмент логування?",
       ),
       say(
@@ -749,7 +749,7 @@ const c1_03: Lesson = {
       [
         ["argue", "обстоювати думку", "Tom argues that we need a new tool."],
         ["claim", "стверджувати (без доказів)", "The vendor claims it is 10x faster."],
-        ["point out", "звернути увагу на факт", "Priya points out that licences are expensive."],
+        ["point out", "звернути увагу на факт", "Priya points out that licenses are expensive."],
         ["acknowledge", "визнати", "Tom acknowledges the migration will take time."],
         ["dismiss", "відкинути", "Mark dismisses the idea as too risky."],
         ["suggest / propose", "запропонувати", "Anna suggests tuning the current setup."],
@@ -800,7 +800,7 @@ const c1_03: Lesson = {
     ),
     gap(
       "c1-03-e4",
-      "Priya ___ out that the licences are expensive.",
+      "Priya ___ out that the licenses are expensive.",
       ["points", "pointed"],
       "point out — звернути увагу.",
       [m("Стала фраза: point out.", "says", "shows")],
@@ -936,7 +936,7 @@ const c1_03: Lesson = {
       { en: "noisy alerts", uk: "«шумні» (зайві) алерти" },
     ],
     extra: {
-      title: "A blog post to summarise",
+      title: "A blog post to summarize",
       text: "Remote work is often described as a productivity booster, and for focused tasks that may well be true. But teams I have worked with also report weaker relationships, slower onboarding and fewer spontaneous ideas. None of this means offices are better. It means that remote teams need to plan for the things offices provide by accident: casual conversations, quick questions and a sense of belonging.",
       task: "Напиши резюме цього посту одним реченням (до 30 слів), а потім перефразуй головну думку автора з дієсловом argues.",
     },
@@ -968,19 +968,19 @@ const c1_03: Lesson = {
     topic: "Переказати дискусію нейтрально",
     prompt: tutorPrompt({
       level: "c1",
-      topic: "summarising a discussion, article or meeting neutrally and concisely",
+      topic: "summarizing a discussion, article or meeting neutrally and concisely",
       focus:
         "paraphrasing, reporting verbs (argue, claim, point out, acknowledge, dismiss, question), summary frames (in short, the bottom line is, opinions are divided on)",
       steps: [
         "Read me a short opinionated paragraph (about 100 words) on a tech topic, as if it were a colleague's message.",
-        "Ask me to summarise it in two sentences in my own words, without copying phrases.",
-        "Then role-play a short meeting with two opposing views and ask me to summarise both positions neutrally.",
+        "Ask me to summarize it in two sentences in my own words, without copying phrases.",
+        "Then role-play a short meeting with two opposing views and ask me to summarize both positions neutrally.",
         "Each time, tell me if I distorted any position or added my own opinion.",
       ],
       watch:
         "repeated 'said that', copying the original wording, adding my own opinion, burying the main point at the end, wrong patterns (argue to, point that)",
       start:
-        "Here's a message from a colleague. Listen, then summarise it in two sentences: \"I'm not against microservices, but…\"",
+        "Here's a message from a colleague. Listen, then summarize it in two sentences: \"I'm not against microservices, but…\"",
     }),
     phrases: [
       { en: "In short, …", uk: "Коротко кажучи, …" },
@@ -1044,7 +1044,7 @@ const c1_04: Lesson = {
       ),
       say(
         "Olena",
-        "Right, by 40%. It peaked at 310 on Wednesday and then levelled off.",
+        "Right, by 40%. It peaked at 310 on Wednesday and then leveled off.",
         "Так, на 40%. У середу досягла піку 310 і потім вирівнялася.",
       ),
       say("Mark", "And error rates?", "А частка помилок?"),
@@ -1125,7 +1125,7 @@ const c1_04: Lesson = {
     choice(
       "c1-04-e3",
       "Графік спершу ріс, потім став рівним. Він…",
-      ["fluctuated", "levelled off", "plummeted"],
+      ["fluctuated", "leveled off", "plummeted"],
       1,
       "level off — вирівнятися після зростання чи спаду.",
     ),
@@ -1263,7 +1263,7 @@ const c1_04: Lesson = {
   ],
   reading: {
     title: "Quarterly performance report",
-    text: "Overall, the platform's performance improved significantly this quarter. Average response time fell from 240 ms in July to 160 ms in September, a decrease of one third. Most of the improvement came in August, when the new caching layer was introduced.\n\nTraffic grew steadily throughout the quarter and peaked at roughly 9,500 requests per second during the September sale. Despite this, the error rate remained stable at just under 0.5%.\n\nThe only negative trend was infrastructure cost, which rose by 18% to $42,000 per month, largely due to the additional cache servers. Costs are expected to level off next quarter as traffic stabilises.",
+    text: "Overall, the platform's performance improved significantly this quarter. Average response time fell from 240 ms in July to 160 ms in September, a decrease of one third. Most of the improvement came in August, when the new caching layer was introduced.\n\nTraffic grew steadily throughout the quarter and peaked at roughly 9,500 requests per second during the September sale. Despite this, the error rate remained stable at just under 0.5%.\n\nThe only negative trend was infrastructure cost, which rose by 18% to $42,000 per month, largely due to the additional cache servers. Costs are expected to level off next quarter as traffic stabilizes.",
     translation:
       "Загалом продуктивність платформи цього кварталу значно покращилася. Середній час відповіді впав з 240 мс у липні до 160 мс у вересні, тобто на третину. Найбільше покращення припало на серпень, коли запровадили новий шар кешування.\n\nТрафік стабільно зростав протягом кварталу й досяг піку приблизно 9500 запитів на секунду під час вересневого розпродажу. Попри це частка помилок залишалася стабільною — трохи менше 0,5%.\n\nЄдина негативна тенденція — витрати на інфраструктуру, які зросли на 18% до $42 000 на місяць, переважно через додаткові сервери кешу. Очікується, що наступного кварталу витрати вирівняються, коли трафік стабілізується.",
     glossary: [
@@ -1315,7 +1315,7 @@ const c1_04: Lesson = {
       { en: "It rose sharply by 40% to 280 ms.", uk: "Вона різко зросла на 40% до 280 мс." },
       { en: "It peaked at just over 21,000.", uk: "Досягла піку трохи більше 21 000." },
       {
-        en: "It levelled off towards the end of the month.",
+        en: "It leveled off towards the end of the month.",
         uk: "Наприкінці місяця вона вирівнялася.",
       },
       { en: "Error rates fluctuated slightly.", uk: "Частка помилок трохи коливалася." },
@@ -1926,12 +1926,12 @@ const c1_06: Lesson = {
   ],
   reading: {
     title: "Onboarding guide: how we ship code",
-    text: "Every change we make goes through the same four steps: branch, review, merge and deploy. This process may seem slow at first, but it has prevented most of the incidents we used to have.\n\nThe first step is creating a short-lived branch from main. Such branches should live for no more than two days; the longer a branch lives, the harder it becomes to merge.\n\nOnce your change is ready, open a pull request and request a review. Reviewers check two things: correctness and readability. The former is supported by automated tests, whereas the latter depends entirely on human judgement.\n\nHaving passed review, your change is merged and deployed automatically. This brings us to the most important rule: if something breaks after your deploy, you are expected to roll it back first and investigate later.",
+    text: "Every change we make goes through the same four steps: branch, review, merge and deploy. This process may seem slow at first, but it has prevented most of the incidents we used to have.\n\nThe first step is creating a short-lived branch from main. Such branches should live for no more than two days; the longer a branch lives, the harder it becomes to merge.\n\nOnce your change is ready, open a pull request and request a review. Reviewers check two things: correctness and readability. The former is supported by automated tests, whereas the latter depends entirely on human judgment.\n\nHaving passed review, your change is merged and deployed automatically. This brings us to the most important rule: if something breaks after your deploy, you are expected to roll it back first and investigate later.",
     translation:
       "Кожна зміна проходить ті самі чотири кроки: гілка, рев'ю, мердж і деплой. Спершу цей процес може здатися повільним, але він запобіг більшості інцидентів, які траплялися раніше.\n\nПерший крок — створити короткоживучу гілку від main. Такі гілки мають існувати не довше двох днів: що довше живе гілка, то складніше її змерджити.\n\nКоли зміна готова, відкрийте пул-реквест і попросіть рев'ю. Рецензенти перевіряють дві речі: правильність і читабельність. Першу підтримують автоматичні тести, тоді як друга повністю залежить від людського судження.\n\nПройшовши рев'ю, зміна автоматично мерджиться й деплоїться. Це підводить нас до найважливішого правила: якщо після вашого деплою щось зламалося, від вас очікують спершу відкотити зміну, а потім розбиратися.",
     glossary: [
       { en: "short-lived branch", uk: "короткоживуча гілка" },
-      { en: "human judgement", uk: "людське судження" },
+      { en: "human judgment", uk: "людське судження" },
       { en: "roll back", uk: "відкотити" },
     ],
     extra: {
@@ -1979,7 +1979,7 @@ const c1_06: Lesson = {
         "Ask me to explain a process from my work in a two-minute monologue, as if onboarding a new colleague.",
         "While I speak, do not interrupt; afterwards, tell me where the listener could get lost and which links were missing.",
         "Ask me to retell one part again using at least three referring-back expressions.",
-        "Finish by asking me to summarise the whole process in three sentences with clear signposting.",
+        "Finish by asking me to summarize the whole process in three sentences with clear signposting.",
       ],
       watch:
         "repeating the same noun instead of referring back, missing signposts between steps, 'the former / the latter' misused, starting with details instead of an overview",

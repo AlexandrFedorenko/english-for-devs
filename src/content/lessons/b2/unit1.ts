@@ -452,7 +452,7 @@ const b2_01: Lesson = {
       steps: [
         "Ask me to tell the story of a real or invented incident at work. Interrupt with follow-up questions that require looking back: 'How long had it been happening before you noticed?', 'What had changed before that?', 'What were you doing when the alert came in?'",
         "Then give me five situations, ONE at a time (for example 'You arrived at the office and your colleague looked exhausted'), and ask me to explain each one with had been doing or had done.",
-        "Finally ask me to summarise the whole incident in five or six sentences, as if for a written report, starting one sentence with 'By the time'.",
+        "Finally ask me to summarize the whole incident in five or six sentences, as if for a written report, starting one sentence with 'By the time'.",
       ],
       watch:
         "Past Continuous with for or since instead of Past Perfect Continuous ('they were waiting for an hour when I came'), have been instead of had been in a past story, had been doing with a number of times or items ('it had been failing three times'), -ing forms of stative verbs ('had been knowing'), and Past Perfect after 'by the time' in the wrong clause",
@@ -799,7 +799,7 @@ const b2_02: Lesson = {
       "e14",
       "Напиши клієнтові або менеджерові лист з оцінкою термінів (8–9 речень): що буде готово до кінця тижня, що до кінця місяця, чого точно не встигнете, скільки часу команда вже працюватиме над проєктом на момент релізу. Використай щонайменше чотири рази Future Perfect, один раз Future Perfect Continuous і одне речення з by the time.",
       80,
-      "Hi Olena, here is a realistic estimate for the next four weeks. By the end of this week we will have finished the new product page, and the designer will have sent you the mobile layouts. By the 15th we will have connected the page to the payment service, although we will not have tested it on real cards by then. I have allowed three extra days for that. By the time you come back from your trip, QA will have been testing the whole flow for at least a week, so we should have found most of the bugs. One thing we definitely won't have done by the end of the month is the loyalty programme: it needs a separate estimate. If nothing unexpected comes up, we will have released the first version by the 30th.",
+      "Hi Olena, here is a realistic estimate for the next four weeks. By the end of this week we will have finished the new product page, and the designer will have sent you the mobile layouts. By the 15th we will have connected the page to the payment service, although we will not have tested it on real cards by then. I have allowed three extra days for that. By the time you come back from your trip, QA will have been testing the whole flow for at least a week, so we should have found most of the bugs. One thing we definitely won't have done by the end of the month is the loyalty program: it needs a separate estimate. If nothing unexpected comes up, we will have released the first version by the 30th.",
       "Результат до дедлайну — will have + третя форма. Тривалість до моменту — will have been + -ing. Після by the time — Present Simple.",
     ),
   ],
@@ -1007,7 +1007,7 @@ const b2_03: Lesson = {
         [
           "is / are doing (домовленість)",
           "**was / were doing**",
-          "We **were meeting** the client on Friday, but he cancelled.",
+          "We **were meeting** the client on Friday, but he canceled.",
         ],
         ["is about to", "**was about to**", "I **was about to** leave when the phone rang."],
         ["is due to", "**was due to**", "The release **was due to** go out on Monday."],

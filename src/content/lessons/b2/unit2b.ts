@@ -458,7 +458,7 @@ const b2_10: Lesson = {
       steps: [
         "Play a client who wants a new landing page. Make requests one at a time (a shorter deadline, a lower price, extra pages, access to our repository) and ask me on what conditions I can agree.",
         "Then ask five 'Supposing…' questions about risks, ONE at a time (for example 'Supposing your designer falls ill, what will you do?'), and ask what I do in advance in case each of them happens.",
-        "Finally ask me to summarise the whole agreement in five or six sentences, as if I were writing a follow-up email.",
+        "Finally ask me to summarize the whole agreement in five or six sentences, as if I were writing a follow-up email.",
       ],
       watch:
         "will after provided that, as long as, unless and in case ('provided that you will send'), 'in case' used instead of 'if' for a real condition, 'if or not' instead of 'whether or not', 'even' without 'if', and 'otherwise' used as if it meant 'unless'",

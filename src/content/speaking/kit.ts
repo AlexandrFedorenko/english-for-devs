@@ -30,7 +30,7 @@ const PACE: Record<SpeakingLevel, string> = {
   a2: "Speak slowly and clearly, in short sentences with common words. If I do not understand, say it again in an easier way.",
   b1: "Speak at a natural but clear pace and use everyday vocabulary; explain an idiom if you use one.",
   b2: "Speak at a natural pace, as you would to a colleague, with natural idiomatic language.",
-  c1: "Speak at full natural speed, as to a fluent colleague, with idioms, humour and some fast, reduced speech.",
+  c1: "Speak at full natural speed, as to a fluent colleague, with idioms, humor and some fast, reduced speech.",
   c2: "Speak exactly as you would to an educated native speaker: full speed, idioms, irony, understatement and subtle shifts of tone.",
 };
 

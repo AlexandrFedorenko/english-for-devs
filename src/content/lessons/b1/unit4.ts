@@ -429,8 +429,8 @@ const b1_19: Lesson = {
       "Розмова про робочі звички й межі: слухай, що люди перестали або почали робити.",
     ),
     bc(
-      "speaking/b1/asking-favour",
-      "Asking a favour",
+      "speaking/b1/asking-favor",
+      "Asking a favor",
       "говоріння B1",
       "Як попросити когось щось зробити: конструкції з ask / want + to do наживо.",
     ),
@@ -1231,7 +1231,7 @@ const b1_21: Lesson = {
       topic:
         "project constraints: what I wish were different now, what I regret about the past, and what annoys me",
       focus:
-        "wish / if only + past simple for the present (I wish we had), + could for ability, + past perfect for past regrets (I wish we had tested), + would for annoying behaviour of other people; wish versus hope",
+        "wish / if only + past simple for the present (I wish we had), + could for ability, + past perfect for past regrets (I wish we had tested), + would for annoying behavior of other people; wish versus hope",
       steps: [
         'Ask me about my current project and its limits: time, budget, people, tools. After each answer ask: "So what do you wish?"',
         "Then ask about three decisions in my career or projects that I regret, so that I use wish + past perfect.",
@@ -1587,7 +1587,7 @@ const b1_22: Lesson = {
       "due-to",
       "due to",
       "через, унаслідок (формально)",
-      "The flight was cancelled due to bad weather.",
+      "The flight was canceled due to bad weather.",
       "Рейс скасували через погану погоду.",
       "Далі — іменник.",
     ),

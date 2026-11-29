@@ -215,7 +215,7 @@ const b2_19: Lesson = {
     ),
     gap(
       "e8",
-      "She apologised for not ___ replied sooner.",
+      "She apologized for not ___ replied sooner.",
       ["having"],
       "Після прийменника — герундій; дія відбулася раніше → перфектний герундій having replied.",
       [
@@ -947,7 +947,7 @@ const b2_20: Lesson = {
   ],
   reading: {
     title: "Feedback on the first prototype",
-    text: "Hi Daniel,\n\nThanks for sending the prototype so quickly. Overall it looks very promising, and the team seems to have understood the brief well.\n\nI have a few comments, if that's all right. The home page appears to load somewhat slowly on mobile. It might be worth compressing the images, as large photos tend to be the main cause. The menu is also a bit confusing: I'm not entirely sure users would find the pricing page without help. You might want to move it to the top level.\n\nAs for the colours, I see your point about making the brand look modern, but I'm afraid the bright green is not quite what our clients would expect. They tend to be fairly conservative, so a slightly darker shade would probably work better. I may be wrong, of course, and I'd be happy to look at alternatives.\n\nFinally, the deadline. It seems that the legal texts are unlikely to be ready before the end of the month, so I was wondering if we could move the launch by a week. I realise this is a bit of a nuisance, and I'm sorry about that.\n\nWould Thursday suit you for a short call?\n\nBest regards,\nHelen",
+    text: "Hi Daniel,\n\nThanks for sending the prototype so quickly. Overall it looks very promising, and the team seems to have understood the brief well.\n\nI have a few comments, if that's all right. The home page appears to load somewhat slowly on mobile. It might be worth compressing the images, as large photos tend to be the main cause. The menu is also a bit confusing: I'm not entirely sure users would find the pricing page without help. You might want to move it to the top level.\n\nAs for the colors, I see your point about making the brand look modern, but I'm afraid the bright green is not quite what our clients would expect. They tend to be fairly conservative, so a slightly darker shade would probably work better. I may be wrong, of course, and I'd be happy to look at alternatives.\n\nFinally, the deadline. It seems that the legal texts are unlikely to be ready before the end of the month, so I was wondering if we could move the launch by a week. I realize this is a bit of a nuisance, and I'm sorry about that.\n\nWould Thursday suit you for a short call?\n\nBest regards,\nHelen",
     glossary: [
       { en: "promising", uk: "багатонадійний, перспективний" },
       { en: "shade", uk: "відтінок" },
@@ -957,7 +957,7 @@ const b2_20: Lesson = {
       q(
         "r1",
         "What does Helen think is probably making the home page slow?",
-        ["the confusing menu", "large images", "the bright colours"],
+        ["the confusing menu", "large images", "the bright colors"],
         1,
         "It might be worth compressing the images, as large photos tend to be the main cause.",
       ),

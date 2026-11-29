@@ -576,7 +576,7 @@ const b2_08: Lesson = {
     ),
     choice(
       "e3",
-      "I stayed up all night polishing the slides, and then the demo was cancelled. I ___ them at all.",
+      "I stayed up all night polishing the slides, and then the demo was canceled. I ___ them at all.",
       ["needn't have prepared", "couldn't have prepared", "mustn't have prepared"],
       0,
       "Зробив, але це виявилося зайвим → needn't have + третя форма.",

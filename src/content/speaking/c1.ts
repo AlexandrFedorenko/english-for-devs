@@ -35,7 +35,7 @@ export const c1Speaking: SpeakingTopic[] = [
     scenario:
       "I am presenting a design document that proposes a significant architectural change (for example, moving to event-driven processing or splitting a monolith). You and two imaginary colleagues review it.",
     steps: [
-      "Ask me to summarise the proposal in two minutes, then interrupt with a question about the main risk.",
+      "Ask me to summarize the proposal in two minutes, then interrupt with a question about the main risk.",
       "Challenge my data: sample size, test conditions, alternative explanations.",
       "Ask what we would do if the change failed in production, and how we would roll back.",
       "Finish by asking for a one-sentence recommendation with conditions.",
@@ -82,7 +82,7 @@ export const c1Speaking: SpeakingTopic[] = [
     start:
       "Thanks for organising this. Let's start from the beginning — when did we first see something was wrong?",
   }),
-  work("summarise-meeting", {
+  work("summarize-meeting", {
     title: "Підсумувати хаотичну нараду",
     situation:
       "Нарада йшла годину без структури. Керівник просить тебе за дві хвилини підсумувати, що вирішили й що ні.",
@@ -103,14 +103,14 @@ export const c1Speaking: SpeakingTopic[] = [
     ],
     role: "a busy VP of Engineering who missed the meeting and has exactly two minutes",
     scenario:
-      "You missed a long, messy meeting about whether to rebuild our mobile app natively or keep the cross-platform framework. I was there and must summarise it for you.",
+      "You missed a long, messy meeting about whether to rebuild our mobile app natively or keep the cross-platform framework. I was there and must summarize it for you.",
     steps: [
       "Ask me for the summary and interrupt if I start with chronology instead of the outcome.",
       "Ask who supports which option and why, and whether anyone changed their mind.",
       "Ask what is still undecided and who will decide.",
     ],
     focus:
-      "summarising (in short, the bottom line, opinions are divided), reporting verbs (argue, claim, point out, acknowledge, dismiss, question), passive for decisions (it was agreed that)",
+      "summarizing (in short, the bottom line, opinions are divided), reporting verbs (argue, claim, point out, acknowledge, dismiss, question), passive for decisions (it was agreed that)",
     start:
       "I've got two minutes before my next call. What happened in that meeting — what do I need to know?",
   }),
@@ -170,10 +170,10 @@ export const c1Speaking: SpeakingTopic[] = [
       "Present the offer: base salary, bonus, start date, hybrid work.",
       "When I ask for more, say the budget is tight and see how I respond.",
       "If I suggest alternatives (signing bonus, more remote days, earlier review), negotiate realistically.",
-      "Close by summarising the improved offer and asking for my decision timeline.",
+      "Close by summarizing the improved offer and asking for my decision timeline.",
     ],
     focus:
-      "polite but confident negotiation (I was expecting, is there any flexibility, if…, could we), conditionals, softeners, summarising agreements",
+      "polite but confident negotiation (I was expecting, is there any flexibility, if…, could we), conditionals, softeners, summarizing agreements",
     start:
       "Hi! I have great news — the team would love to have you. Let me walk you through the offer.",
   }),
@@ -292,7 +292,7 @@ export const c1Speaking: SpeakingTopic[] = [
     ],
     role: "Emma, a lively friend who loves stories and reacts with questions and jokes",
     scenario:
-      "We're out with friends, and you ask me to tell the strangest thing that has ever happened to me at work or while travelling.",
+      "We're out with friends, and you ask me to tell the strangest thing that has ever happened to me at work or while traveling.",
     steps: [
       "Ask for the story and react naturally (No way! Seriously?).",
       "Interrupt once with a question about a detail, so I have to return to the story smoothly.",

@@ -308,7 +308,7 @@ const b1_01: Lesson = {
     ],
     extra: {
       title: "What we do at the library",
-      text: "I volunteer at our local library every Tuesday. My role involves helping visitors find books and showing them how to use the catalogue. I like the work because I get to meet people whose interests are very different from mine.\n\nThis month we're trying something new. A few of us are running short sessions for people who want to practise speaking English. I usually work at the front desk, but today I'm helping prepare the room. We have a set of conversation cards, and I'm looking through them to choose questions that are easy to answer.\n\nOne visitor says she finds group conversations stressful. I see what she means. Right now, we're thinking about offering a pair-work option so that people can start with one partner and join the group later if they want.",
+      text: "I volunteer at our local library every Tuesday. My role involves helping visitors find books and showing them how to use the catalog. I like the work because I get to meet people whose interests are very different from mine.\n\nThis month we're trying something new. A few of us are running short sessions for people who want to practise speaking English. I usually work at the front desk, but today I'm helping prepare the room. We have a set of conversation cards, and I'm looking through them to choose questions that are easy to answer.\n\nOne visitor says she finds group conversations stressful. I see what she means. Right now, we're thinking about offering a pair-work option so that people can start with one partner and join the group later if they want.",
       task: "Поясни, що герой робить регулярно і що команда пробує цього місяця. Використай Present Simple та Present Continuous.",
     },
     questions: [
@@ -772,7 +772,7 @@ const b1_03: Lesson = {
         "The site was slow because someone had removed the cache.",
         "Сайт був повільний, бо хтось прибрав кеш.",
       ],
-      ["I realised I had forgotten the charger.", "Я зрозумів, що забув зарядку."],
+      ["I realized I had forgotten the charger.", "Я зрозумів, що забув зарядку."],
       ["It was the first time I had worked with Vue.", "Я вперше працював із Vue."],
     ),
     h("Маркери"),
@@ -842,7 +842,7 @@ const b1_03: Lesson = {
     ),
     gap(
       "e6",
-      "I realised that I ___ saved the file. (заперечення)",
+      "I realized that I ___ saved the file. (заперечення)",
       ["hadn't", "had not"],
       "Не зберіг раніше → hadn't saved.",
       [m("Розповідь у минулому → hadn't.", "haven't", "didn't")],
@@ -951,10 +951,10 @@ const b1_03: Lesson = {
       "Коли я прокинувся, сайт уже лежав.",
     ),
     c03(
-      "realise",
-      "realise",
+      "realize",
+      "realize",
       "усвідомити, зрозуміти",
-      "Then I began to realise my mistake.",
+      "Then I began to realize my mistake.",
       "Тоді я почав усвідомлювати свою помилку.",
       "Американський правопис: realize. Не «реалізувати»!",
     ),
@@ -1025,7 +1025,7 @@ const b1_03: Lesson = {
         [
           "Alex's laptop was broken.",
           "The team had made forty commits while he was away.",
-          "The client had cancelled the project.",
+          "The client had canceled the project.",
         ],
         1,
         "While I was away, the team had made forty commits.",
@@ -1076,7 +1076,7 @@ const b1_03: Lesson = {
       { en: "I had never seen it before.", uk: "Я ніколи раніше цього не бачив." },
       { en: "By the time I noticed, it was too late.", uk: "Коли я помітив, було вже пізно." },
       { en: "We hadn't tested it.", uk: "Ми цього не тестували." },
-      { en: "I realised I had forgotten the key.", uk: "Я зрозумів, що забув ключ." },
+      { en: "I realized I had forgotten the key.", uk: "Я зрозумів, що забув ключ." },
     ],
   },
   listening: [

@@ -549,9 +549,9 @@ const b2_05: Lesson = {
         ],
         [
           "стан у минулому (be, have, live, know, like, believe, own)",
-          "✓ The office **used to be** in the centre.",
-          "✗ ~~The office would be in the centre.~~",
-          "✓ The office **was** in the centre.",
+          "✓ The office **used to be** in the center.",
+          "✗ ~~The office would be in the center.~~",
+          "✓ The office **was** in the center.",
         ],
         ["одна подія", "✗", "✗", "✓ We **moved** to the cloud in 2021."],
         [
