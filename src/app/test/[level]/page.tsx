@@ -16,8 +16,18 @@ export default async function TestPage({ params }: PageProps<"/test/[level]">) {
         <Link href={`/course#${level.id}`} className="eyebrow hover:text-accent">
           ← Курс
         </Link>
-        <h1 className="mt-1 text-3xl font-semibold">Тест рівня {level.code}</h1>
-        <p className="mt-2 text-muted">{level.outcome}</p>
+        <h1 className="mt-1 text-3xl font-semibold">Граматика й лексика · {level.code}</h1>
+        <p className="mt-2 text-muted">
+          Виконай завдання на вибір відповіді, пропуски й переклад. Для читання, аудіювання, письма
+          та говоріння є{" "}
+          <Link
+            href={`/assessment?level=${level.id}`}
+            className="text-accent underline underline-offset-4"
+          >
+            самоперевірка за навичками
+          </Link>
+          .
+        </p>
       </div>
       <TestRunner
         test={test}

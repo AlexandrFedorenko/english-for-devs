@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteNav, ThemeToggle } from "@/components/SiteNav";
+import { initializeTheme } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,40 +9,44 @@ export const metadata: Metadata = {
   description: "Особистий курс англійської A0–B2 з ухилом в ІТ",
 };
 
-const nav = [
-  { href: "/", label: "Сьогодні" },
-  { href: "/course", label: "Курс" },
-  { href: "/cards", label: "Картки" },
-  { href: "/tenses", label: "Часи" },
-  { href: "/words", label: "Слова" },
-  { href: "/phrases", label: "Фрази" },
-  { href: "/speaking", label: "Розмова" },
-  { href: "/reference", label: "Правила" },
-];
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uk">
+    <html lang="uk" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
+      </head>
       <body className="min-h-screen antialiased">
-        <header className="border-b border-line">
-          <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-            <Link href="/" className="en text-xl font-semibold tracking-tight">
-              Help English
-            </Link>
-            <nav className="flex gap-1 text-sm">
-              {nav.map((n) => (
-                <Link
-                  key={n.href}
-                  href={n.href}
-                  className="rounded-md px-3 py-1.5 text-muted hover:bg-accent-soft hover:text-ink"
-                >
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3"
+        >
+          До основного вмісту
+        </a>
+        <header className="border-b border-line bg-surface">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <div className="flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-line py-2">
+              <Link
+                href="/"
+                className="flex min-h-11 items-center gap-2"
+                aria-label="Help English"
+                lang="en"
+              >
+                <span className="brand-mark size-8 shrink-0" aria-hidden="true" />
+                <span className="brand-name hidden text-lg font-bold tracking-widest uppercase sm:inline">
+                  Agendojo
+                </span>
+                <span className="font-mono text-xs tracking-widest text-accent uppercase sm:border-l sm:border-line sm:pl-3">
+                  Help English
+                </span>
+              </Link>
+              <ThemeToggle />
+            </div>
+            <SiteNav />
           </div>
         </header>
-        <main className="mx-auto max-w-4xl px-4 py-8">{children}</main>
+        <main id="main" className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+          {children}
+        </main>
       </body>
     </html>
   );

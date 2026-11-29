@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 import { gradeCard } from "@/app/actions";
-import type { Card } from "@/content/types";
+import type { DeckCard } from "@/content";
 import { checkText } from "@/lib/check";
+import { exampleMatches } from "@/lib/personal-card-text";
 import type { ReviewItem } from "@/lib/progress";
 import { speak, SpeakButton } from "./Speak";
 
@@ -16,27 +17,28 @@ const GRADES = [
 ] as const;
 
 /** Hides the target word inside its example sentence. */
-function cloze(card: Card): string {
+function cloze(card: DeckCard): string {
+  if (card.source === "personal") {
+    const match = exampleMatches(card.example, card.en)[0];
+    if (match) {
+      return `${card.example.slice(0, match.index)}_____${card.example.slice(match.index + match.length)}`;
+    }
+  }
   const i = card.example.toLowerCase().indexOf(card.en.toLowerCase());
   if (i < 0) return card.example;
   return `${card.example.slice(0, i)}_____${card.example.slice(i + card.en.length)}`;
 }
 
-export function CardReview({
-  initialQueue,
-  cards,
-}: {
-  initialQueue: ReviewItem[];
-  cards: Record<string, Card>;
-}) {
+export function CardReview({ initialQueue }: { initialQueue: ReviewItem[] }) {
   const [queue, setQueue] = useState(initialQueue);
   const [revealed, setRevealed] = useState(false);
   const [typed, setTyped] = useState("");
   const [reviewed, setReviewed] = useState(0);
+  const [error, setError] = useState(false);
   const [pending, start] = useTransition();
 
   const item = queue[0];
-  const card = item ? cards[item.id] : undefined;
+  const card = item?.card;
 
   useEffect(() => {
     if (revealed && card) speak(card.en);
@@ -50,8 +52,8 @@ export function CardReview({
           {reviewed > 0 ? `Повторено карток: ${reviewed}` : "Немає карток до повторення"}
         </p>
         <p className="text-muted">
-          Нові картки з&apos;являються після завершення уроку або коли додаєш набір у розділі
-          «Фрази» — не більше 10 нових на день, щоб черга повторень не росла.
+          Щодня в черзі з&apos;являється до 10 нових карток з уроків, наборів або твоїх власних
+          записів.
         </p>
         <Link href="/" className="btn">
           На головну
@@ -64,11 +66,16 @@ export function CardReview({
 
   const rate = (grade: number) =>
     start(async () => {
-      const next = await gradeCard(card.id, grade);
-      setQueue(next);
-      setRevealed(false);
-      setTyped("");
-      setReviewed((n) => n + 1);
+      setError(false);
+      try {
+        const next = await gradeCard(card.id, grade, item.reps, item.revision);
+        setQueue(next.queue);
+        setRevealed(false);
+        setTyped("");
+        if (next.applied) setReviewed((n) => n + 1);
+      } catch {
+        setError(true);
+      }
     });
 
   return (
@@ -87,7 +94,7 @@ export function CardReview({
         {card.example !== card.en && (
           <div className="border-l-2 border-line pl-4">
             <p className="en text-xl">{revealed ? card.example : cloze(card)}</p>
-            <p className="text-sm text-muted">{card.exampleUk}</p>
+            {card.exampleUk && <p className="text-sm text-muted">{card.exampleUk}</p>}
           </div>
         )}
 
@@ -130,6 +137,11 @@ export function CardReview({
               </p>
             )}
             {card.note && <p className="text-sm text-muted">{card.note}</p>}
+            {error && (
+              <p role="alert" className="text-sm text-bad">
+                Не вдалося зберегти відповідь. Спробуй ще раз.
+              </p>
+            )}
             <div>
               <p className="mb-2 text-sm text-muted">
                 Оціни чесно, наскільки легко згадалося. Від цього залежить, коли картка повернеться.

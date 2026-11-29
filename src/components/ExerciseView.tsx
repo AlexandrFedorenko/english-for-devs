@@ -15,14 +15,19 @@ export interface Outcome {
 
 interface Props {
   exercise: Exercise;
-  lexicon: ReadonlySet<string>;
+  lexicon?: ReadonlySet<string>;
   /** Enables AI features and attempt context; omitted in level tests. */
   lessonId?: string;
   aiEnabled?: boolean;
   /** Level tests hide explanations until the end. */
   quiet?: boolean;
-  onChecked: (outcome: Outcome) => void;
+  /** Keep the draft editable after feedback in stand-alone writing practice. */
+  allowRevision?: boolean;
+  writingDraft?: { value: string; onChange: (value: string) => void };
+  onChecked?: (outcome: Outcome) => void;
 }
+
+const emptyLexicon: ReadonlySet<string> = new Set();
 
 const TYPE_LABEL: Record<Exercise["type"], string> = {
   choice: "Обери правильний варіант",
@@ -50,10 +55,12 @@ function describe(ex: Exercise): string {
 
 export function ExerciseView({
   exercise: ex,
-  lexicon,
+  lexicon = emptyLexicon,
   lessonId,
   aiEnabled,
   quiet,
+  allowRevision,
+  writingDraft,
   onChecked,
 }: Props) {
   const [result, setResult] = useState<CheckResult | null>(null);
@@ -62,7 +69,7 @@ export function ExerciseView({
   const finish = (res: CheckResult, given: string) => {
     setResult(res);
     setAnswer(given);
-    onChecked({ verdict: res.verdict, answer: given });
+    onChecked?.({ verdict: res.verdict, answer: given });
   };
 
   const done = result !== null;
@@ -98,7 +105,15 @@ export function ExerciseView({
         />
       )}
       {ex.type === "write" && (
-        <Write ex={ex} lessonId={lessonId} aiEnabled={aiEnabled} done={done} onSubmit={finish} />
+        <Write
+          ex={ex}
+          lessonId={lessonId}
+          aiEnabled={aiEnabled}
+          done={done}
+          onSubmit={finish}
+          allowRevision={allowRevision}
+          draft={writingDraft}
+        />
       )}
 
       {done && !quiet && ex.type !== "write" && (
@@ -336,14 +351,19 @@ function Write({
   aiEnabled,
   done,
   onSubmit,
+  allowRevision,
+  draft,
 }: {
   ex: Extract<Exercise, { type: "write" }>;
   lessonId?: string;
   aiEnabled?: boolean;
   done: boolean;
   onSubmit: (r: CheckResult, given: string) => void;
+  allowRevision?: boolean;
+  draft?: Props["writingDraft"];
 }) {
-  const [value, setValue] = useState("");
+  const [localValue, setValue] = useState("");
+  const value = draft?.value ?? localValue;
   const [review, setReview] = useState<WritingReview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -373,8 +393,9 @@ function Write({
       <textarea
         className="input min-h-36"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
-        disabled={done || pending}
+        onChange={(e) => (draft?.onChange ?? setValue)(e.target.value)}
+        maxLength={3000}
+        disabled={(done && !allowRevision) || pending}
         placeholder="Write in English…"
         aria-label="Твій текст англійською"
         spellCheck={false}
@@ -403,6 +424,7 @@ function Write({
 
       {review && (
         <div className="card space-y-4 p-4">
+          {allowRevision && <p className="eyebrow">Відгук на першу чернетку</p>}
           <p>{review.praise}</p>
           {review.errors.length === 0 ? (
             <p className="font-medium text-good">Помилок не знайдено.</p>
@@ -432,6 +454,11 @@ function Write({
           <p className="mt-2 text-sm text-muted">
             <Rich text={ex.explain} />
           </p>
+          {allowRevision && (
+            <p className="mt-2 text-sm text-muted">
+              Повернися до своєї чернетки й перепиши одне речення з урахуванням зразка.
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -43,3 +43,6 @@ next-env.d.ts
 
 # personal progress database
 /data/
+
+# purchased books used as course reference (copyrighted, never commit)
+/books/

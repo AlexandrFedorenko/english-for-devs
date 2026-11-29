@@ -313,6 +313,7 @@ export const a0_03: Lesson = {
   reading: {
     title: "My desk",
     text: "This is my desk at home. It is a small desk, but it is fine for work.\n\nThis is my laptop. It is an old laptop, but it is fast. That is a big screen — it is new. These are my headphones. They are very good for calls.\n\nThose boxes near the window are not my boxes. They are for a new keyboard and a charger. And this is a cup of coffee. It is very important for a developer!",
+    translation: "Це мій стіл удома. Він невеликий, але підходить для роботи.\n\nЦе мій ноутбук. Він старий, але швидкий. Он великий екран. Він новий. Це мої навушники. Вони дуже зручні для дзвінків.\n\nТі коробки біля вікна не мої. Вони для нової клавіатури й зарядного пристрою. А це чашка кави. Вона дуже важлива для розробника!",
     glossary: [
       { en: "at home", uk: "удома" },
       { en: "fast", uk: "швидкий" },

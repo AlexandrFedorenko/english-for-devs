@@ -400,6 +400,11 @@ const b2_01: Lesson = {
       { en: "suspect", uk: "підозрювати" },
       { en: "fire (про сповіщення)", uk: "спрацювати" },
     ],
+    extra: {
+      title: "When the lights went out",
+      text: "By the time I reached the community hall, the concert had already started. The volunteers had been preparing for weeks, and every seat was taken. A local singer was halfway through her second song when the lights went out and the microphone stopped working.\n\nAt first we assumed there had been a power cut in the whole building. But the lights in the kitchen were still on. One volunteer went to find the caretaker while the rest of us guided people away from the dark staircase. The singer asked everyone to stay seated and carried on without a microphone.\n\nThe caretaker discovered that the stage and the heaters shared a circuit. The heaters had been running since early afternoon, and someone had plugged in another speaker just before the concert. He switched off the heaters, checked the equipment and restored the lights.\n\nWe finished only fifteen minutes late. At the next planning meeting we drew a simple power diagram and assigned someone to test the equipment before the audience arrived. We also agreed to keep a torch by the stage. That small change would have helped while we were looking for the caretaker.",
+      task: "Перекажи інцидент у порядку подій. Поясни, що відбувалося під час відключення, що сталося раніше і що тривало до цього.",
+    },
     questions: [
       q(
         "r1",

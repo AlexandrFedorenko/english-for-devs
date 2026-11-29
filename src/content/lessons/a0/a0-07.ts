@@ -348,6 +348,7 @@ export const a0_07: Lesson = {
   reading: {
     title: "A design review",
     text: "Olena: This is the new home page. What do you think?\nAlex: It is a nice modern design. The header is clean, and the big green button is very clear.\nMarta: I agree. But the text is too light. It is not very easy to read.\nOlena: Good point. Dark text is not a problem.\nAlex: The images are great, but they are quite big. The page is too slow on mobile.\nOlena: OK. Small images, dark text. And the colours?\nMarta: The blue links are fine. The red banner is too bright for me.\nAlex: It is a useful banner, but it is very loud.\nOlena: A quiet red banner. That is a hard task.",
+    translation: "Олена: Це нова головна сторінка. Що думаєте?\nАлекс: Гарний сучасний дизайн. Шапка проста, а велику зелену кнопку добре видно.\nМарта: Згодна. Але текст надто світлий. Його важко читати.\nОлена: слушно. Зробити текст темним нескладно.\nАлекс: Зображення чудові, але досить великі. На телефоні сторінка завантажується надто повільно.\nОлена: Добре. Менші зображення, темний текст. А кольори?\nМарта: Сині посилання гарні. Як на мене, червоний банер надто яскравий.\nАлекс: Банер корисний, але дуже кричущий.\nОлена: Непомітний червоний банер. Складне завдання.",
     glossary: [
       { en: "What do you think?", uk: "Що ви думаєте?" },
       { en: "I agree", uk: "я згоден / згодна" },

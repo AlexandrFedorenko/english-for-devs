@@ -1,7 +1,10 @@
 import "server-only";
-import { cards as allCards, courseOrder, lessons, packCardIds } from "@/content";
+import { cards as allCards, courseOrder, lessons, packCardIds, type DeckCard } from "@/content";
+import type { PracticeSkill } from "@/content/practice";
+import type { Exercise } from "@/content/types";
 import { dayKey, streak } from "./dates";
-import { db } from "./db";
+import { getDb } from "./db";
+import { getPersonalCard, getPersonalCards, toDeckCard } from "./personal-cards";
 import {
   deserialize,
   newCard,
@@ -16,7 +19,7 @@ import {
 const iso = (d: Date) => d.toISOString();
 
 function touchActivity(now: Date) {
-  db.prepare("INSERT OR IGNORE INTO activity (day) VALUES (?)").run(dayKey(now));
+  getDb().prepare("INSERT OR IGNORE INTO activity (day) VALUES (?)").run(dayKey(now));
 }
 
 /* ------------------------------- Lessons ------------------------------ */
@@ -27,7 +30,9 @@ export interface LessonProgress {
 }
 
 export function getLessonProgress(): Map<string, LessonProgress> {
-  const rows = db.prepare("SELECT lesson_id, completed_at, score FROM lesson_progress").all() as {
+  const rows = getDb()
+    .prepare("SELECT lesson_id, completed_at, score FROM lesson_progress")
+    .all() as {
     lesson_id: string;
     completed_at: string;
     score: number;
@@ -36,8 +41,7 @@ export function getLessonProgress(): Map<string, LessonProgress> {
 }
 
 /** First written lesson that is not completed yet. */
-export function getNextLessonId(): string | undefined {
-  const done = getLessonProgress();
+export function getNextLessonId(done = getLessonProgress()): string | undefined {
   return courseOrder.find((id) => lessons.has(id) && !done.has(id));
 }
 
@@ -48,10 +52,106 @@ export function recordAttempt(
   answer: string,
 ) {
   const now = new Date();
-  db.prepare(
-    "INSERT INTO attempts (lesson_id, exercise_id, verdict, answer, created_at) VALUES (?, ?, ?, ?, ?)",
-  ).run(lessonId, exerciseId, verdict, answer.slice(0, 2000), iso(now));
+  getDb()
+    .prepare(
+      "INSERT INTO attempts (lesson_id, exercise_id, verdict, answer, created_at) VALUES (?, ?, ?, ?, ?)",
+    )
+    .run(lessonId, exerciseId, verdict, answer.slice(0, 2000), iso(now));
   touchActivity(now);
+}
+
+/* -------------------------- Mistake review --------------------------- */
+
+const MISTAKE_BATCH_SIZE = 5;
+const MISTAKE_INTERVALS = [1, 3, 7];
+
+export interface MistakeItem {
+  attemptId: number;
+  lessonId: string;
+  grammar: string;
+  exercise: Exclude<Exercise, { type: "write" }>;
+  alternate: boolean;
+}
+
+export function getMistakeQueue(now: Date = new Date()): MistakeItem[] {
+  const rows = getDb()
+    .prepare(
+      `
+      WITH recent AS (
+        SELECT lesson_id, exercise_id, MAX(id) AS attempt_id
+        FROM attempts WHERE verdict = 'wrong' GROUP BY lesson_id, exercise_id
+      )
+      SELECT recent.*, COALESCE(review.correct_streak, 0) AS stage
+      FROM recent LEFT JOIN mistake_reviews review ON review.wrong_attempt_id = recent.attempt_id
+      WHERE review.wrong_attempt_id IS NULL OR review.due_day <= ?
+      ORDER BY review.due_day IS NULL, review.due_day, recent.attempt_id DESC
+    `,
+    )
+    .all(dayKey(now)) as {
+    lesson_id: string;
+    exercise_id: string;
+    attempt_id: number;
+    stage: number;
+  }[];
+
+  const queue: MistakeItem[] = [];
+  for (const row of rows) {
+    const lesson = lessons.get(row.lesson_id);
+    const original = lesson?.exercises.find((exercise) => exercise.id === row.exercise_id);
+    if (!lesson || !original || original.type === "write") continue;
+
+    const alternatives = lesson.exercises.filter(
+      (exercise) => exercise.type === original.type && exercise.id !== original.id,
+    );
+    const exercise = (row.stage > 0 ? alternatives[row.stage - 1] : undefined) ?? original;
+    if (exercise.type === "write") continue;
+
+    queue.push({
+      attemptId: row.attempt_id,
+      lessonId: lesson.id,
+      grammar: lesson.grammar,
+      exercise,
+      alternate: exercise.id !== original.id,
+    });
+    if (queue.length === MISTAKE_BATCH_SIZE) break;
+  }
+  return queue;
+}
+
+export function recordMistakeReview(attemptId: number, correct: boolean, now: Date = new Date()) {
+  const db = getDb();
+  db.transaction(() => {
+    const row = db
+      .prepare(
+        `
+        SELECT a.lesson_id, a.exercise_id, r.correct_streak AS stage, r.due_day
+        FROM attempts a LEFT JOIN mistake_reviews r ON r.wrong_attempt_id = a.id
+        WHERE a.id = ? AND a.verdict = 'wrong' AND NOT EXISTS (
+          SELECT 1 FROM attempts newer WHERE newer.lesson_id = a.lesson_id
+          AND newer.exercise_id = a.exercise_id AND newer.verdict = 'wrong' AND newer.id > a.id
+        )
+      `,
+      )
+      .get(attemptId) as
+      | { lesson_id: string; exercise_id: string; stage: number | null; due_day: string | null }
+      | undefined;
+    if (!row || (row.stage !== null && (row.due_day === null || row.due_day > dayKey(now)))) return;
+    const exercise = lessons.get(row.lesson_id)?.exercises.find((ex) => ex.id === row.exercise_id);
+    if (!exercise || exercise.type === "write") return;
+
+    const stage = row.stage ?? 0;
+    const interval = correct ? MISTAKE_INTERVALS[stage] : 1;
+    const due = new Date(now);
+    if (interval !== undefined) due.setDate(due.getDate() + interval);
+    db.prepare(
+      `
+      INSERT INTO mistake_reviews (wrong_attempt_id, correct_streak, due_day) VALUES (?, ?, ?)
+      ON CONFLICT (wrong_attempt_id) DO UPDATE SET
+        correct_streak = excluded.correct_streak, due_day = excluded.due_day
+    `,
+    ).run(attemptId, correct ? stage + 1 : 0, interval === undefined ? null : dayKey(due));
+    touchActivity(now);
+  }).immediate();
 }
 
 /** Marks the lesson done (keeps the best score) and unlocks its flashcards. */
@@ -59,6 +159,7 @@ export function completeLesson(lessonId: string, score: number) {
   const lesson = lessons.get(lessonId);
   if (!lesson) throw new Error(`Unknown lesson: ${lessonId}`);
   const now = new Date();
+  const db = getDb();
   db.transaction(() => {
     db.prepare(
       `INSERT INTO lesson_progress (lesson_id, completed_at, score) VALUES (?, ?, ?)
@@ -89,14 +190,17 @@ interface CardRow {
 
 export interface ReviewItem {
   id: string;
+  card: DeckCard;
   isNew: boolean;
   intervals: Record<number, string>;
+  reps: number;
+  revision: number;
 }
 
 function newCardsDoneToday(now: Date): number {
   const start = new Date(now);
   start.setHours(0, 0, 0, 0);
-  const row = db
+  const row = getDb()
     .prepare("SELECT COUNT(*) AS n FROM review_log WHERE was_new = 1 AND reviewed_at >= ?")
     .get(iso(start)) as { n: number };
   return row.n;
@@ -107,6 +211,7 @@ export function getReviewQueue(now: Date = new Date()): ReviewItem[] {
   // Like Anki's "learn ahead": cards in short learning steps are shown in the
   // same session instead of making the learner wait a few minutes.
   const ahead = new Date(now.getTime() + LEARN_AHEAD_MS);
+  const db = getDb();
   const due = db
     .prepare(
       `SELECT * FROM card_state
@@ -115,54 +220,111 @@ export function getReviewQueue(now: Date = new Date()): ReviewItem[] {
     )
     .all(State.Review, iso(now), State.Learning, State.Relearning, iso(ahead)) as CardRow[];
   const newLeft = Math.max(0, NEW_CARDS_PER_DAY - newCardsDoneToday(now));
+  const personal = new Map(
+    getPersonalCards()
+      .filter((card) => !card.archived)
+      .map((card) => [card.id, card]),
+  );
   const fresh = db
-    .prepare("SELECT * FROM card_state WHERE state = ? ORDER BY created_at, rowid LIMIT ?")
-    .all(State.New, newLeft) as CardRow[];
-  return [...due, ...fresh]
-    .filter((r) => allCards.has(r.card_id))
-    .map((r) => ({
-      id: r.card_id,
-      isNew: r.state === State.New,
-      intervals: previewIntervals(deserialize(r.fsrs), now),
-    }));
+    .prepare("SELECT * FROM card_state WHERE state = ? ORDER BY created_at, rowid")
+    .iterate(State.New) as Iterable<CardRow>;
+  const queue: ReviewItem[] = [];
+
+  function add(row: CardRow): boolean {
+    const privateCard = personal.get(row.card_id);
+    const card = privateCard ? toDeckCard(privateCard) : allCards.get(row.card_id);
+    if (!card) return false;
+    const state = deserialize(row.fsrs);
+    queue.push({
+      id: row.card_id,
+      card,
+      isNew: row.state === State.New,
+      intervals: previewIntervals(state, now),
+      reps: state.reps,
+      revision: privateCard?.revision ?? 0,
+    });
+    return true;
+  }
+
+  for (const row of due) add(row);
+  let remaining = newLeft;
+  if (remaining > 0) {
+    for (const row of fresh) {
+      if (add(row)) remaining--;
+      if (remaining === 0) break;
+    }
+  }
+  return queue;
 }
 
-export function rateCard(cardId: string, grade: Grade, now: Date = new Date()) {
-  const row = db.prepare("SELECT * FROM card_state WHERE card_id = ?").get(cardId) as
-    CardRow | undefined;
-  if (!row) throw new Error(`Card is not unlocked: ${cardId}`);
-  const next = review(deserialize(row.fsrs), grade, now);
-  db.transaction(() => {
-    db.prepare("UPDATE card_state SET due = ?, state = ?, fsrs = ? WHERE card_id = ?").run(
-      iso(next.due),
-      next.state,
-      serialize(next),
-      cardId,
-    );
-    db.prepare(
-      "INSERT INTO review_log (card_id, rating, was_new, reviewed_at) VALUES (?, ?, ?, ?)",
-    ).run(cardId, grade, row.state === State.New ? 1 : 0, iso(now));
-    touchActivity(now);
-  })();
+export function rateCard(
+  cardId: string,
+  grade: Grade,
+  now: Date = new Date(),
+  expected?: Pick<ReviewItem, "reps" | "revision">,
+): boolean {
+  const db = getDb();
+  return db
+    .transaction(() => {
+      const row = db.prepare("SELECT * FROM card_state WHERE card_id = ?").get(cardId) as
+        CardRow | undefined;
+      if (!row) return false;
+      const personal = allCards.has(cardId) ? undefined : getPersonalCard(cardId);
+      if (personal?.archived || (!personal && !allCards.has(cardId))) return false;
+      const state = deserialize(row.fsrs);
+      if (
+        expected &&
+        (expected.reps !== state.reps || expected.revision !== (personal?.revision ?? 0))
+      ) {
+        return false;
+      }
+      const next = review(state, grade, now);
+      db.prepare("UPDATE card_state SET due = ?, state = ?, fsrs = ? WHERE card_id = ?").run(
+        iso(next.due),
+        next.state,
+        serialize(next),
+        cardId,
+      );
+      db.prepare(
+        "INSERT INTO review_log (card_id, rating, was_new, reviewed_at) VALUES (?, ?, ?, ?)",
+      ).run(cardId, grade, row.state === State.New ? 1 : 0, iso(now));
+      touchActivity(now);
+      return true;
+    })
+    .immediate();
 }
 
 export interface DeckEntry {
   id: string;
+  card: DeckCard;
   due: string;
   state: number;
   stability: number;
 }
 
 export function getDeck(): DeckEntry[] {
-  const rows = db.prepare("SELECT * FROM card_state ORDER BY created_at, rowid").all() as CardRow[];
-  return rows
-    .filter((r) => allCards.has(r.card_id))
-    .map((r) => ({
-      id: r.card_id,
-      due: r.due,
-      state: r.state,
-      stability: deserialize(r.fsrs).stability,
-    }));
+  const rows = getDb()
+    .prepare("SELECT * FROM card_state ORDER BY created_at, rowid")
+    .all() as CardRow[];
+  const personal = new Map(
+    getPersonalCards()
+      .filter((card) => !card.archived)
+      .map((card) => [card.id, toDeckCard(card)]),
+  );
+  return rows.flatMap((row) => {
+    const card = personal.get(row.card_id) ?? allCards.get(row.card_id);
+    return card
+      ? [
+          {
+            id: row.card_id,
+            card,
+            due: row.due,
+            state: row.state,
+            stability: deserialize(row.fsrs).stability,
+          },
+        ]
+      : [];
+  });
 }
 
 /** Adds every card of a phrase or word pack to the deck; cards already there are kept as they are. */
@@ -170,6 +332,7 @@ export function addPack(packId: string) {
   const ids = packCardIds(packId);
   if (!ids) throw new Error(`Unknown pack: ${packId}`);
   const now = new Date();
+  const db = getDb();
   db.transaction(() => {
     const insert = db.prepare(
       "INSERT OR IGNORE INTO card_state (card_id, due, state, fsrs, created_at) VALUES (?, ?, ?, ?, ?)",
@@ -183,7 +346,7 @@ export function addPack(packId: string) {
 
 /** Ids of all cards already in the learner's deck. */
 export function getDeckIds(): Set<string> {
-  const rows = db.prepare("SELECT card_id FROM card_state").all() as { card_id: string }[];
+  const rows = getDb().prepare("SELECT card_id FROM card_state").all() as { card_id: string }[];
   return new Set(rows.map((r) => r.card_id));
 }
 
@@ -199,14 +362,16 @@ export interface TestResult {
 
 export function saveTestResult(level: string, correct: number, total: number, weak: string[]) {
   const now = new Date();
-  db.prepare(
-    "INSERT INTO test_results (level, correct, total, weak, created_at) VALUES (?, ?, ?, ?, ?)",
-  ).run(level, correct, total, JSON.stringify(weak), iso(now));
+  getDb()
+    .prepare(
+      "INSERT INTO test_results (level, correct, total, weak, created_at) VALUES (?, ?, ?, ?, ?)",
+    )
+    .run(level, correct, total, JSON.stringify(weak), iso(now));
   touchActivity(now);
 }
 
 export function getTestResults(): TestResult[] {
-  const rows = db.prepare("SELECT * FROM test_results ORDER BY created_at DESC").all() as {
+  const rows = getDb().prepare("SELECT * FROM test_results ORDER BY created_at DESC").all() as {
     level: string;
     correct: number;
     total: number;
@@ -224,8 +389,36 @@ export function getTestResults(): TestResult[] {
 
 /* -------------------------------- Stats ------------------------------- */
 
+export function completePractice(skill: PracticeSkill, now: Date = new Date()) {
+  const db = getDb();
+  db.transaction(() => {
+    db.prepare("INSERT OR IGNORE INTO practice_log (day, skill) VALUES (?, ?)").run(
+      dayKey(now),
+      skill,
+    );
+    touchActivity(now);
+  })();
+}
+
+export function getPracticeWeek(now: Date = new Date()) {
+  const start = new Date(now);
+  start.setDate(start.getDate() - 6);
+  const today = dayKey(now);
+  const rows = getDb()
+    .prepare("SELECT day, skill FROM practice_log WHERE day BETWEEN ? AND ?")
+    .all(dayKey(start), today) as { day: string; skill: PracticeSkill }[];
+
+  const daysBySkill = new Map<PracticeSkill, number>();
+  const doneToday = new Set<PracticeSkill>();
+  for (const { day, skill } of rows) {
+    daysBySkill.set(skill, (daysBySkill.get(skill) ?? 0) + 1);
+    if (day === today) doneToday.add(skill);
+  }
+  return { daysBySkill, doneToday };
+}
+
 export function getStreak(now: Date = new Date()): number {
-  const rows = db.prepare("SELECT day FROM activity").all() as { day: string }[];
+  const rows = getDb().prepare("SELECT day FROM activity").all() as { day: string }[];
   return streak(
     rows.map((r) => r.day),
     now,

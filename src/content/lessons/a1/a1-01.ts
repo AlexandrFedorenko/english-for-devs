@@ -328,6 +328,11 @@ export const a1_01: Lesson = {
       { en: "a lot of", uk: "багато" },
       { en: "learn", uk: "вчити" },
     ],
+    extra: {
+      title: "Saturday at the market",
+      text: "On Saturdays I get up at eight. I make coffee and walk to the market with my friend. We buy bread, apples and sometimes flowers. I usually pay by card. My friend brings a big bag.\n\nAfter the market we go to a small café. We sit outside when it is warm. I read a book for twenty minutes and my friend checks the bus times. Then we take the bus home and make lunch together.",
+      task: "Скажи, що друзі роблять після ринку. Потім опиши три дії зі свого вихідного дня в Present Simple.",
+    },
     questions: [
       {
         id: "r1",

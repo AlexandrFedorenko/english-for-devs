@@ -32,7 +32,7 @@ export function TestRunner({
     return (
       <div className="space-y-5">
         <div className="flex items-center gap-3">
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
+          <div className="h-1.5 flex-1 overflow-hidden rounded-sm bg-line">
             <div className="h-full bg-accent" style={{ width: `${(pos / total) * 100}%` }} />
           </div>
           <span className="text-sm tabular-nums text-muted">

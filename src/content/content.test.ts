@@ -43,6 +43,24 @@ describe("syllabus", () => {
   it("lists every written lesson", () => {
     for (const id of lessons.keys()) expect(courseOrder).toContain(id);
   });
+
+  it("has a distinct conversation prompt for every published lesson", () => {
+    const prompts = Array.from(lessons.values(), (lesson) => lesson.speaking.prompt.trim());
+    expect(prompts.every(Boolean)).toBe(true);
+    expect(new Set(prompts).size).toBe(lessons.size);
+  });
+
+  it("pairs the original reading passages with distinct supplementary texts", () => {
+    const texts = [...lessons.values()].flatMap(({ reading }) =>
+      [reading.text, reading.extra?.text].filter((text) => text !== undefined),
+    );
+    expect(new Set(texts).size).toBe(texts.length);
+    for (const level of levels) {
+      expect(
+        [...lessons.values()].some((lesson) => lesson.level === level.id && lesson.reading.extra),
+      ).toBe(true);
+    }
+  });
 });
 
 describe.each([...lessons.values()])("lesson $id", (lesson) => {

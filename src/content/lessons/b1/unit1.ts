@@ -306,6 +306,11 @@ const b1_01: Lesson = {
       { en: "annoy", uk: "дратувати" },
       { en: "belong", uk: "належати, бути на своєму місці" },
     ],
+    extra: {
+      title: "What we do at the library",
+      text: "I volunteer at our local library every Tuesday. My role involves helping visitors find books and showing them how to use the catalogue. I like the work because I get to meet people whose interests are very different from mine.\n\nThis month we're trying something new. A few of us are running short sessions for people who want to practise speaking English. I usually work at the front desk, but today I'm helping prepare the room. We have a set of conversation cards, and I'm looking through them to choose questions that are easy to answer.\n\nOne visitor says she finds group conversations stressful. I see what she means. Right now, we're thinking about offering a pair-work option so that people can start with one partner and join the group later if they want.",
+      task: "Поясни, що герой робить регулярно і що команда пробує цього місяця. Використай Present Simple та Present Continuous.",
+    },
     questions: [
       q(
         "r1",

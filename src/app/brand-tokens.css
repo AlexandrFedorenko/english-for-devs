@@ -1,0 +1,106 @@
+/*
+ * Agendojo brand tokens — framework-free. Drop this file into any product and
+ * build on the variables; never hardcode the hex values in components.
+ * Source of truth: apps/web/app/styles/base.css in the Agendojo repo
+ * (tests/core/brand-kit.test.mts keeps the two in step).
+ *
+ * Night is the default. Day is opt-in: <html data-theme="light">.
+ * An element with data-theme="dark" stays night inside a day page (a canvas, a code view).
+ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Ground and surfaces */
+  --bg: #0b0e14;          /* slate: page ground, never pure black */
+  --surface: #121722;     /* mat: cards, panels */
+  --surface-2: #181d2b;   /* raised: inputs, hovered rows */
+  --border: #232834;      /* hairline, 1px */
+
+  /* Text */
+  --text: #e6e9f0;        /* paper: never pure white */
+  --text-2: #b9becb;      /* secondary */
+  --text-3: #6b7686;      /* captions, disabled — not for body text */
+
+  /* The two brand accents and their jobs */
+  --cyan: #38d5f2;        /* data, links, focus, live state, "on" */
+  --vermilion: #ff5b2e;   /* actions only: the one warm thing on a screen */
+  --on-vermilion: #0b0e14;
+
+  /* Status */
+  --error: #ff8a8a;
+  --ok: #34d399;
+  --warn: #f59e0b;
+
+  /* Category colours (content taxonomy; reuse as a 5-step categorical set) */
+  --cat-agency: #34d399;
+  --cat-client: #a78bfa;
+  --cat-finance: #f59e0b;
+  --cat-sales: #60a5fa;
+  --cat-marketing: #f472b6;
+
+  /* Effects */
+  --glow-cyan: 0 0 12px rgba(56, 213, 242, 0.28);
+  --lift: 0 18px 50px -26px rgba(56, 213, 242, 0.45);
+  --shadow: 0 10px 28px rgba(0, 4, 12, 0.65);
+  --grid-alpha: 0.03;
+
+  /* Shape */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;       /* the largest radius in the system */
+  --blade: 9px;           /* the cut corner of buttons */
+
+  /* Type */
+  --font-display: "Chakra Petch", system-ui, sans-serif;  /* 700 only */
+  --font-sans: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", Consolas, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 250ms;
+  --dur-slow: 650ms;
+}
+
+/* The dojo by day: warm paper and ink. Accents darken so text keeps ≥ 4.5:1. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-2: #efece7;
+  --border: #dcd7d0;
+
+  --text: #171d2b;
+  --text-2: #4c5361;
+  --text-3: #7a8191;
+
+  --cyan: #0a7894;
+  --vermilion: #c8431b;
+  --on-vermilion: #ffffff;
+
+  --error: #b42318;
+  --ok: #0f7a55;
+  --warn: #a15c00;
+
+  --cat-agency: #0f7a55;
+  --cat-client: #6d4fd1;
+  --cat-finance: #a15c00;
+  --cat-sales: #2563c9;
+  --cat-marketing: #c02a76;
+
+  --glow-cyan: none;
+  --lift: 0 18px 40px -24px rgba(40, 32, 16, 0.25);
+  --shadow: 0 10px 28px rgba(40, 32, 16, 0.1);
+  --grid-alpha: 0.06;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}

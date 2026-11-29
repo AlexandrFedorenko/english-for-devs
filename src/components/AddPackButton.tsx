@@ -19,7 +19,7 @@ export function AddPackButton({
   return (
     <button
       type="button"
-      className="btn btn-primary"
+      className="btn"
       disabled={pending}
       onClick={() => start(() => learnPack(packId))}
     >

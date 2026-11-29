@@ -336,6 +336,7 @@ export const a0_06: Lesson = {
   reading: {
     title: "A bug report",
     text: "Title: The Buy button is not on the product page\n\nPage: Product page, mobile version\n\nDescription: There is a problem on the product page. At the top there is a header with a logo and a menu. It is fine. Under the header there are three images of the product. They are fine too.\n\nBut there isn't a Buy button on the page. In the design, the button is at the bottom, next to the price. On my phone there is only the price.\n\nThere aren't any errors in the console. Is there a problem with the styles?",
+    translation: "Назва: На сторінці товару немає кнопки «Купити»\n\nСторінка: сторінка товару, мобільна версія\n\nОпис: На сторінці товару є проблема. Угорі є шапка з логотипом і меню. З нею все гаразд. Під шапкою є три зображення товару. З ними теж усе гаразд.\n\nАле кнопки «Купити» на сторінці немає. У макеті кнопка внизу поряд із ціною. На моєму телефоні є лише ціна.\n\nУ консолі немає помилок. Може, проблема зі стилями?",
     glossary: [
       { en: "title", uk: "заголовок" },
       { en: "description", uk: "опис" },

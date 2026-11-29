@@ -266,6 +266,11 @@ const a2_01: Lesson = {
       { en: "external", uk: "зовнішній" },
       { en: "actions", uk: "дії, що вирішили зробити" },
     ],
+    extra: {
+      title: "The missed train",
+      text: "Last Sunday I planned to visit my cousin. I left home at eight, but I missed the train by five minutes. I checked the timetable on my phone. The next train was in two hours.\n\nI sent my cousin a message and went to a café near the station. I ordered tea and read a book for an hour. Then I bought a sandwich and went back to the platform. This time I arrived ten minutes early.\n\nMy cousin met me at the other end. We had a late lunch, and I told her what happened. She laughed and said the same thing happened to her a week ago.",
+      task: "Перекажи події у трьох реченнях у Past Simple. Додай одну деталь про час із тексту.",
+    },
     questions: [
       q(
         "r1",

@@ -16,9 +16,12 @@ export default async function CoursePage() {
       <div>
         <h1 className="text-3xl font-semibold">Програма курсу</h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Чотири рівні, {total} уроків по 20–30 хвилин. Кожен урок: правило, вправи з перевіркою,
-          слова, читання, говоріння та слухання. Наприкінці рівня — тест.
+          {levels.length} рівнів, {total} уроків. Наприкінці кожного уроку є розмова з ChatGPT
+          на його тему. Наприкінці рівня є тест із граматики й лексики.
         </p>
+        <Link href="/assessment" className="mt-2 inline-block text-sm text-accent underline underline-offset-4">
+          Перевірити читання, аудіювання, письмо й говоріння окремо
+        </Link>
       </div>
 
       {levels.map((lv) => {
@@ -84,13 +87,13 @@ export default async function CoursePage() {
             {test && (
               <div className="card flex flex-wrap items-center justify-between gap-4 p-4">
                 <div>
-                  <div className="font-semibold">Підсумковий тест рівня {lv.code}</div>
+                  <div className="font-semibold">Граматика й лексика · {lv.code}</div>
                   <p className="text-sm text-muted">
                     {test.questions.length} запитань, прохідний бал {test.passPercent}%.
                     {best >= 0 && ` Найкращий результат: ${best}%.`}
                   </p>
                 </div>
-                <Link href={`/test/${lv.id}`} className="btn btn-primary">
+                <Link href={`/test/${lv.id}`} className="btn">
                   Пройти тест
                 </Link>
               </div>

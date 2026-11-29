@@ -30,7 +30,13 @@ function Prompt({ text }: { text: string }) {
         <summary className="cursor-pointer text-sm text-accent underline underline-offset-4">
           Показати промпт
         </summary>
-        <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap border-l-2 border-line pl-3 font-mono text-sm">
+        <pre
+          lang="en"
+          role="region"
+          aria-label="Текст промпту"
+          tabIndex={0}
+          className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap wrap-anywhere border-l-2 border-line pl-3 font-mono text-sm"
+        >
           {text}
         </pre>
       </details>

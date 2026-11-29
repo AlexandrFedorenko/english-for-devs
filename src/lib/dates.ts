@@ -6,6 +6,22 @@ export function dayKey(d: Date = new Date()): string {
   return `${y}-${m}-${day}`;
 }
 
+const kyivDate = new Intl.DateTimeFormat("en", {
+  timeZone: "Europe/Kyiv",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+export function weekKey(now: Date = new Date()): string {
+  const { year, month, day } = Object.fromEntries(
+    kyivDate.formatToParts(now).map(({ type, value }) => [type, value]),
+  );
+  const monday = new Date(`${year}-${month}-${day}T00:00:00Z`);
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  return monday.toISOString().slice(0, 10);
+}
+
 /** Consecutive active days ending today or yesterday. */
 export function streak(days: string[], today: Date = new Date()): number {
   const set = new Set(days);

@@ -138,7 +138,7 @@ export default function TensesPage() {
             <h3 className="mb-2 font-semibold">Слова-маркери</h3>
             <ul className="flex flex-wrap gap-2">
               {t.markers.map((m) => (
-                <li key={m} className="en rounded-full border border-line bg-surface px-3 py-1">
+                <li key={m} className="en rounded-sm border border-line bg-surface px-3 py-1">
                   {m}
                 </li>
               ))}
@@ -189,7 +189,7 @@ export default function TensesPage() {
           </div>
 
           <details className="group">
-            <summary className="btn btn-primary w-fit list-none">
+            <summary className="btn w-fit list-none">
               <span className="group-open:hidden">
                 Перевірити себе · {t.drill.length} запитання
               </span>

@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { CardReview } from "@/components/CardReview";
-import { cards } from "@/content";
 import { getDeck, getReviewQueue } from "@/lib/progress";
 import { formatInterval, State } from "@/lib/srs";
 
@@ -22,24 +22,30 @@ export default async function CardsPage() {
 
   return (
     <div className="space-y-10">
-      <div>
+      <header>
         <h1 className="text-3xl font-semibold">Картки</h1>
         <p className="mt-2 max-w-2xl text-muted">
           Спершу згадай слово сам, і лише тоді відкривай відповідь. Розклад будує алгоритм FSRS: що
           впевненіше ти згадуєш слово, то рідше воно повертається.
         </p>
-      </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href="/cards/personal?new=1" className="btn">
+            Додати свою картку
+          </Link>
+          <Link href="/cards/personal" className="btn">
+            Мої картки
+          </Link>
+        </div>
+      </header>
 
       <div className="mx-auto max-w-2xl">
-        <CardReview initialQueue={queue} cards={Object.fromEntries(cards)} />
+        <CardReview initialQueue={queue} />
       </div>
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Уся колода · {deck.length}</h2>
         {deck.length === 0 ? (
-          <p className="text-muted">
-            Колода порожня. Заверши перший урок, і його слова з&apos;являться тут.
-          </p>
+          <p className="text-muted">Колода порожня. Додай свою картку або заверши перший урок.</p>
         ) : (
           <div className="card overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -54,18 +60,20 @@ export default async function CardsPage() {
               </thead>
               <tbody>
                 {deck.map((d) => {
-                  const c = cards.get(d.id)!;
+                  const c = d.card;
                   const ms = new Date(d.due).getTime() - now;
                   return (
                     <tr key={d.id} className="border-t border-line">
                       <td className="en px-3 py-2 text-base font-semibold">{c.en}</td>
                       <td className="px-3 py-2">{c.uk}</td>
                       <td className="px-3 py-2 font-mono text-xs text-muted">
-                        {c.source.startsWith("ph-")
-                          ? "фрази"
-                          : c.source.startsWith("w-")
-                            ? "слова"
-                            : c.source.toUpperCase()}
+                        {c.source === "personal"
+                          ? "власна"
+                          : c.source.startsWith("ph-")
+                            ? "фрази"
+                            : c.source.startsWith("w-")
+                              ? "слова"
+                              : c.source.toUpperCase()}
                       </td>
                       <td className="px-3 py-2 text-muted">{STATE_LABEL[d.state]}</td>
                       <td className="px-3 py-2 text-muted">

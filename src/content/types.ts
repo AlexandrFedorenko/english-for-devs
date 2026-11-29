@@ -198,15 +198,23 @@ export const LessonSchema = z.object({
   exercises: z.array(ExerciseSchema).min(6),
   cards: z.array(CardSchema).min(6),
   reading: z.object({
-    title: z.string(),
-    text: z.string(),
+    title: z.string().trim().min(1),
+    text: z.string().trim().min(1),
+    translation: z.string().trim().min(1).optional(),
     glossary: z.array(z.object({ en: z.string(), uk: z.string() })).optional(),
     questions: z.array(ChoiceExercise).min(2),
+    extra: z
+      .object({
+        title: z.string().trim().min(1),
+        text: z.string().trim().min(1),
+        task: z.string().trim().min(1),
+      })
+      .optional(),
   }),
   speaking: z.object({
-    topic: z.string(),
+    topic: z.string().trim().min(1),
     /** Ready-to-paste prompt for ChatGPT voice mode. */
-    prompt: z.string(),
+    prompt: z.string().trim().min(1),
     phrases: z.array(Example).min(3),
   }),
   listening: z

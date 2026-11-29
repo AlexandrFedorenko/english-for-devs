@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Block } from "@/content/types";
+import { SpeakButton } from "./Speak";
 
 /** Minimal inline markup used in lesson texts: **bold** and ~~wrong form~~. */
 export function Rich({ text }: { text: string }): ReactNode {
@@ -17,7 +18,13 @@ export function Rich({ text }: { text: string }): ReactNode {
   });
 }
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+export function Blocks({
+  blocks,
+  audioExamples = false,
+}: {
+  blocks: Block[];
+  audioExamples?: boolean;
+}) {
   return (
     <div className="space-y-4">
       {blocks.map((b, i) => {
@@ -51,9 +58,16 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             return (
               <ul key={i} className="space-y-2 border-l-2 border-line pl-4">
                 {b.items.map((ex) => (
-                  <li key={ex.en}>
-                    <div className="en text-lg">{ex.en}</div>
-                    <div className="text-sm text-muted">{ex.uk}</div>
+                  <li key={ex.en} className="flex items-start gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div lang="en" className="en text-lg">
+                        {ex.en}
+                      </div>
+                      <div className="text-sm text-muted">{ex.uk}</div>
+                    </div>
+                    {audioExamples && (
+                      <SpeakButton text={ex.en} label={`Прослухати приклад: ${ex.en}`} />
+                    )}
                   </li>
                 ))}
               </ul>

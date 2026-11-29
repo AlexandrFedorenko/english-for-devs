@@ -25,9 +25,44 @@ The interface and all explanations are in Ukrainian.
 Course map: 109 lessons across A0, A1, A2, B1 and B2 (`src/content/levels.ts`).
 All 109 lessons are written, and each level ends with a final test: A0 (8 lessons), A1 (24), A2 (26), B1 (27), B2 (24).
 
+**Today** combines recall, the next course lesson, and one suggested practice. The suggestion
+uses the least practiced skill over the last seven days. **Practice** works across A0–B2 and
+includes reading, listening, writing, conversation, and timed retelling. Use the level and
+material controls to revisit a topic. Mark each practice when finished to record it in SQLite.
+
+**Mistake review** uses existing wrong answers from lesson exercises to build batches of up to
+five. A correct answer schedules another review after 1, 3 and 7 days, with a similar exercise
+from the lesson when available. An incorrect review restarts that sequence. Reviews are stored
+in SQLite. Unfinished lessons retain their active step, exercise progress, and current writing
+draft in the browser. Completing the lesson clears that browser session.
+
+**Skill check** saves a suggested practice level separately for listening, reading, writing,
+and speaking. Reading and listening use two comprehension questions. For writing and speaking,
+rate your own work using the criteria on the page. **Weekly challenge** alternates a short
+written and spoken task. It opens on Monday in the Kyiv time zone and keeps one result per week
+in SQLite, with the latest eight visible in the history.
+
+**Personal cards** add your own English words or phrases to the shared FSRS queue. Add a
+Ukrainian recall cue and optionally a sentence with one occurrence of the target. The queue
+hides the target in that sentence until you reveal the answer. Archiving pauses reviews and
+keeps the schedule. Editing the example or note keeps the schedule, while changing the word
+or recall cue resets it.
+
 ## Run
 
 Requires Node 22+.
+
+### macOS desktop app
+
+`npm run desktop:build` creates an app in `build/desktop/Help English-darwin-<arch>/Help English.app`
+for the Mac that built it. The app starts its included Next.js runtime automatically and stops
+it when the app quits. Node is required to build the bundle.
+
+Open `Help English.app` from Finder or move it to Applications. On first launch, it opens the course
+with a fresh local profile. Progress is stored in SQLite in the app's Application Support folder.
+Each macOS user has their own database, theme and unfinished lesson drafts.
+
+### Web app
 
 ```bash
 npm install
@@ -97,6 +132,16 @@ For gap and translation exercises, list predictable wrong answers in `mistakes` 
 reason: that is what makes feedback specific instead of just "wrong".
 
 ## Method
+
+The **Як вчитися** page links nine techniques to exercises and sources, including Paul Nation's
+[Four Strands](https://doi.org/10.2167/illt039.0), research on
+[retrieval](https://doi.org/10.1126/science.1152408) and
+[spaced practice](https://doi.org/10.1111/lang.12479), and the
+[CEFR self-assessment grid](https://europass.europa.eu/en/common-european-framework-reference-language-skills).
+The dashboard counts days practiced by skill. Use a fresh task without a sample to check what
+you can do independently. In-app listening uses browser speech synthesis and links to recordings
+for additional practice. Written drafts stay on the page during practice. The optional AI review
+uses the existing writing submission flow.
 
 The syllabus was cross-checked against the contents of English File 4th edition
 (Elementary to Intermediate), the CEFR grammar lists at test-english.com and the

@@ -1,15 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { finishLesson, logAttempt } from "@/app/actions";
 import type { Lesson } from "@/content/types";
+import {
+  emptyLessonSession,
+  lessonSteps,
+  readLessonSession,
+  type LessonSession,
+} from "@/lib/lesson-session";
 import { CopyButton } from "./CopyButton";
 import { ExerciseView, type Outcome } from "./ExerciseView";
+import { ReadAloud } from "./ReadAloud";
 import { Blocks } from "./Rich";
 import { SpeakButton } from "./Speak";
 
-const STEPS = ["Правило", "Вправи", "Слова", "Читання", "Говоріння й слухання"] as const;
+const subscribeToHydration = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
 
 interface Props {
   lesson: Lesson;
@@ -19,42 +28,83 @@ interface Props {
   alreadyDone: boolean;
 }
 
-export function LessonPlayer({ lesson, lexicon, aiEnabled, nextLessonId, alreadyDone }: Props) {
-  const [step, setStep] = useState(0);
-  const [score, setScore] = useState<number | null>(null);
+export function LessonPlayer(props: Props) {
+  const ready = useSyncExternalStore(subscribeToHydration, clientReady, serverReady);
+  return ready ? <ResumableLesson key={props.lesson.id} {...props} /> : <p>Завантажуємо урок…</p>;
+}
+
+function ResumableLesson({ lesson, lexicon, aiEnabled, nextLessonId, alreadyDone }: Props) {
+  const storageKey = `help-english:lesson:v1:${lesson.id}`;
+  const signature = JSON.stringify(lesson.exercises.map(({ id, type }) => [id, type]));
+  const [session, setSession] = useState(() => {
+    try {
+      return readLessonSession(
+        localStorage.getItem(storageKey),
+        signature,
+        lesson.exercises.length,
+      );
+    } catch {
+      return emptyLessonSession(signature);
+    }
+  });
+  const latestSession = useRef(session);
   const [finished, setFinished] = useState(false);
   const [pending, start] = useTransition();
   const lex = useMemo(() => new Set(lexicon), [lexicon]);
+  const { step, firstTry } = session;
+  const score =
+    firstTry.length === lesson.exercises.length
+      ? Math.round((firstTry.filter(Boolean).length / firstTry.length) * 100)
+      : null;
+
+  function updateSession(changes: Partial<LessonSession>) {
+    const next = { ...latestSession.current, ...changes };
+    latestSession.current = next;
+    setSession(next);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+    } catch {
+      // The current run remains usable if browser storage is unavailable.
+    }
+  }
 
   const complete = () =>
     start(async () => {
       await finishLesson(lesson.id, score ?? 0);
+      try {
+        localStorage.removeItem(storageKey);
+      } catch {
+        // Completed lessons are stored in SQLite.
+      }
       setFinished(true);
     });
 
   if (finished) {
     return (
-      <div className="card space-y-4 p-8 text-center">
-        <div className="eyebrow">Урок завершено</div>
-        <h2 className="en text-3xl">{lesson.title}</h2>
-        {score !== null && <p className="text-lg">Вправи з першої спроби: {score}%</p>}
-        <p className="text-muted">
-          {lesson.cards.length} нових карток додано до повторення. Перше повторення краще зробити
-          сьогодні.
-        </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/cards" className="btn btn-primary">
-            Повторити картки
-          </Link>
-          {nextLessonId && (
-            <Link href={`/lesson/${nextLessonId}`} className="btn">
-              Наступний урок
+      <div className="space-y-6">
+        <div className="card space-y-4 p-6 text-center sm:p-8">
+          <div className="eyebrow">Урок завершено</div>
+          <h2 className="en text-3xl">{lesson.title}</h2>
+          {score !== null && <p className="text-lg">Вправи з першої спроби: {score}%</p>}
+          <p className="text-muted">
+            {lesson.cards.length} нових карток додано до повторення. Перше повторення краще зробити
+            сьогодні.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link href="/cards" className="btn btn-primary">
+              Повторити картки
             </Link>
-          )}
-          <Link href="/" className="btn">
-            На головну
-          </Link>
+            {nextLessonId && (
+              <Link href={`/lesson/${nextLessonId}`} className="btn">
+                Наступний урок
+              </Link>
+            )}
+            <Link href="/" className="btn">
+              На головну
+            </Link>
+          </div>
         </div>
+        <LessonConversation speaking={lesson.speaking} completed />
       </div>
     );
   }
@@ -62,15 +112,15 @@ export function LessonPlayer({ lesson, lexicon, aiEnabled, nextLessonId, already
   return (
     <div className="space-y-6">
       <nav className="flex flex-wrap gap-1 border-b border-line" aria-label="Кроки уроку">
-        {STEPS.map((label, i) => (
+        {lessonSteps.map((label, i) => (
           <button
             key={label}
             type="button"
-            onClick={() => setStep(i)}
+            onClick={() => updateSession({ step: i })}
             aria-current={step === i ? "step" : undefined}
-            className={`-mb-px cursor-pointer border-b-2 px-3 py-2 text-sm ${
+            className={`-mb-px min-h-11 cursor-pointer border-b-2 px-3 py-2 text-sm ${
               step === i
-                ? "border-accent font-semibold text-ink"
+                ? "border-accent font-semibold text-accent"
                 : "border-transparent text-muted hover:text-ink"
             }`}
           >
@@ -82,36 +132,51 @@ export function LessonPlayer({ lesson, lexicon, aiEnabled, nextLessonId, already
 
       {step === 0 && (
         <section className="space-y-6">
-          <Blocks blocks={lesson.theory} />
+          <Blocks blocks={lesson.theory} audioExamples />
         </section>
       )}
 
       {/* Kept mounted so progress survives switching tabs. */}
       <section hidden={step !== 1}>
-        <ExerciseRun lesson={lesson} lexicon={lex} aiEnabled={aiEnabled} onScore={setScore} />
+        <ExerciseRun
+          lesson={lesson}
+          lexicon={lex}
+          aiEnabled={aiEnabled}
+          session={session}
+          updateSession={updateSession}
+        />
       </section>
 
       {step === 2 && <Words lesson={lesson} />}
       <section hidden={step !== 3}>
-        <Reading lesson={lesson} lexicon={lex} />
+        <Reading lesson={lesson} lexicon={lex} active={step === 3} />
       </section>
       {step === 4 && <Practice lesson={lesson} />}
 
-      <div className="flex items-center justify-between border-t border-line pt-4">
+      {step === 4 && score === null && (
+        <p className="text-sm text-muted">
+          Виконай усі вправи кроку «Вправи», щоб отримати оцінку з першої спроби.
+        </p>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
         <button
           type="button"
           className="btn"
           disabled={step === 0}
-          onClick={() => setStep(step - 1)}
+          onClick={() => updateSession({ step: step - 1 })}
         >
           Назад
         </button>
-        {step < STEPS.length - 1 ? (
-          <button type="button" className="btn btn-primary" onClick={() => setStep(step + 1)}>
-            Далі: {STEPS[step + 1]}
+        {step < lessonSteps.length - 1 ? (
+          <button
+            type="button"
+            className={step === 1 ? "btn" : "btn btn-primary"}
+            onClick={() => updateSession({ step: step + 1 })}
+          >
+            Далі: {lessonSteps[step + 1]}
           </button>
         ) : (
-          <button type="button" className="btn btn-primary" disabled={pending} onClick={complete}>
+          <button type="button" className="btn" disabled={pending} onClick={complete}>
             {alreadyDone ? "Завершити ще раз" : "Завершити урок"}
           </button>
         )}
@@ -126,25 +191,26 @@ function ExerciseRun({
   lesson,
   lexicon,
   aiEnabled,
-  onScore,
+  session,
+  updateSession,
 }: {
   lesson: Lesson;
   lexicon: ReadonlySet<string>;
   aiEnabled: boolean;
-  onScore: (score: number) => void;
+  session: LessonSession;
+  updateSession: (changes: Partial<LessonSession>) => void;
 }) {
+  const { position, firstTry, draft } = session;
+  // The saved position advances immediately. Keep the feedback visible until the learner moves on.
+  const [checked, setChecked] = useState<Outcome | null>(null);
+  const pos = checked ? position - 1 : position;
   const total = lesson.exercises.length;
-  /** Indices to show; exercises answered wrong are appended once for a retry. */
-  const [queue, setQueue] = useState<number[]>(() => lesson.exercises.map((_, i) => i));
-  const [pos, setPos] = useState(0);
-  const [checked, setChecked] = useState(false);
-  const [firstTry, setFirstTry] = useState<Record<number, boolean>>({});
-
-  const index = queue[pos];
-  const exercise = lesson.exercises[index];
+  const retries = lesson.exercises.filter((_, i) => firstTry[i] === false);
+  const queue = [...lesson.exercises, ...retries];
+  const exercise = queue[pos];
 
   if (pos >= queue.length) {
-    const right = Object.values(firstTry).filter(Boolean).length;
+    const right = firstTry.filter(Boolean).length;
     return (
       <div className="card space-y-2 p-6 text-center">
         <div className="eyebrow">Вправи виконано</div>
@@ -158,12 +224,7 @@ function ExerciseRun({
         <button
           type="button"
           className="btn"
-          onClick={() => {
-            setQueue(lesson.exercises.map((_, i) => i));
-            setPos(0);
-            setFirstTry({});
-            setChecked(false);
-          }}
+          onClick={() => updateSession({ position: 0, firstTry: [], draft: "" })}
         >
           Пройти вправи ще раз
         </button>
@@ -171,36 +232,24 @@ function ExerciseRun({
     );
   }
 
-  const onChecked = (o: Outcome) => {
-    setChecked(true);
+  const isRetry = pos >= total;
+  const onChecked = (outcome: Outcome) => {
+    const firstResults = isRetry ? firstTry : [...firstTry, outcome.verdict !== "wrong"];
+    setChecked(outcome);
+    updateSession({ firstTry: firstResults, position: pos + 1, draft: "" });
     void logAttempt({
       lessonId: lesson.id,
       exerciseId: exercise.id,
-      verdict: o.verdict,
-      answer: o.answer,
+      verdict: outcome.verdict,
+      answer: outcome.answer,
     });
-    const isRetry = index in firstTry;
-    const ok = o.verdict !== "wrong";
-    const nextFirstTry = isRetry ? firstTry : { ...firstTry, [index]: ok };
-    if (!isRetry) {
-      setFirstTry(nextFirstTry);
-      if (!ok) setQueue((q) => [...q, index]);
-    }
-    if (Object.keys(nextFirstTry).length === total) {
-      onScore(Math.round((Object.values(nextFirstTry).filter(Boolean).length / total) * 100));
-    }
   };
-
-  const isRetry = pos >= total;
 
   return (
     <div className="space-y-5">
       <div className="flex items-center gap-3">
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
-          <div
-            className="h-full bg-accent transition-all"
-            style={{ width: `${(pos / queue.length) * 100}%` }}
-          />
+        <div className="h-1.5 flex-1 overflow-hidden rounded-sm bg-line">
+          <div className="h-full bg-accent" style={{ width: `${(pos / queue.length) * 100}%` }} />
         </div>
         <span className="text-sm tabular-nums text-muted">
           {pos + 1} / {queue.length}
@@ -214,6 +263,10 @@ function ExerciseRun({
           lexicon={lexicon}
           lessonId={lesson.id}
           aiEnabled={aiEnabled}
+          writingDraft={{
+            value: checked?.answer ?? draft,
+            onChange: (value) => updateSession({ draft: value }),
+          }}
           onChecked={onChecked}
         />
       </div>
@@ -222,10 +275,7 @@ function ExerciseRun({
           type="button"
           autoFocus
           className="btn btn-primary"
-          onClick={() => {
-            setChecked(false);
-            setPos(pos + 1);
-          }}
+          onClick={() => setChecked(null)}
         >
           {pos + 1 < queue.length ? "Наступна вправа" : "Завершити вправи"}
         </button>
@@ -248,15 +298,22 @@ function Words({ lesson }: { lesson: Lesson }) {
           <li key={c.id} className="card space-y-2 p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="en text-xl font-semibold">{c.en}</span>
+                <span lang="en" className="en text-xl font-semibold">
+                  {c.en}
+                </span>
                 {c.ipa && <span className="ml-2 font-mono text-sm text-muted">/{c.ipa}/</span>}
                 <div>{c.uk}</div>
               </div>
-              <SpeakButton text={`${c.en}. ${c.example}`} />
+              <SpeakButton text={c.en} label={`Прослухати слово або фразу: ${c.en}`} />
             </div>
-            <div className="border-l-2 border-line pl-3">
-              <div className="en">{c.example}</div>
-              <div className="text-sm text-muted">{c.exampleUk}</div>
+            <div className="flex items-start justify-between gap-3 border-l-2 border-line pl-3">
+              <div className="min-w-0">
+                <div lang="en" className="en">
+                  {c.example}
+                </div>
+                <div className="text-sm text-muted">{c.exampleUk}</div>
+              </div>
+              <SpeakButton text={c.example} label={`Прослухати приклад: ${c.example}`} />
             </div>
             {c.note && <p className="text-sm text-muted">{c.note}</p>}
           </li>
@@ -268,96 +325,186 @@ function Words({ lesson }: { lesson: Lesson }) {
 
 /* ------------------------------- Reading ------------------------------ */
 
-function Reading({ lesson, lexicon }: { lesson: Lesson; lexicon: ReadonlySet<string> }) {
+function Reading({
+  lesson,
+  lexicon,
+  active,
+}: {
+  lesson: Lesson;
+  lexicon: ReadonlySet<string>;
+  active: boolean;
+}) {
   const { reading } = lesson;
   return (
     <div className="space-y-6">
-      <div className="card space-y-4 p-6">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="en text-2xl">{reading.title}</h3>
-          <SpeakButton text={reading.text} label="Прослухати текст" />
-        </div>
-        <p className="en whitespace-pre-line text-lg leading-relaxed">{reading.text}</p>
+      <section aria-labelledby="lesson-reading" className="card space-y-4 p-4 sm:p-6">
+        <h2 id="lesson-reading" className="eyebrow">
+          Текст уроку
+        </h2>
+        {active && <ReadAloud text={reading.text} title={reading.title} />}
         {reading.glossary && (
           <dl className="flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-3 text-sm">
             {reading.glossary.map((g) => (
               <div key={g.en}>
-                <dt className="en inline font-semibold">{g.en}</dt>
+                <dt lang="en" className="en inline font-semibold">
+                  {g.en}
+                </dt>
                 <dd className="inline text-muted"> — {g.uk}</dd>
               </div>
             ))}
           </dl>
         )}
-      </div>
-      <p className="text-sm text-muted">
-        Спершу прочитай мовчки, потім уголос. Натисни на динамік і повторюй за диктором реченнями.
-      </p>
-      {reading.questions.map((q) => (
-        <div key={q.id} className="card p-6">
-          <ExerciseView exercise={q} lexicon={lexicon} onChecked={() => {}} />
-        </div>
-      ))}
+        {reading.translation && (
+          <details className="border-t border-line pt-2">
+            <summary className="min-h-11 cursor-pointer py-2 text-accent">
+              Показати переклад
+            </summary>
+            <p className="whitespace-pre-line text-muted">{reading.translation}</p>
+          </details>
+        )}
+      </section>
+      <section aria-labelledby="reading-questions" className="space-y-3">
+        <h2 id="reading-questions" className="text-xl">
+          Перевір розуміння
+        </h2>
+        <p className="text-sm text-muted">
+          {lesson.level === "a0" || lesson.level === "a1"
+            ? "Прочитай текст або прослухай його. Скажи, про кого чи про що він, і відповідай на запитання."
+            : "Сформулюй головну думку англійською, потім відповідай на запитання й знайди підтвердження в тексті."}
+        </p>
+        {reading.questions.map((q) => (
+          <div key={q.id} className="card p-4 sm:p-6">
+            <ExerciseView exercise={q} lexicon={lexicon} />
+          </div>
+        ))}
+      </section>
+      {active && reading.extra && (
+        <section aria-labelledby="reading-extra" className="card space-y-4 p-4 sm:p-6">
+          <h2 id="reading-extra" className="eyebrow">
+            Додатковий текст
+          </h2>
+          <ReadAloud text={reading.extra.text} title={reading.extra.title} />
+          <p className="border-t border-line pt-3 text-sm text-muted">{reading.extra.task}</p>
+        </section>
+      )}
     </div>
   );
 }
 
-/* ------------------------- Speaking & listening ------------------------ */
+/* ------------------------- Listening & conversation ------------------- */
 
 function Practice({ lesson }: { lesson: Lesson }) {
-  const { speaking, listening } = lesson;
   return (
-    <section className="space-y-8">
-      <div className="space-y-4">
+    <div className="space-y-8">
+      <section className="space-y-3" aria-labelledby="lesson-listening">
         <div>
-          <div className="eyebrow">Говоріння з ChatGPT · 10 хвилин</div>
-          <h3 className="text-xl font-semibold">{speaking.topic}</h3>
+          <div className="eyebrow">Аудіювання · 5–10 хв</div>
+          <h2 id="lesson-listening" className="text-xl">
+            Що послухати
+          </h2>
         </div>
-        <ol className="list-decimal space-y-1 pl-5 text-sm text-muted">
-          <li>Повтори вголос фрази-опори нижче.</li>
-          <li>Скопіюй промпт, встав у ChatGPT і ввімкни голосовий режим.</li>
-          <li>Говори повними реченнями. Помилки — це нормально, асистент їх виправить.</li>
-        </ol>
-        <ul className="grid gap-2 sm:grid-cols-2">
-          {speaking.phrases.map((p) => (
-            <li key={p.en} className="card flex items-start justify-between gap-3 p-3">
-              <div>
-                <div className="en text-lg">{p.en}</div>
-                <div className="text-sm text-muted">{p.uk}</div>
-              </div>
-              <SpeakButton text={p.en} />
-            </li>
-          ))}
-        </ul>
-        <div className="card space-y-3 p-4">
-          <pre className="max-h-64 overflow-auto whitespace-pre-wrap font-mono text-sm">
-            {speaking.prompt}
-          </pre>
-          <CopyButton text={speaking.prompt} label="Скопіювати промпт" />
-        </div>
-      </div>
-
-      <div className="space-y-3">
-        <div>
-          <div className="eyebrow">Слухання · 5–10 хвилин</div>
-          <h3 className="text-xl font-semibold">Що послухати до цього уроку</h3>
-        </div>
-        <ul className="space-y-2">
-          {listening.map((l) => (
-            <li key={l.url} className="card p-4">
+        <ul className="divide-y divide-line border-y border-line">
+          {lesson.listening.map((item) => (
+            <li key={item.url} className="space-y-1 py-3">
               <a
-                href={l.url}
+                href={item.url}
                 target="_blank"
                 rel="noreferrer"
-                className="en text-lg font-semibold text-accent underline underline-offset-4"
+                className="text-lg font-semibold text-accent underline underline-offset-4"
               >
-                {l.title}
+                {item.title}
               </a>
-              <div className="eyebrow mt-1">{l.source}</div>
-              <p className="mt-1 text-sm text-muted">{l.note}</p>
+              <p className="eyebrow">{item.source}</p>
+              <p className="text-sm text-muted">{item.note}</p>
             </li>
           ))}
         </ul>
+      </section>
+
+      <LessonConversation speaking={lesson.speaking} />
+    </div>
+  );
+}
+
+function LessonConversation({
+  speaking,
+  completed = false,
+}: {
+  speaking: Lesson["speaking"];
+  completed?: boolean;
+}) {
+  const prompt =
+    speaking.prompt.trim() +
+    "\n\n" +
+    "Keep the conversation on this topic. Ask one question at a time and wait for my answer. " +
+    "In your final feedback, write out one useful phrase from our conversation with its Ukrainian translation " +
+    "and a short English example so I can save it as a flashcard.";
+
+  return (
+    <section aria-labelledby="lesson-conversation" className="card hud space-y-4 p-4 sm:p-6">
+      <div className="space-y-1">
+        <p className="eyebrow">Розмова з ChatGPT · близько 10 хв</p>
+        <h2 id="lesson-conversation" className="text-xl">
+          {speaking.topic}
+        </h2>
+        <p className="text-muted">
+          Скопіюй промпт і надішли його в новому чаті. Відповідай англійською голосом або текстом.
+        </p>
       </div>
+
+      <div className="flex flex-wrap items-start gap-2">
+        <CopyButton text={prompt} label="Скопіювати промпт" primary={!completed} />
+        <a href="https://chatgpt.com/" target="_blank" rel="noreferrer" className="btn">
+          Відкрити ChatGPT
+          <span className="sr-only"> у новій вкладці</span>
+        </a>
+      </div>
+      <details className="border-t border-line pt-2">
+        <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent">
+          Показати промпт
+        </summary>
+        <pre
+          lang="en"
+          role="region"
+          aria-label="Текст промпту"
+          tabIndex={0}
+          className="max-h-72 overflow-auto whitespace-pre-wrap wrap-anywhere rounded-md bg-bg p-3 font-mono text-sm"
+        >
+          {prompt}
+        </pre>
+      </details>
+
+      {!completed && (
+        <details className="border-t border-line pt-2">
+          <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent">
+            Фрази для розмови
+          </summary>
+          <ul className="divide-y divide-line">
+            {speaking.phrases.map((phrase) => (
+              <li key={phrase.en} className="flex items-center justify-between gap-3 py-2">
+                <div className="min-w-0">
+                  <p lang="en" className="font-semibold">
+                    {phrase.en}
+                  </p>
+                  <p className="text-sm text-muted">{phrase.uk}</p>
+                </div>
+                <SpeakButton text={phrase.en} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <p className="border-t border-line pt-3 text-sm text-muted">
+        Після розмови повтори виправлене речення вголос і{" "}
+        <Link
+          href="/cards/personal?new=1"
+          className="font-medium text-accent underline underline-offset-4"
+        >
+          збережи корисну фразу в картках
+        </Link>
+        .
+      </p>
     </section>
   );
 }
