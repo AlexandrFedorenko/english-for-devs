@@ -1,76 +1,126 @@
-import { chmod, copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+/*
+ * Packages the desktop app from the Next.js standalone build.
+ *
+ *   node desktop/build.mjs                 macOS app for this Mac
+ *   node desktop/build.mjs --win           Windows 10/11 (x64) app
+ *   node desktop/build.mjs --mac --win     both
+ *   node desktop/build.mjs --mac=universal Intel + Apple Silicon in one app
+ *
+ * The server runs on Electron's own Node and uses its built-in SQLite, so there
+ * is no native module and any target can be built from a Mac.
+ * Results go to build/desktop/: the app folders and ready-to-share .zip files.
+ */
+import { execFile } from "node:child_process";
+import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { packager } from "@electron/packager";
 
+const run = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
+const out = path.join(root, "build", "desktop");
 const project = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
 const electron = JSON.parse(
   await readFile(path.join(root, "node_modules", "electron", "package.json"), "utf8"),
 );
 
-if (process.platform !== "darwin") throw new Error("Run the desktop build on the target Mac.");
-const staging = await mkdtemp(path.join(tmpdir(), "help-english-desktop-"));
+const args = process.argv.slice(2);
+const option = (name) => args.find((a) => a === `--${name}` || a.startsWith(`--${name}=`));
+const macArg = option("mac");
+const winArg = option("win");
+const targets = [];
+if (macArg || !winArg) targets.push({ platform: "darwin", arch: macArg?.split("=")[1] ?? process.arch });
+if (winArg) targets.push({ platform: "win32", arch: winArg.split("=")[1] ?? "x64" });
 
+const standalone = path.join(root, ".next", "standalone");
+if (!existsSync(path.join(standalone, "server.js"))) {
+  throw new Error("Run `npm run desktop:build` (it builds Next.js first).");
+}
+
+const staging = await mkdtemp(path.join(tmpdir(), "help-english-desktop-"));
 try {
   const desktop = path.join(staging, "desktop");
   const server = path.join(staging, "server");
-  const runtime = path.join(staging, "runtime");
   await mkdir(desktop);
-  await mkdir(runtime);
-  for (const name of ["main.mjs", "server.mjs"]) {
+  for (const name of ["main.mjs", "loading.html", "icon.png"]) {
     await copyFile(path.join(root, "desktop", name), path.join(desktop, name));
   }
   await writeFile(
     path.join(desktop, "package.json"),
-    JSON.stringify({ name: project.name, version: project.version, main: "main.mjs" }),
+    JSON.stringify({
+      name: project.name,
+      productName: "Help English",
+      version: project.version,
+      main: "main.mjs",
+    }),
   );
 
-  // Reuse the same Node executable that builds Next and loads its native SQLite module.
-  await copyFile(process.execPath, path.join(runtime, "node"));
-  await chmod(path.join(runtime, "node"), 0o755);
-  await copyFile(
-    path.resolve(process.execPath, "../../LICENSE"),
-    path.join(runtime, "LICENSE"),
-  ).catch((error) => {
-    if (error.code !== "ENOENT") throw error;
-  });
-  const standalone = path.join(root, ".next", "standalone");
   await cp(standalone, server, {
     recursive: true,
     dereference: true,
     filter: (file) =>
-      !path.basename(file).startsWith(".env") && file !== path.join(standalone, "data"),
+      !path.basename(file).startsWith(".env") &&
+      file !== path.join(standalone, "data") &&
+      // Image optimisation is off, so the platform-specific sharp binaries are not needed.
+      !/node_modules[\\/](sharp|@img)([\\/]|$)/.test(path.relative(standalone, file)),
   });
   await cp(path.join(root, ".next", "static"), path.join(server, ".next", "static"), {
     recursive: true,
   });
   await cp(path.join(root, "public"), path.join(server, "public"), { recursive: true });
 
-  const [bundle] = await packager({
-    dir: desktop,
-    name: "Help English",
-    electronVersion: electron.version,
-    arch: process.arch,
-    platform: "darwin",
-    out: path.join(root, "build", "desktop"),
-    overwrite: true,
-    prune: false,
-    asar: false,
-    osxSign: {
-      identity: "-",
-      identityValidation: false,
-      preAutoEntitlements: false,
-      // Clear inherited release-signing flags for the local ad-hoc bundle.
-      optionsForFile: () => ({ hardenedRuntime: false, signatureFlags: "0x0" }),
-    },
-    icon: path.join(root, "desktop", "icon.icns"),
-    appBundleId: "com.agendojo.helpenglish",
-    appCategoryType: "public.app-category.education",
-    extraResource: [server, runtime],
-  });
-  console.log(path.join(bundle, "Help English.app"));
+  for (const target of targets) {
+    const isMac = target.platform === "darwin";
+    const [bundle] = await packager({
+      dir: desktop,
+      name: "Help English",
+      appVersion: project.version,
+      electronVersion: electron.version,
+      platform: target.platform,
+      arch: target.arch,
+      out,
+      overwrite: true,
+      prune: false,
+      asar: false,
+      icon: path.join(root, "desktop", isMac ? "icon.icns" : "icon.ico"),
+      extraResource: [server],
+      ...(isMac
+        ? {
+            appBundleId: "com.agendojo.helpenglish",
+            appCategoryType: "public.app-category.education",
+            osxSign: {
+              identity: "-",
+              identityValidation: false,
+              preAutoEntitlements: false,
+              // Clear inherited release-signing flags for the local ad-hoc bundle.
+              optionsForFile: () => ({ hardenedRuntime: false, signatureFlags: "0x0" }),
+            },
+          }
+        : {
+            win32metadata: {
+              CompanyName: "Help English",
+              FileDescription: "Help English",
+              ProductName: "Help English",
+              InternalName: "Help English",
+            },
+          }),
+    });
+
+    const label = isMac ? `macOS-${target.arch}` : `Windows-${target.arch}`;
+    const zip = path.join(out, `Help-English-${label}.zip`);
+    await rm(zip, { force: true });
+    if (isMac) {
+      // ditto keeps the code signature and symlinks inside the .app.
+      await run("ditto", ["-c", "-k", "--keepParent", path.join(bundle, "Help English.app"), zip]);
+    } else {
+      await run("zip", ["-qry", zip, path.basename(bundle)], { cwd: out });
+    }
+    console.log(`${label}: ${isMac ? path.join(bundle, "Help English.app") : bundle}`);
+    console.log(`  zip: ${zip}`);
+  }
 } finally {
   await rm(staging, { recursive: true, force: true });
 }

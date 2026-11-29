@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { LessonPlayer } from "@/components/LessonPlayer";
 import { getLesson, lexicon, nextLessonId } from "@/content";
-import { aiEnabled } from "@/lib/ai";
 import { getLessonProgress } from "@/lib/progress";
 
 export async function generateMetadata({ params }: PageProps<"/lesson/[id]">) {
@@ -32,7 +31,6 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
       <LessonPlayer
         lesson={lesson}
         lexicon={[...lexicon]}
-        aiEnabled={aiEnabled()}
         nextLessonId={nextLessonId(lesson.id)}
         alreadyDone={getLessonProgress().has(lesson.id)}
       />

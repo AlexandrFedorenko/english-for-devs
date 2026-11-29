@@ -1,10 +1,9 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
-import { aiExplain, aiReviewWriting } from "@/app/actions";
+import { useMemo, useState } from "react";
 import type { Exercise } from "@/content/types";
-import type { WritingReview } from "@/lib/ai";
 import { checkText, normalize, seededShuffle, type CheckResult, type Verdict } from "@/lib/check";
+import { CopyButton } from "./CopyButton";
 import { Rich } from "./Rich";
 import { SpeakButton } from "./Speak";
 
@@ -16,15 +15,19 @@ export interface Outcome {
 interface Props {
   exercise: Exercise;
   lexicon?: ReadonlySet<string>;
-  /** Enables AI features and attempt context; omitted in level tests. */
-  lessonId?: string;
-  aiEnabled?: boolean;
+  /** Lesson focus used in the ChatGPT review prompt for free writing. */
+  context?: WritingContext;
   /** Level tests hide explanations until the end. */
   quiet?: boolean;
   /** Keep the draft editable after feedback in stand-alone writing practice. */
   allowRevision?: boolean;
   writingDraft?: { value: string; onChange: (value: string) => void };
   onChecked?: (outcome: Outcome) => void;
+}
+
+export interface WritingContext {
+  level: string;
+  grammar: string;
 }
 
 const emptyLexicon: ReadonlySet<string> = new Set();
@@ -38,26 +41,10 @@ const TYPE_LABEL: Record<Exercise["type"], string> = {
   write: "Напиши сам",
 };
 
-function describe(ex: Exercise): string {
-  switch (ex.type) {
-    case "choice":
-    case "gap":
-      return ex.prompt;
-    case "build":
-    case "translate":
-      return ex.promptUk;
-    case "dictation":
-      return "Диктант";
-    case "write":
-      return ex.task;
-  }
-}
-
 export function ExerciseView({
   exercise: ex,
   lexicon = emptyLexicon,
-  lessonId,
-  aiEnabled,
+  context,
   quiet,
   allowRevision,
   writingDraft,
@@ -107,8 +94,7 @@ export function ExerciseView({
       {ex.type === "write" && (
         <Write
           ex={ex}
-          lessonId={lessonId}
-          aiEnabled={aiEnabled}
+          context={context}
           done={done}
           onSubmit={finish}
           allowRevision={allowRevision}
@@ -117,15 +103,7 @@ export function ExerciseView({
       )}
 
       {done && !quiet && ex.type !== "write" && (
-        <Feedback
-          result={result}
-          explain={ex.explain}
-          ai={
-            aiEnabled && lessonId && result.verdict === "wrong"
-              ? { lessonId, task: describe(ex), answer }
-              : undefined
-          }
-        />
+        <Feedback result={result} explain={ex.explain} />
       )}
     </div>
   );
@@ -345,18 +323,32 @@ function Typed({
 
 /* -------------------------------- Write ------------------------------- */
 
+/** A ready-to-paste request for a ChatGPT review of free writing. */
+export function writingReviewPrompt(task: string, text: string, context?: WritingContext): string {
+  const focus = context
+    ? `My level: ${context.level.toUpperCase()}. Grammar focus of the lesson: ${context.grammar}.\n`
+    : "";
+  return (
+    "You are my English teacher. I am a Ukrainian-speaking adult learner.\n" +
+    focus +
+    `The task (in Ukrainian): ${task}\n\n` +
+    `My text:\n"""\n${text.trim()}\n"""\n\n` +
+    "Correct only real mistakes and keep my wording and level. " +
+    "List each mistake as: wrong → right — a short reason in Ukrainian. " +
+    "Then give the full corrected text and one sentence in Ukrainian about what I did well."
+  );
+}
+
 function Write({
   ex,
-  lessonId,
-  aiEnabled,
+  context,
   done,
   onSubmit,
   allowRevision,
   draft,
 }: {
   ex: Extract<Exercise, { type: "write" }>;
-  lessonId?: string;
-  aiEnabled?: boolean;
+  context?: WritingContext;
   done: boolean;
   onSubmit: (r: CheckResult, given: string) => void;
   allowRevision?: boolean;
@@ -364,28 +356,10 @@ function Write({
 }) {
   const [localValue, setValue] = useState("");
   const value = draft?.value ?? localValue;
-  const [review, setReview] = useState<WritingReview | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
   const words = value.trim().split(/\s+/).filter(Boolean).length;
   const enough = words >= ex.minWords;
 
   const selfCheck = () => onSubmit({ verdict: "correct", expected: ex.sample }, value);
-
-  const askAi = () =>
-    start(async () => {
-      setError(null);
-      const res = await aiReviewWriting(lessonId!, ex.id, value);
-      if (!res.ok) {
-        setError(res.error);
-        return;
-      }
-      setReview(res.data);
-      onSubmit(
-        { verdict: res.data.errors.length > 2 ? "wrong" : "correct", expected: ex.sample },
-        value,
-      );
-    });
 
   return (
     <div className="space-y-4">
@@ -395,24 +369,14 @@ function Write({
         value={value}
         onChange={(e) => (draft?.onChange ?? setValue)(e.target.value)}
         maxLength={3000}
-        disabled={(done && !allowRevision) || pending}
+        disabled={done && !allowRevision}
         placeholder="Write in English…"
         aria-label="Твій текст англійською"
         spellCheck={false}
       />
       <div className="flex flex-wrap items-center gap-3">
-        {!done && aiEnabled && lessonId && (
-          <button
-            type="button"
-            className="btn btn-primary"
-            disabled={!enough || pending}
-            onClick={askAi}
-          >
-            {pending ? "Перевіряю…" : "Перевірити з ШІ"}
-          </button>
-        )}
         {!done && (
-          <button type="button" className="btn" disabled={!enough || pending} onClick={selfCheck}>
+          <button type="button" className="btn btn-primary" disabled={!enough} onClick={selfCheck}>
             Порівняти зі зразком
           </button>
         )}
@@ -420,44 +384,31 @@ function Write({
           {words} / {ex.minWords} слів
         </span>
       </div>
-      {error && <p className="rounded-lg bg-bad-soft px-4 py-3 text-sm">{error}</p>}
-
-      {review && (
-        <div className="card space-y-4 p-4">
-          {allowRevision && <p className="eyebrow">Відгук на першу чернетку</p>}
-          <p>{review.praise}</p>
-          {review.errors.length === 0 ? (
-            <p className="font-medium text-good">Помилок не знайдено.</p>
-          ) : (
-            <ul className="space-y-3">
-              {review.errors.map((e, i) => (
-                <li key={i} className="border-l-2 border-bad pl-3">
-                  <div className="en">
-                    <s className="text-bad">{e.wrong}</s> → <strong>{e.right}</strong>
-                  </div>
-                  <div className="text-sm text-muted">{e.why}</div>
-                </li>
-              ))}
-            </ul>
-          )}
-          <div>
-            <div className="eyebrow mb-1">Виправлений текст</div>
-            <p className="en text-lg">{review.corrected}</p>
-          </div>
-        </div>
-      )}
 
       {done && (
-        <div className="card p-4">
-          <div className="eyebrow mb-1">Зразок</div>
-          <p className="en text-lg">{ex.sample}</p>
-          <p className="mt-2 text-sm text-muted">
+        <div className="card space-y-3 p-4">
+          <div>
+            <div className="eyebrow mb-1">Зразок</div>
+            <p className="en text-lg">{ex.sample}</p>
+          </div>
+          <p className="text-sm text-muted">
             <Rich text={ex.explain} />
           </p>
           {allowRevision && (
-            <p className="mt-2 text-sm text-muted">
+            <p className="text-sm text-muted">
               Повернися до своєї чернетки й перепиши одне речення з урахуванням зразка.
             </p>
+          )}
+          {value.trim() && (
+            <div className="space-y-1 border-t border-line pt-3">
+              <p className="text-sm">
+                Хочеш детальний розбір? Скопіюй запит із твоїм текстом і встав його в ChatGPT.
+              </p>
+              <CopyButton
+                text={writingReviewPrompt(ex.task, value, context)}
+                label="Скопіювати запит для ChatGPT"
+              />
+            </div>
           )}
         </div>
       )}
@@ -473,17 +424,7 @@ const VERDICT: Record<Verdict, { title: string; cls: string }> = {
   wrong: { title: "Не зовсім", cls: "border-bad bg-bad-soft" },
 };
 
-function Feedback({
-  result,
-  explain,
-  ai,
-}: {
-  result: CheckResult;
-  explain: string;
-  ai?: { lessonId: string; task: string; answer: string };
-}) {
-  const [more, setMore] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+function Feedback({ result, explain }: { result: CheckResult; explain: string }) {
   const v = VERDICT[result.verdict];
 
   return (
@@ -526,22 +467,6 @@ function Feedback({
         <Rich text={explain} />
       </p>
 
-      {ai && !more && (
-        <button
-          type="button"
-          className="btn"
-          disabled={pending}
-          onClick={() =>
-            start(async () => {
-              const res = await aiExplain({ ...ai, expected: result.expected });
-              setMore(res.ok ? res.data : res.error);
-            })
-          }
-        >
-          {pending ? "Думаю…" : "Поясни докладніше (ШІ)"}
-        </button>
-      )}
-      {more && <p className="whitespace-pre-wrap border-t border-line pt-3 text-sm">{more}</p>}
     </div>
   );
 }

@@ -3,11 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getLesson } from "@/content";
 import { assessments, AssessmentSkill, TaskRating } from "@/content/assessment";
 import { PracticeSkill } from "@/content/practice";
 import { LevelId } from "@/content/types";
-import { AiError, explainMistake, reviewWriting, type WritingReview } from "@/lib/ai";
 import { saveSkillAssessment, saveWeeklyCheck } from "@/lib/learning-progress";
 import {
   PersonalCardFields,
@@ -32,7 +30,6 @@ async function guard<T>(fn: () => Promise<T>): Promise<Result<T>> {
   try {
     return { ok: true, data: await fn() };
   } catch (e) {
-    if (e instanceof AiError) return { ok: false, error: e.message };
     console.error(e);
     return { ok: false, error: "Щось пішло не так. Спробуй ще раз." };
   }
@@ -202,48 +199,10 @@ export async function submitTest(
   weak: string[],
 ): Promise<void> {
   saveTestResult(
-    z.string().max(4).parse(level),
+    LevelId.parse(level),
     z.number().int().min(0).parse(correct),
     z.number().int().positive().parse(total),
     z.array(z.string().max(40)).max(50).parse(weak),
   );
   revalidatePath("/", "layout");
-}
-
-export async function aiReviewWriting(
-  lessonId: string,
-  exerciseId: string,
-  text: string,
-): Promise<Result<WritingReview>> {
-  return guard(async () => {
-    const lesson = getLesson(lessonId);
-    const ex = lesson?.exercises.find((e) => e.id === exerciseId);
-    if (!lesson || ex?.type !== "write") throw new Error("Unknown writing exercise");
-    const clean = z.string().min(1).max(3000).parse(text);
-    const review = await reviewWriting({
-      task: ex.task,
-      grammar: lesson.grammar,
-      level: lesson.level,
-      text: clean,
-    });
-    recordAttempt(lessonId, exerciseId, review.errors.length ? "wrong" : "correct", clean);
-    return review;
-  });
-}
-
-export async function aiExplain(input: {
-  lessonId: string;
-  task: string;
-  expected: string;
-  answer: string;
-}): Promise<Result<string>> {
-  return guard(async () => {
-    const lesson = getLesson(input.lessonId);
-    return explainMistake({
-      grammar: lesson?.grammar ?? "general English",
-      task: z.string().max(600).parse(input.task),
-      expected: z.string().max(600).parse(input.expected),
-      answer: z.string().max(600).parse(input.answer),
-    });
-  });
 }

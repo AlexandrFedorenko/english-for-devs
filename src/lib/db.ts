@@ -1,13 +1,104 @@
 import "server-only";
-import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
+import { DatabaseSync, type SQLInputValue, type StatementSync } from "node:sqlite";
 
 /**
  * Single-user local storage. Learning content lives in the repo (src/content);
  * the database only holds personal progress, so it can be deleted or backed up
  * as one file.
+ *
+ * Uses the SQLite built into Node (and into Electron's Node), so the desktop app
+ * ships no native module and builds for macOS and Windows from one machine.
  */
+
+type Params = SQLInputValue[];
+
+export class Statement {
+  #pluck = false;
+  constructor(private readonly statement: StatementSync) {}
+
+  /** Return the first column instead of a row object. */
+  pluck(): Statement {
+    const copy = new Statement(this.statement);
+    copy.#pluck = true;
+    return copy;
+  }
+
+  run(...params: Params) {
+    return this.statement.run(...params);
+  }
+
+  get(...params: Params): unknown {
+    const row = this.statement.get(...params);
+    return this.#pluck && row ? Object.values(row)[0] : row;
+  }
+
+  all(...params: Params): unknown[] {
+    const rows = this.statement.all(...params);
+    return this.#pluck ? rows.map((row) => Object.values(row)[0]) : rows;
+  }
+
+  iterate(...params: Params): Iterable<unknown> {
+    return this.statement.iterate(...params);
+  }
+}
+
+type Transaction<A extends unknown[], R> = ((...args: A) => R) & { immediate: (...args: A) => R };
+
+export class Db {
+  readonly #db: DatabaseSync;
+  #depth = 0;
+
+  constructor(file: string) {
+    this.#db = new DatabaseSync(file, { timeout: 5000 });
+  }
+
+  prepare(sql: string): Statement {
+    return new Statement(this.#db.prepare(sql));
+  }
+
+  exec(sql: string): void {
+    this.#db.exec(sql);
+  }
+
+  pragma(source: string, options?: { simple?: boolean }): unknown {
+    const rows = this.#db.prepare(`PRAGMA ${source}`).all();
+    return options?.simple ? (rows[0] ? Object.values(rows[0])[0] : undefined) : rows;
+  }
+
+  /** Same contract as better-sqlite3: nested calls become savepoints. */
+  transaction<A extends unknown[], R>(fn: (...args: A) => R): Transaction<A, R> {
+    const run = (begin: string, args: A): R => {
+      const nested = this.#depth > 0;
+      const savepoint = `sp${this.#depth}`;
+      this.exec(nested ? `SAVEPOINT ${savepoint}` : begin);
+      this.#depth++;
+      try {
+        const result = fn(...args);
+        this.exec(nested ? `RELEASE ${savepoint}` : "COMMIT");
+        return result;
+      } catch (error) {
+        this.exec(nested ? `ROLLBACK TO ${savepoint}; RELEASE ${savepoint}` : "ROLLBACK");
+        throw error;
+      } finally {
+        this.#depth--;
+      }
+    };
+    return Object.assign((...args: A) => run("BEGIN", args), {
+      immediate: (...args: A) => run("BEGIN IMMEDIATE", args),
+    });
+  }
+
+  /** Consistent copy of the whole database, safe while the app is running. */
+  backup(target: string): void {
+    this.exec(`VACUUM INTO '${target.replaceAll("'", "''")}'`);
+  }
+
+  close(): void {
+    this.#db.close();
+  }
+}
 
 const MIGRATIONS: string[] = [
   `
@@ -98,10 +189,14 @@ const MIGRATIONS: string[] = [
   `,
 ];
 
-function open(): Database.Database {
-  const file = process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "app.db");
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const db = new Database(file);
+export function databasePath(): string {
+  return process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "app.db");
+}
+
+function open(): Db {
+  const file = databasePath();
+  if (file !== ":memory:") fs.mkdirSync(path.dirname(file), { recursive: true });
+  const db = new Db(file);
   db.pragma("journal_mode = WAL");
   db.transaction(() => {
     const current = db.pragma("user_version", { simple: true }) as number;
@@ -114,8 +209,8 @@ function open(): Database.Database {
 }
 
 // Reuse one connection across hot reloads in development.
-const globalForDb = globalThis as unknown as { __db?: Database.Database };
+const globalForDb = globalThis as unknown as { __db?: Db };
 
-export function getDb(): Database.Database {
+export function getDb(): Db {
   return (globalForDb.__db ??= open());
 }

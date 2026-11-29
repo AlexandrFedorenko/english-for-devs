@@ -8,7 +8,6 @@ import { SpeakButton } from "@/components/Speak";
 import { courseOrder, getLesson, lessons } from "@/content";
 import { practice, practiceSkills, PracticeSkill } from "@/content/practice";
 import { LevelId, levelIds, type Lesson } from "@/content/types";
-import { aiEnabled } from "@/lib/ai";
 import { getSkillAssessments } from "@/lib/learning-progress";
 import { getLessonProgress, getNextLessonId, getPracticeWeek } from "@/lib/progress";
 
@@ -113,8 +112,7 @@ function OutputPractice({ lesson, skill }: { lesson: Lesson; skill: "writing" | 
       exercise && (
         <ExerciseView
           exercise={exercise}
-          lessonId={lesson.id}
-          aiEnabled={aiEnabled()}
+          context={lesson}
           allowRevision
         />
       )

@@ -23,7 +23,6 @@ const serverReady = () => false;
 interface Props {
   lesson: Lesson;
   lexicon: string[];
-  aiEnabled: boolean;
   nextLessonId?: string;
   alreadyDone: boolean;
 }
@@ -33,7 +32,7 @@ export function LessonPlayer(props: Props) {
   return ready ? <ResumableLesson key={props.lesson.id} {...props} /> : <p>Завантажуємо урок…</p>;
 }
 
-function ResumableLesson({ lesson, lexicon, aiEnabled, nextLessonId, alreadyDone }: Props) {
+function ResumableLesson({ lesson, lexicon, nextLessonId, alreadyDone }: Props) {
   const storageKey = `help-english:lesson:v1:${lesson.id}`;
   const signature = JSON.stringify(lesson.exercises.map(({ id, type }) => [id, type]));
   const [session, setSession] = useState(() => {
@@ -141,7 +140,6 @@ function ResumableLesson({ lesson, lexicon, aiEnabled, nextLessonId, alreadyDone
         <ExerciseRun
           lesson={lesson}
           lexicon={lex}
-          aiEnabled={aiEnabled}
           session={session}
           updateSession={updateSession}
         />
@@ -190,13 +188,11 @@ function ResumableLesson({ lesson, lexicon, aiEnabled, nextLessonId, alreadyDone
 function ExerciseRun({
   lesson,
   lexicon,
-  aiEnabled,
   session,
   updateSession,
 }: {
   lesson: Lesson;
   lexicon: ReadonlySet<string>;
-  aiEnabled: boolean;
   session: LessonSession;
   updateSession: (changes: Partial<LessonSession>) => void;
 }) {
@@ -261,8 +257,7 @@ function ExerciseRun({
           key={`${exercise.id}-${pos}`}
           exercise={exercise}
           lexicon={lexicon}
-          lessonId={lesson.id}
-          aiEnabled={aiEnabled}
+          context={lesson}
           writingDraft={{
             value: checked?.answer ?? draft,
             onChange: (value) => updateSession({ draft: value }),

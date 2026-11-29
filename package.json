@@ -12,10 +12,11 @@
     "test:watch": "vitest",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "desktop:build": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs"
+    "desktop:build": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs",
+    "desktop:build:win": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs --win",
+    "desktop:build:all": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs --mac --win"
   },
   "dependencies": {
-    "better-sqlite3": "^13.0.3",
     "next": "16.3.8",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -26,7 +27,6 @@
   "devDependencies": {
     "@electron/packager": "^20.3.0",
     "@tailwindcss/postcss": "^4",
-    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.20.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -39,6 +39,6 @@
     "vitest": "^5.0.3"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   }
 }
