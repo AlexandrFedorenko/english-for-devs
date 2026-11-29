@@ -102,9 +102,7 @@ export function ExerciseView({
         />
       )}
 
-      {done && !quiet && ex.type !== "write" && (
-        <Feedback result={result} explain={ex.explain} />
-      )}
+      {done && !quiet && ex.type !== "write" && <Feedback result={result} explain={ex.explain} />}
     </div>
   );
 }
@@ -466,7 +464,6 @@ function Feedback({ result, explain }: { result: CheckResult; explain: string })
       <p className="text-sm">
         <Rich text={explain} />
       </p>
-
     </div>
   );
 }

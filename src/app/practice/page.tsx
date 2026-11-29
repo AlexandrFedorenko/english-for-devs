@@ -108,15 +108,7 @@ function InputPractice({ lesson, listening }: { lesson: Lesson; listening: boole
 function OutputPractice({ lesson, skill }: { lesson: Lesson; skill: "writing" | "speaking" }) {
   if (skill === "writing") {
     const exercise = lesson.exercises.find((item) => item.type === "write");
-    return (
-      exercise && (
-        <ExerciseView
-          exercise={exercise}
-          context={lesson}
-          allowRevision
-        />
-      )
-    );
+    return exercise && <ExerciseView exercise={exercise} context={lesson} allowRevision />;
   }
 
   const { topic, phrases, prompt } = lesson.speaking;

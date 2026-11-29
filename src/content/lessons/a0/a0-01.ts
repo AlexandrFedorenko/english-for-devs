@@ -262,7 +262,8 @@ export const a0_01: Lesson = {
   reading: {
     title: "A message in the team chat",
     text: "Hi everyone! I'm Alex. I'm a frontend developer. I'm from Ukraine. I'm new in the team.\n\nThis is Olena. She is a designer. She is from Lviv. Ivan and Marta are engineers. They are from Poland.\n\nWe are a small team, but it is a big project. Nice to meet you all!",
-    translation: "Привіт усім! Я Алекс. Я фронтенд-розробник. Я з України. Я новачок у команді.\n\nЦе Олена. Вона дизайнерка. Вона зі Львова. Іван і Марта — інженери. Вони з Польщі.\n\nМи невелика команда, але проєкт великий. Приємно з усіма познайомитися!",
+    translation:
+      "Привіт усім! Я Алекс. Я фронтенд-розробник. Я з України. Я новачок у команді.\n\nЦе Олена. Вона дизайнерка. Вона зі Львова. Іван і Марта — інженери. Вони з Польщі.\n\nМи невелика команда, але проєкт великий. Приємно з усіма познайомитися!",
     glossary: [
       { en: "everyone", uk: "усі" },
       { en: "this is", uk: "це (представляємо когось)" },

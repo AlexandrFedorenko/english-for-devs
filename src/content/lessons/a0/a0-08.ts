@@ -380,7 +380,8 @@ export const a0_08: Lesson = {
   reading: {
     title: "Project dates",
     text: "Hi team,\n\nHere are the important dates for the new project.\n\nThe start is on Monday, the second of November. The design is ready by the thirteenth of November. Olena is on holiday from the sixteenth to the twentieth, so please send her your questions by Friday.\n\nThe first demo for the client is on the twenty-fourth of November. The release is on the first of December.\n\nTwo more things. Ivan's birthday is on the fifth of December, and the office party is on the eighteenth. And whose red cup is in the kitchen? It is not very clean.\n\nThanks,\nMarta",
-    translation: "Привіт, командо!\n\nОсь важливі дати нового проєкту.\n\nСтарт у понеділок, другого листопада. Дизайн має бути готовий до тринадцятого листопада. Олена у відпустці з шістнадцятого по двадцяте, тому надішліть їй свої запитання до п’ятниці.\n\nПерше демо для клієнта — двадцять четвертого листопада. Реліз — першого грудня.\n\nЩе дві речі. День народження Івана — п’ятого грудня, а офісна вечірка — вісімнадцятого. І чия червона чашка на кухні? Вона не дуже чиста.\n\nДякую,\nМарта",
+    translation:
+      "Привіт, командо!\n\nОсь важливі дати нового проєкту.\n\nСтарт у понеділок, другого листопада. Дизайн має бути готовий до тринадцятого листопада. Олена у відпустці з шістнадцятого по двадцяте, тому надішліть їй свої запитання до п’ятниці.\n\nПерше демо для клієнта — двадцять четвертого листопада. Реліз — першого грудня.\n\nЩе дві речі. День народження Івана — п’ятого грудня, а офісна вечірка — вісімнадцятого. І чия червона чашка на кухні? Вона не дуже чиста.\n\nДякую,\nМарта",
     glossary: [
       { en: "on holiday", uk: "у відпустці" },
       { en: "so", uk: "тому" },

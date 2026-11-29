@@ -16,10 +16,13 @@ export default async function CoursePage() {
       <div>
         <h1 className="text-3xl font-semibold">Програма курсу</h1>
         <p className="mt-2 max-w-2xl text-muted">
-          {levels.length} рівнів, {total} уроків. Наприкінці кожного уроку є розмова з ChatGPT
-          на його тему. Наприкінці рівня є тест із граматики й лексики.
+          {levels.length} рівнів, {total} уроків. Наприкінці кожного уроку є розмова з ChatGPT на
+          його тему. Наприкінці рівня є тест із граматики й лексики.
         </p>
-        <Link href="/assessment" className="mt-2 inline-block text-sm text-accent underline underline-offset-4">
+        <Link
+          href="/assessment"
+          className="mt-2 inline-block text-sm text-accent underline underline-offset-4"
+        >
           Перевірити читання, аудіювання, письмо й говоріння окремо
         </Link>
       </div>

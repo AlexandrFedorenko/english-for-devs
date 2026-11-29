@@ -32,7 +32,8 @@ const option = (name) => args.find((a) => a === `--${name}` || a.startsWith(`--$
 const macArg = option("mac");
 const winArg = option("win");
 const targets = [];
-if (macArg || !winArg) targets.push({ platform: "darwin", arch: macArg?.split("=")[1] ?? process.arch });
+if (macArg || !winArg)
+  targets.push({ platform: "darwin", arch: macArg?.split("=")[1] ?? process.arch });
 if (winArg) targets.push({ platform: "win32", arch: winArg.split("=")[1] ?? "x64" });
 
 const standalone = path.join(root, ".next", "standalone");

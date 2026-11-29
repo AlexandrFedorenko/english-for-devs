@@ -1,6 +1,6 @@
 import { app, BrowserWindow, dialog, Menu, screen, session, shell, utilityProcess } from "electron";
 import { appendFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
-import { copyFile, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { copyFile, readdir, readFile, rename, rm } from "node:fs/promises";
 import net from "node:net";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -189,7 +189,8 @@ async function restoreBackup() {
     defaultId: 0,
     cancelId: 1,
     message: "Замінити поточний прогрес цією копією?",
-    detail: "Поточний прогрес спершу буде збережено в папці резервних копій, тож його можна повернути.",
+    detail:
+      "Поточний прогрес спершу буде збережено в папці резервних копій, тож його можна повернути.",
   });
   if (response !== 0) return;
 
@@ -441,7 +442,10 @@ async function start() {
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
-  app.setAboutPanelOptions?.({ applicationName: "Help English", copyright: "Особистий курс англійської" });
+  app.setAboutPanelOptions?.({
+    applicationName: "Help English",
+    copyright: "Особистий курс англійської",
+  });
   app.on("second-instance", () => {
     if (!mainWindow || mainWindow.isDestroyed()) return;
     if (mainWindow.isMinimized()) mainWindow.restore();

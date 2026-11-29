@@ -297,7 +297,8 @@ export const a0_02: Lesson = {
   reading: {
     title: "A quick chat before the call",
     text: "Marta: Hi Alex! Are you free now?\nAlex: Hi! Yes, I am. Is it urgent?\nMarta: No, it isn't. It's about the new page. Is it ready?\nAlex: The page is ready, but I'm not sure about the form. Is Olena online?\nMarta: No, she isn't. She is on a call.\nAlex: OK. Are we late for the meeting?\nMarta: No, we aren't. We are fine.",
-    translation: "Марта: Привіт, Алексе! Ти зараз вільний?\nАлекс: Привіт! Так. Це терміново?\nМарта: Ні. Це про нову сторінку. Вона готова?\nАлекс: Сторінка готова, але я не впевнений щодо форми. Олена онлайн?\nМарта: Ні, вона зараз на дзвінку.\nАлекс: Гаразд. Ми запізнюємося на зустріч?\nМарта: Ні, усе гаразд.",
+    translation:
+      "Марта: Привіт, Алексе! Ти зараз вільний?\nАлекс: Привіт! Так. Це терміново?\nМарта: Ні. Це про нову сторінку. Вона готова?\nАлекс: Сторінка готова, але я не впевнений щодо форми. Олена онлайн?\nМарта: Ні, вона зараз на дзвінку.\nАлекс: Гаразд. Ми запізнюємося на зустріч?\nМарта: Ні, усе гаразд.",
     glossary: [
       { en: "about", uk: "про, щодо" },
       { en: "form", uk: "форма (на сайті)" },
