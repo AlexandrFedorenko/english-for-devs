@@ -1,5 +1,5 @@
 import { drills, type LessonExtras } from "../extras";
-import { h, p, tip, warn } from "../kit";
+import { h, p, warn } from "../kit";
 
 const say = (speaker: string, en: string, uk: string) => ({ speaker, en, uk });
 
