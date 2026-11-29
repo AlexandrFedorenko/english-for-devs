@@ -1484,6 +1484,11 @@ export const b1Extras: Record<string, LessonExtras> = {
     ),
   },
   "b1-20": {
+    addTheory: [
+      warn(
+        "На слух **would've** звучить як «would of», і так іноді пишуть навіть носії. Але це помилка: після модального дієслова — **have**: **would have / would've**, **should have**, **could have**.",
+      ),
+    ],
     goals: [
       "говорити про уявне минуле: **If we had tested it, we would have found the bug.**;",
       "аналізувати інцидент без звинувачень;",
@@ -1786,6 +1791,14 @@ export const b1Extras: Record<string, LessonExtras> = {
     ),
   },
   "b1-24": {
+    addTheory: [
+      warn(
+        "Зайві прийменники з української: ~~discuss about the plan~~ → **discuss the plan**, ~~marry with~~ → **marry someone**, ~~enter into the room~~ → **enter the room**. І навпаки, не губи потрібні: **wait for**, **look for** — Who are you waiting **for**? What are you looking **for**?",
+      ),
+      tip(
+        "«Складати іспит» — **take an exam**, «скласти» — **pass**, «не скласти» — **fail**: I'm taking the AWS exam tomorrow. I hope I pass. ~~I'm passing my exam tomorrow~~ звучить як самовпевнене передбачення.",
+      ),
+    ],
     goals: [
       "вживати правильні прийменники: depend on, responsible for, good at, interested in;",
       "не перекладати прийменники дослівно;",

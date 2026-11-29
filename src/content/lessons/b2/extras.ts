@@ -1,9 +1,15 @@
 import { drills, type LessonExtras } from "../extras";
+import { h, p, tip, warn } from "../kit";
 
 const say = (speaker: string, en: string, uk: string) => ({ speaker, en, uk });
 
 export const b2Extras: Record<string, LessonExtras> = {
   "b2-25": {
+    addTheory: [
+      warn(
+        "Слова, які часто пишуть з помилкою: happy → **happiness** (y → i), explain → **explanation** (без i), pronounce → **pronunciation** (o зникає). Префікс нічого не «з'їдає»: **un** + necessary = **unnecessary**, **mis** + spell = **misspell**, **dis** + satisfied = **dissatisfied** — подвоєння на стику.",
+      ),
+    ],
     dialogue: {
       title: "Code review comment",
       setting: "Олена пише коментар до PR. Одне слово вона бере не тієї частини мови.",
@@ -1134,6 +1140,11 @@ export const b2Extras: Record<string, LessonExtras> = {
     ),
   },
   "b2-13": {
+    addTheory: [
+      warn(
+        "«У мене вкрали телефон» — не ~~I was stolen my phone~~ (це «мене вкрали»). Правильно: **My phone was stolen** (пасив про річ), **Someone stole my phone** або каузатив **I had my phone stolen**.",
+      ),
+    ],
     goals: [
       "казати, що хтось зробив щось для тебе: **We had the code audited.**;",
       "вживати безособовий пасив: **It is said that…**, **He is believed to…**;",
@@ -1943,6 +1954,15 @@ export const b2Extras: Record<string, LessonExtras> = {
     ),
   },
   "b2-23": {
+    addTheory: [
+      h("The + однина та the + прикметник для узагальнень"),
+      p(
+        "Про цілий вид чи винахід можна сказати **the** + однина: **The smartphone** changed how we work (смартфон як винахід). Або множиною без артикля: Smartphones changed… Але не ~~A smartphone changed…~~ — один довільний смартфон нічого не змінив.",
+      ),
+      p(
+        "**The** + прикметник означає групу людей і дієслово в множині: **the rich**, **the elderly**, **the unemployed** — без -s (не ~~the poors~~). Про одну людину так не можна: не ~~a homeless~~, а **a homeless person**.",
+      ),
+    ],
     goals: [
       "вживати артиклі у складних випадках: загальне vs конкретне, the + прикметник;",
       "розрізняти each, every, all, whole;",
