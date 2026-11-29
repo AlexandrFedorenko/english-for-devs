@@ -187,6 +187,12 @@ const MIGRATIONS: string[] = [
     UNIQUE (en_key, uk_key)
   );
   `,
+  `
+  CREATE TABLE app_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  );
+  `,
 ];
 
 export function databasePath(): string {

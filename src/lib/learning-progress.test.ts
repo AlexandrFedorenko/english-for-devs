@@ -76,3 +76,13 @@ describe("skill recommendations and weekly results", () => {
     expect(getWeeklyTask("2026-11-30", "b1").skill).not.toBe(task.skill);
   });
 });
+
+describe("placement start lesson", () => {
+  it("makes the next lesson start from the suggested lesson", async () => {
+    const { getNextLessonId, setSetting } = await import("./progress");
+    setSetting("start_lesson", "b1-01");
+    expect(getNextLessonId(new Map())).toBe("b1-01");
+    setSetting("start_lesson", null);
+    expect(getNextLessonId(new Map())).toBe("a0-00");
+  });
+});

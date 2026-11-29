@@ -21,6 +21,7 @@ import {
   recordAttempt,
   recordMistakeReview,
   saveTestResult,
+  setSetting,
 } from "@/lib/progress";
 import type { Grade } from "@/lib/srs";
 
@@ -205,4 +206,16 @@ export async function submitTest(
     z.array(z.string().max(40)).max(50).parse(weak),
   );
   revalidatePath("/", "layout");
+}
+
+/** Remembers where the placement test suggested starting, then opens that lesson. */
+export async function startFromLesson(lessonId: string | null) {
+  const id = z
+    .string()
+    .regex(/^[a-z0-9]+-\d{2}$/)
+    .nullable()
+    .parse(lessonId);
+  setSetting("start_lesson", id);
+  revalidatePath("/", "layout");
+  redirect(id ? `/lesson/${id}` : "/course");
 }

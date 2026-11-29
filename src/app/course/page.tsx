@@ -27,6 +27,12 @@ export default async function CoursePage() {
         >
           Перевірити читання, аудіювання, письмо й говоріння окремо
         </Link>
+        <Link
+          href="/placement"
+          className="mt-1 block text-sm text-accent underline underline-offset-4"
+        >
+          Тест-розподіл: з якого уроку почати
+        </Link>
       </div>
 
       {levels.map((lv) => {

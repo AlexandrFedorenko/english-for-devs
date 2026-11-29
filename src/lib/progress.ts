@@ -40,9 +40,39 @@ export function getLessonProgress(): Map<string, LessonProgress> {
   return new Map(rows.map((r) => [r.lesson_id, { completedAt: r.completed_at, score: r.score }]));
 }
 
-/** First written lesson that is not completed yet. */
+/* ------------------------------ Settings ------------------------------ */
+
+export function getSetting(key: string): string | undefined {
+  const row = getDb().prepare("SELECT value FROM app_settings WHERE key = ?").get(key) as
+    { value: string } | undefined;
+  return row?.value;
+}
+
+export function setSetting(key: string, value: string | null) {
+  if (value === null) getDb().prepare("DELETE FROM app_settings WHERE key = ?").run(key);
+  else
+    getDb()
+      .prepare(
+        "INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+      )
+      .run(key, value);
+}
+
+/** Where the placement test suggested starting; earlier lessons are skipped, not completed. */
+export function getStartLessonId(): string | undefined {
+  const id = getSetting("start_lesson");
+  return id && lessons.has(id) ? id : undefined;
+}
+
+/**
+ * First written lesson that is not completed yet, counting from the lesson the
+ * placement test suggested (if any); falls back to the very beginning.
+ */
 export function getNextLessonId(done = getLessonProgress()): string | undefined {
-  return courseOrder.find((id) => lessons.has(id) && !done.has(id));
+  const open = (id: string) => lessons.has(id) && !done.has(id);
+  const start = getStartLessonId();
+  const from = start ? courseOrder.indexOf(start) : 0;
+  return courseOrder.slice(from).find(open) ?? courseOrder.find(open);
 }
 
 export function recordAttempt(

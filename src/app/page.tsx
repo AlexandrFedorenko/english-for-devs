@@ -8,6 +8,7 @@ import {
   getLessonProgress,
   getMistakeQueue,
   getNextLessonId,
+  getStartLessonId,
   getPracticeWeek,
   getReviewQueue,
   getStreak,
@@ -47,6 +48,20 @@ export default async function Home() {
           <span className="text-sm text-muted">дн. поспіль</span>
         </div>
       </header>
+
+      {progress.size === 0 && !getStartLessonId() && (
+        <section className="card flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-accent p-5">
+          <div>
+            <h2 className="text-lg font-semibold">Не знаєш, з чого почати?</h2>
+            <p className="text-sm text-muted">
+              Пройди тест-розподіл за 5–15 хвилин, і ми підкажемо, з якого уроку стартувати.
+            </p>
+          </div>
+          <Link href="/placement" className="btn btn-primary">
+            Визначити рівень
+          </Link>
+        </section>
+      )}
 
       <ol className="divide-y divide-line border-y border-line">
         <li className="flex flex-wrap items-center justify-between gap-4 py-5">
