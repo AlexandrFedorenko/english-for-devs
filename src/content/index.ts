@@ -1,3 +1,4 @@
+import { a0_00 } from "./lessons/a0/a0-00";
 import { a0_01 } from "./lessons/a0/a0-01";
 import { a0_02 } from "./lessons/a0/a0-02";
 import { a0_03 } from "./lessons/a0/a0-03";
@@ -38,6 +39,8 @@ import { b2Unit3 } from "./lessons/b2/unit3";
 import { b2Unit3b } from "./lessons/b2/unit3b";
 import { b2Unit4 } from "./lessons/b2/unit4";
 import { b2Unit4b } from "./lessons/b2/unit4b";
+import { a0Extras } from "./lessons/a0/extras";
+import { withExtras, type LessonExtras } from "./lessons/extras";
 import { levels } from "./levels";
 import { phrasePacks } from "./phrases";
 import { reference } from "./reference";
@@ -58,8 +61,8 @@ import type { Card, Lesson, LevelId, LevelTest } from "./types";
 import { wordPacks } from "./words";
 
 /** Register new lessons and tests here; everything else is derived. */
-const lessonList: Lesson[] = [
-  ...[a0_01, a0_02, a0_03, a0_04, a0_05, a0_06, a0_07, a0_08],
+const writtenLessons: Lesson[] = [
+  ...[a0_00, a0_01, a0_02, a0_03, a0_04, a0_05, a0_06, a0_07, a0_08],
   ...[a1_01, a1_02, a1_03, a1_04, a1_05, a1_06],
   ...[a1_07, a1_08, a1_09, a1_10, a1_11, a1_12],
   ...a1Unit3,
@@ -83,6 +86,9 @@ const lessonList: Lesson[] = [
   ...b2Unit4,
   ...b2Unit4b,
 ];
+/** Book-based extras per level (goals, dialogue, rule, summary, self-check, drills). */
+const extras: Record<string, LessonExtras> = { ...a0Extras };
+const lessonList: Lesson[] = writtenLessons.map((lesson) => withExtras(lesson, extras[lesson.id]));
 const testList: LevelTest[] = [a0Test, a1Test, a2Test, b1Test, b2Test];
 
 export { levels, phrasePacks, reference, tenseContrasts, tenses, wordPacks };

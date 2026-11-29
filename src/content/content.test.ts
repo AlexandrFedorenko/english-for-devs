@@ -66,6 +66,27 @@ describe("syllabus", () => {
   });
 });
 
+/** Levels already rewritten in the book-based format; grows stage by stage. */
+const bookFormatLevels = ["a0"];
+const castNames = ["Olena", "Mark", "Priya", "Tom", "Anna", "Dan", "Sara", "Ivan"];
+
+describe.each([...lessons.values()].filter((l) => bookFormatLevels.includes(l.level)))(
+  "book format $id",
+  (lesson) => {
+    it("has goals, a dialogue, a one-sentence rule, a summary and a self-check", () => {
+      expect(lesson.goals?.length).toBeGreaterThanOrEqual(2);
+      expect(lesson.dialogue).toBeDefined();
+      expect(lesson.summary).toBeDefined();
+      expect(lesson.selfCheck?.length).toBeGreaterThanOrEqual(3);
+      expect(lesson.theory.some((b) => b.type === "rule")).toBe(true);
+    });
+
+    it("uses the recurring cast in its dialogue", () => {
+      for (const line of lesson.dialogue?.lines ?? []) expect(castNames).toContain(line.speaker);
+    });
+  },
+);
+
 describe.each([...lessons.values()])("lesson $id", (lesson) => {
   it("matches the schema", () => {
     LessonSchema.parse(lesson);
