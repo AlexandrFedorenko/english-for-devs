@@ -1,7 +1,29 @@
 import { drills, type LessonExtras } from "../extras";
+import { ex, h, table, tip, warn } from "../kit";
 
 export const c1Extras: Record<string, LessonExtras> = {
   "c1-01": {
+    addTheory: [
+      h("Іменник тягне свій прийменник"),
+      table(
+        ["Українською", "Англійською", "Не так"],
+        [
+          ["зростання цін / затримок", "an **increase in** prices", "~~an increase of prices~~"],
+          ["попит на розробників", "**demand for** developers", "~~demand on developers~~"],
+          ["причина збою", "the **reason for** the outage", "~~the reason of the outage~~"],
+          [
+            "вплив на продуктивність",
+            "an **impact / effect on** performance",
+            "~~influence to performance~~",
+          ],
+          ["рішення проблеми", "a **solution to** the problem", "~~a solution of the problem~~"],
+          ["потреба в тестах", "a **need for** tests", "~~a need in tests~~"],
+        ],
+      ),
+      warn(
+        "Український родовий відмінок нанизується без кінця: «покращення якості обслуговування користувачів сервісу». Дослівно вийде ~~the improvement of the quality of the service of the users of the service~~. Розплутай дієсловом: **We want to serve our users better.** Іменний стиль доречний у звіті, а в повідомленні колезі звучить як канцелярит.",
+      ),
+    ],
     summary: {
       points: [
         "Номіналізація: decide → decision, fail → failure, available → availability.",
@@ -51,6 +73,27 @@ export const c1Extras: Record<string, LessonExtras> = {
     ),
   },
   "c1-02": {
+    addTheory: [
+      h("Сила дієслова = сила даних"),
+      table(
+        ["Дані", "Дієслово", "Приклад"],
+        [
+          ["однозначні", "**show**", "The logs **show** that the job failed at 02:14."],
+          ["переконливі, але непрямі", "**indicate**", "The metrics **indicate** a memory leak."],
+          ["часткові", "**suggest**", "The survey **suggests** that users prefer dark mode."],
+          ["майже ніколи в IT", "**prove**", "Тільки для математичного доведення."],
+        ],
+      ),
+      warn(
+        "Шкільні «очевидно, що…», «всім відомо…», «це доводить…» перекладаються як ~~It is obvious that~~, ~~Everybody knows~~, ~~This proves~~ — і читач чує тиск замість доводу. Покажи дані: **The benchmark shows a 30% drop.** Сильні дані заслуговують сильних слів: **The data clearly show…** — не пом'якшуй факт зайвими may.",
+      ),
+      warn(
+        "«На мою думку» — не ~~according to me~~: according to посилається на **іншу** людину чи джерело (**According to the Stack Overflow survey (2024), …**). Свою позицію в тексті пиши **In my view, …** або **I argue that…**, у розмові — **I think…**.",
+      ),
+      tip(
+        "«У статті розглядається…» — не ~~In this article is considered…~~ Підметом сміливо роби сам текст: **This article examines…**, **This report compares…**, **This RFC proposes…**",
+      ),
+    ],
     summary: {
       points: [
         "Факти — прямо, висновки — обережно: suggest, indicate, appear to, may, likely.",
@@ -94,6 +137,39 @@ export const c1Extras: Record<string, LessonExtras> = {
     ),
   },
   "c1-03": {
+    addTheory: [
+      h("Дієслова переказу: відтінок і схема"),
+      table(
+        ["Дієслово", "Що додає", "Схема"],
+        [
+          ["**said / stated**", "нейтрально", "She said (that)…"],
+          ["**pointed out**", "і ти з цим згоден", "He pointed out that the API was deprecated."],
+          ["**claimed**", "можливо, це неправда", "The vendor claimed 99.99% uptime."],
+          [
+            "**admitted / denied**",
+            "визнав неприємне / заперечив",
+            "He admitted breaking the build. / She denied deleting the branch.",
+          ],
+          [
+            "**suggested**",
+            "запропонував",
+            "She **suggested using** a queue. / She **suggested that we use** a queue.",
+          ],
+          [
+            "**refused / agreed**",
+            "відмовився / погодився",
+            "They refused **to pay** for the upgrade.",
+          ],
+          ["**accused … of**", "звинуватив", "He accused me **of breaking** prod."],
+        ],
+      ),
+      warn(
+        "Українське «запропонував мені», «пояснив мені» тягне ~~He suggested me to come~~ і ~~She explained me the rule~~. Правильно: **He suggested that I come** / **He suggested coming**, **She explained the rule to me** — у explain людина йде через **to**.",
+      ),
+      warn(
+        "«Заявив» в українських новинах нейтральне. Англійське **claimed** може додати сумнів, якого не було. Нейтрально — **said, stated, announced**. Бери claim, insist, admit лише тоді, коли маєш на увазі саме їхній відтінок.",
+      ),
+    ],
     summary: {
       points: [
         "Резюме: головне першим → позиції сторін → наступні кроки.",
@@ -137,6 +213,26 @@ export const c1Extras: Record<string, LessonExtras> = {
     ),
   },
   "c1-04": {
+    addTheory: [
+      h("by, to, at: різниця, відмітка, рівень"),
+      ex(
+        ["Latency fell **by** 15%.", "Затримка впала **на** 15% (різниця)."],
+        ["Latency fell **to** 120 ms.", "Затримка впала **до** 120 мс (нова відмітка)."],
+        [
+          "Traffic peaked **at** 1,250 requests per second.",
+          "Трафік досяг піку **на рівні** 1250 запитів/с.",
+        ],
+      ),
+      warn(
+        "«Виросли на 10%» — не ~~rose on 10%~~, а **rose by 10%**. «Виросли до 1200» — **rose to 1,200**, не ~~until 1,200~~: until — про час.",
+      ),
+      warn(
+        "Дробову частину англійською відділяє **крапка**: **12.5%** (twelve point five percent). Кома відділяє тисячі: **1,050** — тисяча п'ятдесят, а не «одна ціла п'ятдесят». Перевіряй це в кожному звіті з цифрами.",
+      ),
+      tip(
+        "«Утричі менше» дослівно дає ~~three times less~~ — у звіті це виправлять. Кажи через частку: **a third as many errors**, «удвічі менше» — **half as many users**, «удвічі більше» — **twice as many**.",
+      ),
+    ],
     summary: {
       points: [
         "Тенденції: rise, fall, peak, level off, fluctuate, double, halve.",
@@ -181,6 +277,17 @@ export const c1Extras: Record<string, LessonExtras> = {
     ),
   },
   "c1-05": {
+    addTheory: [
+      warn(
+        "Українське «, тому» тягне кому перед therefore: ~~Tests are slow, therefore we run them at night.~~ Therefore — прислівник, а не сполучник, і два речення комою не скріплює. Правильно: **…, so we run them at night.** або **Tests are slow. Therefore, we run them at night.** (чи крапка з комою: **slow; therefore, we…**).",
+      ),
+      warn(
+        "«З іншого боку» в українській часто додає ще один плюс: «з одного боку, дешево, з іншого — зручно». Після **on the other hand** читач чекає **заперечення**. Для ще одного плюса: **It's cheap. In addition, it's easy to set up.**",
+      ),
+      tip(
+        "Теза — одне речення з позицією, з якою можна сперечатися, наприкінці вступу. «У цьому есе я розгляну монорепозиторії» — тема без позиції. Позиція: **Monorepos make code reuse easier, but they demand strict tooling.** І замість кальки ~~As for me, I think~~ пиши **In my view, …**",
+      ),
+    ],
     summary: {
       points: [
         "Теза → довід → приклад → Admittedly (контраргумент) → However (відповідь) → On balance.",
@@ -225,6 +332,17 @@ export const c1Extras: Record<string, LessonExtras> = {
     ),
   },
   "c1-06": {
+    addTheory: [
+      warn(
+        "Український рід підказує, на що вказує «він», і it ставлять так само впевнено: ~~The audit covered the new API, and it was successful.~~ Успішний аудит чи API? Коли є два кандидати, повтори іменник: **…, and the audit was successful.**",
+      ),
+      warn(
+        "Канцелярит курсових не перекладають дослівно: «у даній роботі» — не ~~in the given paper~~, а **in this paper**; «вищезазначений» — не ~~the above-mentioned~~, а **this** + іменник; «в рамках даного дослідження» — **in this study**.",
+      ),
+      tip(
+        "Одна річ — одна назва. Термін визначай при першій згадці, скорочення вводь у дужках: **Service Level Objective (SLO)**, далі тільки **SLO**. Шкільна звичка міняти слово на синонім (the survey → the study → the research) змушує читача думати, що це три різні документи.",
+      ),
+    ],
     summary: {
       points: [
         "Тематичне речення на початку кожного абзацу.",
@@ -268,6 +386,23 @@ export const c1Extras: Record<string, LessonExtras> = {
     ),
   },
   "c1-07": {
+    addTheory: [
+      warn(
+        "**wanna** = want to, тому ~~She wanna go~~ — помилка: **She wants to go**. У **gonna** і **gotta** to вже всередині: ~~I'm gonna to call~~, ~~I gotta to go~~ — зайве to. І пам'ятай: gonna, wanna, lol — тільки для мовлення й чату, у листі клієнту пиши повністю.",
+      ),
+      table(
+        ["Фраза", "Що означає насправді"],
+        [
+          ["**I'm good**, thanks. (на «Want some more pizza?»)", "ввічлива відмова: «ні, дякую»"],
+          ["**Tell me about it.**", "«І не кажи!» — згода, а не прохання розповісти"],
+          ["**Sounds good.** / **Works for me.**", "«Згода, підходить»"],
+          ["**I'd love to.**", "«Залюбки» — to в кінці лишається"],
+        ],
+      ),
+      tip(
+        "Українські «е-е» і «ну» видають акцент раніше, ніж граматика. Заміни їх на **um, uh, well**. «Типу» в розмові — **like**, «коротше» — **anyway** або **long story short**.",
+      ),
+    ],
     summary: {
       points: [
         "gonna, wanna, gotta, kinda, dunno, lemme — розуміти всі.",
@@ -303,6 +438,14 @@ export const c1Extras: Record<string, LessonExtras> = {
     ),
   },
   "c1-08": {
+    addTheory: [
+      warn(
+        "Не змішуй варіанти в одному тексті: **colour** і **center**, **organise** і **realized** — кожне слово правильне, а разом текст виглядає недбало. Обери один варіант (у нас — американський) і тримайся його. Перевірку орфографії в редакторі постав на **English (US)**.",
+      ),
+      tip(
+        "«Туалет» в американському офісі — **restroom** (у кафе, офісі) або **bathroom** (удома): **Where's the restroom?** Слово toilet в США означає сам унітаз. Британці спокійно кажуть **toilet**, у розмові — **loo**.",
+      ),
+    ],
     summary: {
       points: [
         "Амер. vs брит.: apartment / flat, vacation / holiday, -ize / -ise, on / at the weekend.",
@@ -348,6 +491,17 @@ export const c1Extras: Record<string, LessonExtras> = {
     ),
   },
   "c1-09": {
+    addTheory: [
+      warn(
+        "Огірок є в обох мовах, але означає різне. **as cool as a cucumber** — «незворушний, коли довкола паніка»: **She was as cool as a cucumber during the outage.** Це не «свіжий як огірочок».",
+      ),
+      warn(
+        "Артиклі — частина ідіоми: **a piece of cake** (з a), **break the ice**, **under the weather** (з the). Друга часта помилка — злиття двох ідіом: ~~It's not my piece of cake~~ замість **It's not my cup of tea** («не моє»). Форму ідіоми не вигадуй — перевір у словнику.",
+      ),
+      tip(
+        "Багато наших ідіом мають англійську пару з іншою картинкою: «коли рак на горі свисне» — **when pigs fly**, «убити двох зайців» — **kill two birds with one stone**, «голодний як вовк» — **I could eat a horse**. Перекладай зміст, а не образ.",
+      ),
+    ],
     summary: {
       points: [
         "Ідіому вчи цілою фразою зі значенням і прикладом.",
@@ -392,6 +546,25 @@ export const c1Extras: Record<string, LessonExtras> = {
     ),
   },
   "c1-10": {
+    addTheory: [
+      warn(
+        "«Комунікабельний» — не ~~communicable~~ (це «заразний»: a communicable disease), а **good at communicating with clients**. «Стресостійкий» — не ~~stress-resistant~~ (звучить як властивість чохла для телефона), а **I stay calm under pressure** — і краще з прикладом.",
+      ),
+      table(
+        ["Слабко", "Сильно: дієслово дії + результат"],
+        [
+          [
+            "Responsible for testing.",
+            "**Automated** 300 regression tests, **cutting** release time by two days.",
+          ],
+          ["Worked with new developers.", "**Mentored** three junior developers."],
+          ["I just helped with the migration.", "**I led** the migration of 40 services."],
+        ],
+      ),
+      tip(
+        "Резюме в США — одна-дві сторінки без фото, віку й сімейного стану. На співбесіді говори **I**, а не we, і розповідай історії з результатом. **just** («I just fixed some bugs») звучить як вибачення — прибери його.",
+      ),
+    ],
     summary: {
       points: [
         "Рядок резюме: сильне дієслово + що + результат у цифрах.",

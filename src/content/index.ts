@@ -42,6 +42,7 @@ import { b2Unit4b } from "./lessons/b2/unit4b";
 import { b2Unit5 } from "./lessons/b2/unit5";
 import { b2Extras } from "./lessons/b2/extras";
 import { c1Extras } from "./lessons/c1/extras";
+import { c2Extras } from "./lessons/c2/extras";
 import { c1Unit1 } from "./lessons/c1/unit1";
 import { c1Unit2 } from "./lessons/c1/unit2";
 import { c2Unit1 } from "./lessons/c2/unit1";
@@ -111,6 +112,7 @@ const extras: Record<string, LessonExtras> = {
   ...b1Extras,
   ...b2Extras,
   ...c1Extras,
+  ...c2Extras,
 };
 const lessonList: Lesson[] = writtenLessons.map((lesson) => withExtras(lesson, extras[lesson.id]));
 const testList: LevelTest[] = [a0Test, a1Test, a2Test, b1Test, b2Test, c1Test, c2Test];
