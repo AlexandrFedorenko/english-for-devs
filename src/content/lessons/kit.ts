@@ -128,7 +128,7 @@ export function tutorPrompt(o: {
   start: string;
 }): string {
   const pace =
-    o.level === "b1" || o.level === "b2"
+    o.level === "b1" || o.level === "b2" || o.level === "c1" || o.level === "c2"
       ? "Speak at a natural but clear pace."
       : "Speak slowly, use short and simple sentences.";
   const rules = [

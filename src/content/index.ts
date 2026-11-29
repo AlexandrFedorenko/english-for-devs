@@ -39,6 +39,8 @@ import { b2Unit3 } from "./lessons/b2/unit3";
 import { b2Unit3b } from "./lessons/b2/unit3b";
 import { b2Unit4 } from "./lessons/b2/unit4";
 import { b2Unit4b } from "./lessons/b2/unit4b";
+import { b2Unit5 } from "./lessons/b2/unit5";
+import { b2Extras } from "./lessons/b2/extras";
 import { a0Extras } from "./lessons/a0/extras";
 import { a1Extras } from "./lessons/a1/extras";
 import { a2Extras } from "./lessons/a2/extras";
@@ -88,9 +90,16 @@ const writtenLessons: Lesson[] = [
   ...b2Unit3b,
   ...b2Unit4,
   ...b2Unit4b,
+  ...b2Unit5,
 ];
 /** Book-based extras per level (goals, dialogue, rule, summary, self-check, drills). */
-const extras: Record<string, LessonExtras> = { ...a0Extras, ...a1Extras, ...a2Extras, ...b1Extras };
+const extras: Record<string, LessonExtras> = {
+  ...a0Extras,
+  ...a1Extras,
+  ...a2Extras,
+  ...b1Extras,
+  ...b2Extras,
+};
 const lessonList: Lesson[] = writtenLessons.map((lesson) => withExtras(lesson, extras[lesson.id]));
 const testList: LevelTest[] = [a0Test, a1Test, a2Test, b1Test, b2Test];
 
