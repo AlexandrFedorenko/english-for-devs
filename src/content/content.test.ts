@@ -67,7 +67,7 @@ describe("syllabus", () => {
 });
 
 /** Levels already rewritten in the book-based format; grows stage by stage. */
-const bookFormatLevels = ["a0", "a1", "a2", "b1", "b2", "c1"];
+const bookFormatLevels = ["a0", "a1", "a2", "b1", "b2", "c1", "c2"];
 const castNames = ["Olena", "Mark", "Priya", "Tom", "Anna", "Dan", "Sara", "Ivan"];
 
 describe.each([...lessons.values()].filter((l) => bookFormatLevels.includes(l.level)))(

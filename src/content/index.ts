@@ -44,6 +44,8 @@ import { b2Extras } from "./lessons/b2/extras";
 import { c1Extras } from "./lessons/c1/extras";
 import { c1Unit1 } from "./lessons/c1/unit1";
 import { c1Unit2 } from "./lessons/c1/unit2";
+import { c2Unit1 } from "./lessons/c2/unit1";
+import { c2Unit2 } from "./lessons/c2/unit2";
 import { a0Extras } from "./lessons/a0/extras";
 import { a1Extras } from "./lessons/a1/extras";
 import { a2Extras } from "./lessons/a2/extras";
@@ -66,6 +68,7 @@ import { a2Test } from "./tests/a2";
 import { b1Test } from "./tests/b1";
 import { b2Test } from "./tests/b2";
 import { c1Test } from "./tests/c1";
+import { c2Test } from "./tests/c2";
 import type { Card, Lesson, LevelId, LevelTest } from "./types";
 import { wordPacks } from "./words";
 
@@ -97,6 +100,8 @@ const writtenLessons: Lesson[] = [
   ...b2Unit5,
   ...c1Unit1,
   ...c1Unit2,
+  ...c2Unit1,
+  ...c2Unit2,
 ];
 /** Book-based extras per level (goals, dialogue, rule, summary, self-check, drills). */
 const extras: Record<string, LessonExtras> = {
@@ -108,7 +113,7 @@ const extras: Record<string, LessonExtras> = {
   ...c1Extras,
 };
 const lessonList: Lesson[] = writtenLessons.map((lesson) => withExtras(lesson, extras[lesson.id]));
-const testList: LevelTest[] = [a0Test, a1Test, a2Test, b1Test, b2Test, c1Test];
+const testList: LevelTest[] = [a0Test, a1Test, a2Test, b1Test, b2Test, c1Test, c2Test];
 
 export { levels, phrasePacks, reference, tenseContrasts, tenses, wordPacks };
 export { speakingCategories, speakingGuide, speakingLevels, speakingModes, speakingTopics };
