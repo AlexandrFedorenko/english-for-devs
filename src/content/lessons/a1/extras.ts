@@ -1,5 +1,5 @@
 import { drills, type LessonExtras } from "../extras";
-import { h, p, tip } from "../kit";
+import { h, p, tip, warn } from "../kit";
 
 const say = (speaker: string, en: string, uk: string) => ({ speaker, en, uk });
 
@@ -332,6 +332,11 @@ export const a1Extras: Record<string, LessonExtras> = {
     ),
   },
   "a1-07": {
+    addTheory: [
+      tip(
+        "Ввічливе прохання — без заперечення: **Could you help me?** Українське «чи не могли б ви» хочеться перекласти як ~~Couldn't you help me?~~, але англійською це звучить як докір: «Невже ви не можете допомогти?»",
+      ),
+    ],
     goals: [
       "сказати, що вмієш чи можеш: **I can fix it.**;",
       "попросити: **Can you help me?**;",
@@ -642,6 +647,12 @@ export const a1Extras: Record<string, LessonExtras> = {
     ),
   },
   "a1-12": {
+    addTheory: [
+      h("Незлічувані — з дієсловом в однині"),
+      p(
+        "Якщо іменник незлічуваний, дієслово після нього в однині, навіть коли українське слово в множині: **The money is** on the card (гроші — на картці). **The news is** good (новини добрі). **Her hair is** long (у неї довге волосся). **The information is** correct.",
+      ),
+    ],
     goals: [
       "питати про кількість: **How much time? How many users?**;",
       "вживати much з незлічуваними, many — зі злічуваними, a lot of — з усіма;",
@@ -845,6 +856,9 @@ export const a1Extras: Record<string, LessonExtras> = {
   },
   "a1-16": {
     addTheory: [
+      tip(
+        "На **Would you like…?** відповідають **Yes, please** або **No, thank you**. ~~Yes, I like~~ — помилка: вас питають, чи налити чаю, а не про ваші смаки.",
+      ),
       h("«Мені потрібно» = I need"),
       p(
         "Як і з like, українське «**мені** потрібно / треба» англійською будується від «я»: **I need** a laptop. **I need to** go. Про іншу людину — з -s: **She needs** more time. Не ~~Me need~~ і не ~~To me is needed~~.",
@@ -906,6 +920,11 @@ export const a1Extras: Record<string, LessonExtras> = {
     ),
   },
   "a1-17": {
+    addTheory: [
+      warn(
+        "На слух **than** і **then** майже однакові, але це різні слова: **than** — «ніж» (faster **than** before), **then** — «потім, тоді» (First test it, **then** deploy). Якщо українською стоїть «ніж» — пиши than.",
+      ),
+    ],
     goals: [
       "порівнювати: **faster, cheaper, more reliable**;",
       "вживати **than**: React is faster than…;",

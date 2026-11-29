@@ -1,4 +1,5 @@
 import { drills, type LessonExtras } from "../extras";
+import { h, p, tip, warn } from "../kit";
 
 const say = (speaker: string, en: string, uk: string) => ({ speaker, en, uk });
 
@@ -379,6 +380,15 @@ export const a2Extras: Record<string, LessonExtras> = {
     ),
   },
   "a2-07": {
+    addTheory: [
+      h("Might чи can: «може» буває різне"),
+      p(
+        "Про те, що **можливо станеться**, — **might / may**: It **might** rain tomorrow. **Can** — уміння, дозвіл або те, що буває загалом: It **can** be cold here in April (тут у квітні буває холодно). Тому «Завтра, може, буде дощ» — не ~~It can rain tomorrow~~, а **It might rain tomorrow**.",
+      ),
+      warn(
+        "Стеж за вимовою: **won't** [woʊnt] — «не буду», **want** [wɑːnt] — «хочу». **I won't go** і **I want to go** кажуть протилежне.",
+      ),
+    ],
     goals: [
       "вирішувати на ходу й обіцяти: **I'll check it.**;",
       "прогнозувати: **It will be ready soon. It might rain.**;",
@@ -1301,6 +1311,11 @@ export const a2Extras: Record<string, LessonExtras> = {
     ),
   },
   "a2-21": {
+    addTheory: [
+      warn(
+        "**Very** не підсилює дієслово напряму: ~~I very like coffee~~. Правильно **I really like coffee** або **I like coffee very much** (very much — у кінці, не між дієсловом і об'єктом: не ~~I like very much coffee~~).",
+      ),
+    ],
     goals: [
       "описувати, як виконується дія: **It works perfectly.**;",
       "утворювати прислівники: slow → slowly, good → well;",
@@ -1503,6 +1518,11 @@ export const a2Extras: Record<string, LessonExtras> = {
     ),
   },
   "a2-24": {
+    addTheory: [
+      tip(
+        "Про майбутнє «через п'ять хвилин» від цього моменту — **in five minutes**: I'll call you **in** ten minutes. **After** ten minutes означає «через десять хвилин після іншої події»: **After** ten minutes, the server restarted.",
+      ),
+    ],
     goals: [
       "описувати рух: **go into the room, through the door**;",
       "пояснювати мету через **to**: I came here **to learn**;",
