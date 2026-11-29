@@ -12,6 +12,17 @@ export const h = (text: string): Block => ({ type: "h", text });
 export const p = (text: string): Block => ({ type: "p", text });
 export const tip = (text: string): Block => ({ type: "tip", text });
 export const warn = (text: string): Block => ({ type: "warn", text });
+/** "Запам'ятай просте правило": the whole rule in one sentence. */
+export const rule = (text: string): Block => ({ type: "rule", text });
+/** "Пастка для україномовних". */
+export const trap = (text: string): Block => ({ type: "trap", text });
+/** American vs British differences; the course itself uses American English. */
+export const variant = (text: string): Block => ({ type: "variant", text });
+/** False friends: [english, what it means, what it does not mean]. */
+export const falseFriends = (...items: [string, string, string][]): Block => ({
+  type: "falseFriend",
+  items: items.map(([en, means, not]) => ({ en, means, not })),
+});
 export const table = (head: string[], rows: string[][]): Block => ({ type: "table", head, rows });
 /** Example pairs: [English, Ukrainian]. */
 export const ex = (...items: [string, string][]): Block => ({
@@ -97,6 +108,8 @@ const LEVEL_LABEL: Record<Lesson["level"], string> = {
   a2: "A2",
   b1: "B1",
   b2: "B2",
+  c1: "C1",
+  c2: "C2",
 };
 
 /**

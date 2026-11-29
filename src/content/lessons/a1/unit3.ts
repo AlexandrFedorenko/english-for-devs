@@ -18,6 +18,8 @@ import {
   tutorPrompt,
   warn,
   write,
+  rule,
+  trap,
 } from "../kit";
 
 const c13 = cardsFor("a1-13");
@@ -26,6 +28,12 @@ const a1_13: Lesson = {
   level: "a1",
   title: "I'm working on a bug",
   goal: "Можу сказати, що роблю саме зараз і над чим працюю цими днями.",
+  goals: [
+    "будувати Present Continuous: **I'm working**, **she's testing**, **they're waiting**;",
+    "правильно писати форму на -ing: write → writing, run → running;",
+    "розрізняти «взагалі» (Present Simple) і «зараз, цими днями» (Present Continuous);",
+    "розповісти на стендапі, над чим працюєш.",
+  ],
   minutes: 25,
   grammar: "Present Continuous: ствердження, правопис -ing",
   vocabulary: "Стендап: поточні задачі",
@@ -46,6 +54,9 @@ const a1_13: Lesson = {
     warn(
       "Потрібні **обидві** частини. Без to be: ~~I working~~. Без -ing: ~~I'm work~~. Правильно лише I**'m** work**ing**.",
     ),
+    rule(
+      "Present Continuous = **am / is / are + дієслово з -ing**. Він про дію в процесі: саме зараз або тимчасово, цими днями.",
+    ),
     h("Коли вживати"),
     ex(
       ["I'm sharing my screen.", "Я показую екран. (цієї миті)"],
@@ -57,6 +68,9 @@ const a1_13: Lesson = {
     ),
     p(
       "Друге значення важливе для роботи: дія не обов'язково відбувається цієї секунди. «I'm reading a book about TypeScript» можна сказати й за обідом — це процес, який триває в ці дні.",
+    ),
+    trap(
+      "Українське «я працюю» — і «взагалі», і «зараз». Тому на запитання **What are you doing?** хочеться відповісти ~~I fix a bug~~. Але йдеться про цю хвилину, тож треба **I'm fixing a bug**. І саме запитання — What **are** you **doing**?, а не ~~What do you do?~~: так питають про професію.",
     ),
     h("Правопис -ing"),
     p(
@@ -344,6 +358,72 @@ const a1_13: Lesson = {
       { en: "It's almost done.", uk: "Майже готово." },
     ],
   },
+  dialogue: {
+    title: "Quick sync",
+    setting:
+      "Тімлід Марк пише Олені в дзвінку перед стендапом і питає, чим вона зайнята. Одну фразу Олена будує за українською звичкою. Послухай, яку.",
+    lines: [
+      { speaker: "Mark", en: "Hi Olena! What are you doing?", uk: "Привіт, Олено! Чим займаєшся?" },
+      { speaker: "Olena", en: "Hi! I fix the login bug.", uk: "Привіт! Я лагоджу баг із логіном." },
+      {
+        speaker: "Mark",
+        en: "Oh, you're fixing it now? Great. Is it hard?",
+        uk: "О, ти зараз його лагодиш? Чудово. Складно?",
+      },
+      {
+        speaker: "Olena",
+        en: "A little. I'm testing it on Safari at the moment.",
+        uk: "Трохи. Зараз тестую в Safari.",
+      },
+      {
+        speaker: "Mark",
+        en: "Do you usually test on Safari?",
+        uk: "Ти зазвичай тестуєш у Safari?",
+      },
+      {
+        speaker: "Olena",
+        en: "No, I usually use Chrome, but the bug only happens on Safari.",
+        uk: "Ні, зазвичай у Chrome, але баг є лише в Safari.",
+      },
+      {
+        speaker: "Mark",
+        en: "Got it. Tell me when it's done.",
+        uk: "Зрозумів. Скажи, коли буде готово.",
+      },
+    ],
+    snag: "Олена сказала ~~I fix the login bug~~ — через Present Simple, ніби вона лагодить цей баг «взагалі», щодня. Але йдеться про те, що відбувається зараз, тож треба **I'm fixing the login bug**. Марк перепитав уже правильною формою: **you're fixing it**. Порівняй далі: **I usually use Chrome** (звичка, Present Simple), але **I'm testing it on Safari at the moment** (зараз, Present Continuous).",
+  },
+  summary: {
+    points: [
+      "Present Continuous = **am / is / are + -ing**: I'm working, she's testing.",
+      "Потрібні обидві частини: не ~~I working~~ і не ~~I'm work~~.",
+      "Правопис: write → writing, run → running, fix → fixing.",
+      "Зараз або цими днями → Continuous (now, at the moment, this week); звичка → Simple (usually, every day).",
+      "На **What are you doing?** відповідай **I'm …-ing**.",
+    ],
+    bridge:
+      "Спробуй на собі: скажи, що робиш щодня (**I usually …**), і що робиш саме зараз (**I'm … now**). У наступному уроці — заперечення й запитання в Present Continuous: **Are you sharing your screen?**",
+  },
+  selfCheck: [
+    {
+      q: "З яких двох частин складається Present Continuous?",
+      a: "Форма to be (am / is / are) + дієслово з -ing: **I'm working**.",
+    },
+    {
+      q: "Чому run → running, а не runing?",
+      a: "Короткий наголошений склад на одну приголосну: приголосна подвоюється, щоб голосний лишився коротким.",
+    },
+    {
+      q: "Чим **She works here** відрізняється від **She's working here**?",
+      a: "Works — вона тут працює взагалі, це її місце роботи. Is working — працює тут зараз або тимчасово.",
+    },
+    { q: "Як відповісти на What are you doing? «Я лагоджу баг»?", a: "**I'm fixing a bug.**" },
+    {
+      q: "Що означає запитання What do you do?",
+      a: "Ким ти працюєш (про професію). Про цю хвилину питають **What are you doing?**",
+    },
+  ],
+
   listening: [
     bc(
       "listening/a2/morning-briefing",

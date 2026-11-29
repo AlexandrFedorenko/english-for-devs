@@ -23,3 +23,23 @@ export const partnerVoice: Record<VoiceId, VoiceId> = {
 export function isVoiceId(value: unknown): value is VoiceId {
   return voices.some((voice) => voice.id === value);
 }
+
+/** Recurring characters of the course dialogues and their voice gender. */
+const cast: Record<string, "f" | "m"> = {
+  Olena: "f",
+  Mark: "m",
+  Priya: "f",
+  Tom: "m",
+  Anna: "f",
+  Dan: "m",
+  Sara: "f",
+  Ivan: "m",
+};
+
+/** The voice for a dialogue speaker: chosen voice or its partner, by gender when known. */
+export function voiceForSpeaker(chosen: VoiceId, speaker: string, index: number): VoiceId {
+  const gender = cast[speaker];
+  const chosenGender = chosen[1];
+  if (gender) return gender === chosenGender ? chosen : partnerVoice[chosen];
+  return index % 2 === 0 ? chosen : partnerVoice[chosen];
+}

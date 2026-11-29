@@ -1,6 +1,7 @@
 # Help English
 
-A personal, local-first English course for Ukrainian speakers (A0 → B2) with an IT bias.
+A personal, local-first English course for Ukrainian speakers (A0 → C2) with an IT bias.
+Runs as a desktop app on macOS and Windows 10/11, or as a web app.
 One place for the daily 20–30 minutes: a rule, exercises with instant checking, flashcards
 with spaced repetition, reading, a ready-made speaking prompt and listening links.
 
@@ -8,22 +9,31 @@ The interface and all explanations are in Ukrainian.
 
 ## What is inside
 
-| Area                    | What it does                                                                                                                                                                                                                                                 |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Lessons**             | Five steps: rule → exercises → words → reading → speaking & listening                                                                                                                                                                                        |
-| **Exercises**           | Multiple choice, gap fill, sentence building, translation, dictation, free writing                                                                                                                                                                           |
-| **Checking**            | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes                                                                                    |
-| **AI tutor (optional)** | OpenRouter reviews free writing and explains a mistake in more detail                                                                                                                                                                                        |
-| **Flashcards**          | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day)                                                                                                                                                                |
-| **Word packs**          | Thematic vocabulary on top of lesson words (680 words in 34 packs: 200 for A1, 140 for A2, 160 for B1 and 180 for B2, including three AI packs — basics, agents and RAG, quality and release); a pack can be added to the flashcard deck                     |
-| **Phrasebook**          | 119 ready-made phrases in 11 packs by situation (stand-up, calls, code review, small talk, explaining AI to non-technical people, discussing agents and evals in the team); a pack can be added to the flashcard deck                                        |
-| **Speaking practice**   | 84 stand-alone role-play scenarios for ChatGPT voice mode (A1–B2: work, interviews, clients, travel, small talk, plus 16 on AI systems and agents) with useful phrases and a copy-ready prompt, plus six universal practice formats and a short how-to guide |
-| **Tenses**              | One card per tense: forms, uses, markers, typical mistakes, contrast with Ukrainian, a short drill; plus "which of the two" tables                                                                                                                           |
-| **Reference**           | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions                                                                                                                                                                        |
-| **Level tests**         | A final test per level with a pass mark and a list of lessons to repeat                                                                                                                                                                                      |
+| Area                  | What it does                                                                                                                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Lessons**           | Five steps: rule → exercises → words → reading → speaking & listening                                                                                                                                                                                        |
+| **Exercises**         | Multiple choice, gap fill, sentence building, translation, dictation, free writing                                                                                                                                                                           |
+| **Checking**          | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes                                                                                    |
+| **Flashcards**        | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day)                                                                                                                                                                |
+| **Word packs**        | Thematic vocabulary on top of lesson words (680 words in 34 packs: 200 for A1, 140 for A2, 160 for B1 and 180 for B2, including three AI packs — basics, agents and RAG, quality and release); a pack can be added to the flashcard deck                     |
+| **Phrasebook**        | 119 ready-made phrases in 11 packs by situation (stand-up, calls, code review, small talk, explaining AI to non-technical people, discussing agents and evals in the team); a pack can be added to the flashcard deck                                        |
+| **Speaking practice** | 84 stand-alone role-play scenarios for ChatGPT voice mode (A1–B2: work, interviews, clients, travel, small talk, plus 16 on AI systems and agents) with useful phrases and a copy-ready prompt, plus six universal practice formats and a short how-to guide |
+| **Tenses**            | One card per tense: forms, uses, markers, typical mistakes, contrast with Ukrainian, a short drill; plus "which of the two" tables                                                                                                                           |
+| **Reference**         | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions                                                                                                                                                                        |
+| **Level tests**       | A final test per level with a pass mark and a list of lessons to repeat                                                                                                                                                                                      |
 
-Course map: 109 lessons across A0, A1, A2, B1 and B2 (`src/content/levels.ts`).
-All 109 lessons are written, and each level ends with a final test: A0 (8 lessons), A1 (24), A2 (26), B1 (27), B2 (24).
+Course map: 133 lessons across A0–C2 (`src/content/levels.ts`). 109 lessons of A0–B2 are written,
+and each of those levels ends with a final test. C1 (12 lessons), C2 (9) and three new A0/B2
+lessons are planned; see [docs/curriculum-plan.md](docs/curriculum-plan.md) for the plan based on
+four reference books and the new lesson format (goals, opening dialogue, rule in one sentence,
+traps, summary, self-check).
+
+**Voice.** English is read aloud by an offline neural voice (Kokoro-82M on ONNX Runtime) with six
+American and British voices to choose from in **Налаштування**; dialogues use two voices.
+Clips are cached on disk. Without the model the app falls back to the best system voice.
+
+**Writing feedback** compares your text with a sample and gives a ready-to-paste request for a
+detailed ChatGPT review; every lesson also has a ChatGPT conversation prompt.
 
 **Today** combines recall, the next course lesson, and one suggested practice. The suggestion
 uses the least practiced skill over the last seven days. **Practice** works across A0–B2 and
@@ -50,23 +60,40 @@ or recall cue resets it.
 
 ## Run
 
-Requires Node 22+.
+Requires Node 22.13+ (the app uses the SQLite built into Node). After cloning, download the
+voice model once (about 90 MB; optional, the app works without it):
 
-### macOS desktop app
+```bash
+npm install
+npm run voice:fetch
+```
 
-`npm run desktop:build` creates an app in `build/desktop/Help English-darwin-<arch>/Help English.app`
-for the Mac that built it. The app starts its included Next.js runtime automatically and stops
-it when the app quits. Node is required to build the bundle.
+### Desktop app (macOS and Windows)
 
-Open `Help English.app` from Finder or move it to Applications. On first launch, it opens the course
-with a fresh local profile. Progress is stored in SQLite in the app's Application Support folder.
-Each macOS user has their own database, theme and unfinished lesson drafts.
+| Command                     | Result in `build/desktop/`                                    |
+| --------------------------- | ------------------------------------------------------------- |
+| `npm run desktop:build`     | macOS app for this Mac + `Help-English-macOS-<arch>.zip`      |
+| `npm run desktop:build:win` | Windows 10/11 x64 app folder + `Help-English-Windows-x64.zip` |
+| `npm run desktop:build:all` | both                                                          |
+
+Both are built from a Mac: the server runs on Electron's own Node, and the only native module
+(ONNX Runtime for the voice) ships prebuilt binaries for each platform.
+
+- **macOS:** unzip and move `Help English.app` to Applications. The app is signed ad hoc, so on
+  another Mac open it the first time with right-click → Open.
+- **Windows:** unzip anywhere (for example `Documents`), open the folder and run
+  `Help English.exe`; pin it to the taskbar. The app is not signed, so SmartScreen may ask once:
+  More info → Run anyway.
+
+Closing the window quits the app completely. Progress is saved after every action in the
+per-user data folder (`~/Library/Application Support/Help English` or
+`%APPDATA%\Help English`): the SQLite database, a daily automatic copy (last 14 kept in
+`backups/`), the voice cache, window size and a log file. **Файл → Зберегти резервну копію** and
+**Файл → Відновити з копії** move progress between computers.
 
 ### Web app
 
 ```bash
-npm install
-cp .env.example .env   # optional: add an OpenRouter key for AI review
 npm run dev            # http://localhost:3000
 ```
 
@@ -80,12 +107,14 @@ Progress is stored in one SQLite file, `data/app.db` (git-ignored). Copy it to b
 
 ## Scripts
 
-| Command                           | Purpose                           |
-| --------------------------------- | --------------------------------- |
-| `npm run dev` / `build` / `start` | Next.js                           |
-| `npm run check`                   | lint + typecheck + tests          |
-| `npm run test`                    | unit tests and content validation |
-| `npm run format`                  | Prettier                          |
+| Command                            | Purpose                           |
+| ---------------------------------- | --------------------------------- |
+| `npm run dev` / `build` / `start`  | Next.js                           |
+| `npm run check`                    | lint + typecheck + tests          |
+| `npm run test`                     | unit tests and content validation |
+| `npm run format`                   | Prettier                          |
+| `npm run voice:fetch`              | download the neural voice model   |
+| `npm run desktop:build[:win/:all]` | desktop apps                      |
 
 ## Architecture
 
@@ -93,7 +122,7 @@ Progress is stored in one SQLite file, `data/app.db` (git-ignored). Copy it to b
 src/
   content/            learning material as typed data (versioned in git)
     types.ts          Zod schemas: Lesson, Exercise, Card, LevelTest…
-    levels.ts         full course map A0–B2
+    levels.ts         full course map A0–C2
     lessons/<level>/  one file per lesson
     tests/            final test per level
     tenses.ts         tense guide and contrasts
@@ -107,8 +136,11 @@ src/
     srs.ts            FSRS scheduling wrapper
     db.ts             SQLite connection + migrations
     progress.ts       all reads/writes of personal progress
-    ai.ts             OpenRouter client (optional)
-  app/                routes and server actions
+    tts/              offline neural voice: phonemes, ONNX inference, disk cache
+  app/                routes, server actions, /api/speech
+desktop/              Electron shell (main.mjs) and packaging (build.mjs)
+scripts/              voice model download
+docs/                 curriculum plan
   components/         lesson player, exercise views, card review, test runner
 ```
 
@@ -119,8 +151,8 @@ Design decisions:
   accepts its own answers and rejects its own listed mistakes.
 - **Progress is data.** Only personal state lives in SQLite; the two never mix, so content can be
   updated with `git pull` without touching progress.
-- **Rules first, AI second.** Everything with a known answer is checked locally and instantly.
-  The model is used only where rules cannot judge (free writing) and is never required.
+- **Local and deterministic.** Everything with a known answer is checked locally and instantly.
+  Free writing is compared with a sample; a detailed review is one copy-paste away in ChatGPT.
 
 ## Adding a lesson
 
@@ -139,9 +171,8 @@ The **Як вчитися** page links nine techniques to exercises and sources,
 [spaced practice](https://doi.org/10.1111/lang.12479), and the
 [CEFR self-assessment grid](https://europass.europa.eu/en/common-european-framework-reference-language-skills).
 The dashboard counts days practiced by skill. Use a fresh task without a sample to check what
-you can do independently. In-app listening uses browser speech synthesis and links to recordings
-for additional practice. Written drafts stay on the page during practice. The optional AI review
-uses the existing writing submission flow.
+you can do independently. In-app listening uses the offline neural voice and links to recordings
+for additional practice. Written drafts stay on the page during practice.
 
 The syllabus was cross-checked against the contents of English File 4th edition
 (Elementary to Intermediate), the CEFR grammar lists at test-english.com and the

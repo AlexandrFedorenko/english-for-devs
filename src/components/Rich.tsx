@@ -54,6 +54,45 @@ export function Blocks({
                 <Rich text={b.text} />
               </div>
             );
+          case "rule":
+            return (
+              <div key={i} className="rounded-lg border border-accent px-4 py-3">
+                <div className="eyebrow mb-1 text-accent">Запам&apos;ятай просте правило</div>
+                <p className="text-lg font-medium">
+                  <Rich text={b.text} />
+                </p>
+              </div>
+            );
+          case "trap":
+            return (
+              <div key={i} className="rounded-lg border-l-4 border-bad bg-bad-soft px-4 py-3">
+                <div className="eyebrow mb-1 text-ink">Пастка для україномовних</div>
+                <Rich text={b.text} />
+              </div>
+            );
+          case "variant":
+            return (
+              <div key={i} className="rounded-lg border-l-4 border-line bg-surface px-4 py-3">
+                <div className="eyebrow mb-1 text-ink">Американська й британська</div>
+                <Rich text={b.text} />
+              </div>
+            );
+          case "falseFriend":
+            return (
+              <div key={i} className="rounded-lg border-l-4 border-warn bg-warn-soft px-4 py-3">
+                <div className="eyebrow mb-2 text-ink">Хибні друзі перекладача</div>
+                <ul className="space-y-1">
+                  {b.items.map((item) => (
+                    <li key={item.en}>
+                      <strong lang="en" className="en">
+                        {item.en}
+                      </strong>{" "}
+                      — {item.means}, а не «{item.not}»
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
           case "examples":
             return (
               <ul key={i} className="space-y-2 border-l-2 border-line pl-4">

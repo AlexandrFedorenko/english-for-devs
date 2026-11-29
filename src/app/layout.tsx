@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Help English",
-  description: "Особистий курс англійської A0–B2 з ухилом в ІТ",
+  description: "Особистий курс англійської A0–C2 з ухилом в ІТ",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

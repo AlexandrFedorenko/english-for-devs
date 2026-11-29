@@ -261,6 +261,124 @@ export const assessments: Record<LevelId, Assessment> = {
       ],
     },
   },
+  c1: {
+    listening: {
+      text: "To be fair, the outage wasn’t caused by the deploy itself. What tipped us over was a retry storm: every client backed off at the same interval, so the load came in waves. We’ve since added jitter, and while I wouldn’t call the problem solved, the peaks are now a fraction of what they were.",
+      questions: [
+        question(
+          "Що стало безпосередньою причиною збою?",
+          ["Сам деплой", "Одночасні повторні запити клієнтів", "Нестача серверів"],
+          1,
+        ),
+        question(
+          "Як спікер оцінює ситуацію зараз?",
+          [
+            "Проблему повністю розв'язано",
+            "Стало значно краще, але це ще не остаточне рішення",
+            "Нічого не змінилося",
+          ],
+          1,
+        ),
+      ],
+    },
+    reading: {
+      text: "Although the pilot reported a 30% reduction in onboarding time, the figure should be treated with caution. Participants were volunteers who were arguably more motivated than average, and the comparison group used an older version of the documentation. A controlled rollout to two randomly selected teams would allow a far more reliable estimate.",
+      questions: [
+        question(
+          "Чому авторові бракує довіри до результату?",
+          [
+            "Цифру взяли з іншого дослідження",
+            "Учасники й умови порівняння не були репрезентативними",
+            "Пілот тривав надто довго",
+          ],
+          1,
+        ),
+        question(
+          "Що автор пропонує?",
+          [
+            "Скасувати новий онбординг",
+            "Опублікувати результат як є",
+            "Контрольований запуск у випадково обраних командах",
+          ],
+          2,
+        ),
+      ],
+    },
+    writing: {
+      prompt:
+        "Напиши резюме (120–150 слів) суперечки в команді: одні хочуть переписати сервіс, інші — поступово рефакторити.",
+      checks: [
+        "Нейтрально перекажи обидві позиції своїми словами.",
+        "Закінчи обережною рекомендацією з умовою.",
+        "Абзаци зв'язані: тематичні речення й посилання назад.",
+      ],
+    },
+    speaking: {
+      prompt:
+        "За дві хвилини переконай скептичного колегу, що команді потрібні code review з двома погодженнями.",
+      checks: [
+        "Теза, два доводи з прикладами, відповідь на заперечення.",
+        "Природні розмовні зв'язки й пом'якшення, без зачитаного тексту.",
+      ],
+    },
+  },
+  c2: {
+    listening: {
+      text: "Oh, it’s a brilliant plan — provided nobody needs to sleep for the next three weeks. Look, I’m not saying we shouldn’t ship it. I’m saying that if we promise the client everything by the twelfth, we’ll be spending January apologising for what we cut. Let’s promise less and actually deliver it.",
+      questions: [
+        question(
+          "Як спікер насправді оцінює план?",
+          ["Щиро захоплюється ним", "Вважає його нереалістичним", "Байдужий до нього"],
+          1,
+        ),
+        question(
+          "Що він пропонує?",
+          ["Скасувати реліз", "Обіцяти менше й виконати обіцяне", "Найняти більше людей"],
+          1,
+        ),
+      ],
+    },
+    reading: {
+      text: "The Licensee shall not, save as expressly permitted herein, sublicense the Software. Notwithstanding the foregoing, the Licensee may make the Software available to its affiliates, provided that such affiliates are bound by obligations no less protective than those set out in this Agreement.",
+      questions: [
+        question(
+          "Чи може ліцензіат передати програму афілійованим компаніям?",
+          [
+            "Ні, ніколи",
+            "Так, якщо вони дотримуються не менш суворих умов",
+            "Так, без жодних умов",
+          ],
+          1,
+        ),
+        question(
+          "Що означає save as expressly permitted herein?",
+          [
+            "За винятком того, що прямо дозволено в цьому договорі",
+            "Після збереження копії договору",
+            "Лише з письмового дозволу суду",
+          ],
+          0,
+        ),
+      ],
+    },
+    writing: {
+      prompt:
+        "Перепиши технічне пояснення збою (дано тобою самим) у три версії: для команди, клієнта й ради директорів, по 60–80 слів.",
+      checks: [
+        "Той самий зміст, різні регістр і рівень деталей.",
+        "Точний вибір слів без повторів і канцеляризмів.",
+        "Кожна версія закінчується чітким наступним кроком.",
+      ],
+    },
+    speaking: {
+      prompt:
+        "Проведи двохвилинний виступ на командному заході: подякуй команді за складний реліз із легким гумором.",
+      checks: [
+        "Структура: зачіпка, головна думка, сильний кінець.",
+        "Доречний гумор або іронія, природний темп і паузи.",
+      ],
+    },
+  },
 };
 
 export function recommendedLevel(level: LevelId, rating: TaskRating): LevelId {

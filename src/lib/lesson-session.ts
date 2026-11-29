@@ -1,11 +1,13 @@
 import { z } from "zod";
 
+/** New steps go at the end so saved sessions keep pointing at the same step. */
 export const lessonSteps = [
-  "Правило",
+  "Вступ і правило",
   "Вправи",
   "Слова",
   "Читання й вимова",
   "Слухання й розмова",
+  "Підсумок",
 ] as const;
 
 const LessonSessionSchema = z.object({

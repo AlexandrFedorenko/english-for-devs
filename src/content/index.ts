@@ -128,8 +128,8 @@ export function getLesson(id: string): Lesson | undefined {
 }
 
 export function nextLessonId(id: string): string | undefined {
-  const next = courseOrder[courseOrder.indexOf(id) + 1];
-  return next && lessons.has(next) ? next : undefined;
+  // Planned lessons that are not written yet are skipped.
+  return courseOrder.slice(courseOrder.indexOf(id) + 1).find((next) => lessons.has(next));
 }
 
 const FUNCTION_WORDS =

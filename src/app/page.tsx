@@ -79,7 +79,7 @@ export default async function Home() {
         <li className="flex flex-wrap items-center justify-between gap-4 py-5">
           <div className="max-w-xl">
             <p className="eyebrow">
-              {next ? `Урок ${next.id.toUpperCase()} · ${next.minutes} хв` : "Курс A0–B2"}
+              {next ? `Урок ${next.id.toUpperCase()} · ${next.minutes} хв` : "Курс A0–C2"}
             </p>
             {next ? (
               <>

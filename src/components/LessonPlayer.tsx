@@ -12,6 +12,7 @@ import {
 } from "@/lib/lesson-session";
 import { CopyButton } from "./CopyButton";
 import { ExerciseView, type Outcome } from "./ExerciseView";
+import { DialogueView, Goals, LessonSummary } from "./LessonExtras";
 import { ReadAloud } from "./ReadAloud";
 import { Blocks } from "./Rich";
 import { SpeakButton } from "./Speak";
@@ -131,6 +132,8 @@ function ResumableLesson({ lesson, lexicon, nextLessonId, alreadyDone }: Props) 
 
       {step === 0 && (
         <section className="space-y-6">
+          <Goals lesson={lesson} />
+          {lesson.dialogue && <DialogueView dialogue={lesson.dialogue} />}
           <Blocks blocks={lesson.theory} audioExamples />
         </section>
       )}
@@ -150,8 +153,9 @@ function ResumableLesson({ lesson, lexicon, nextLessonId, alreadyDone }: Props) 
         <Reading lesson={lesson} lexicon={lex} active={step === 3} />
       </section>
       {step === 4 && <Practice lesson={lesson} />}
+      {step === 5 && <LessonSummary lesson={lesson} />}
 
-      {step === 4 && score === null && (
+      {step === lessonSteps.length - 1 && score === null && (
         <p className="text-sm text-muted">
           Виконай усі вправи кроку «Вправи», щоб отримати оцінку з першої спроби.
         </p>

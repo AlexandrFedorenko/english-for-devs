@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** CEFR-aligned level ids. A0 is a short "starter" level before A1. */
-export const levelIds = ["a0", "a1", "a2", "b1", "b2"] as const;
+export const levelIds = ["a0", "a1", "a2", "b1", "b2", "c1", "c2"] as const;
 export const LevelId = z.enum(levelIds);
 export type LevelId = z.infer<typeof LevelId>;
 
@@ -174,6 +174,17 @@ export const BlockSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("p"), text: z.string() }),
   z.object({ type: z.literal("tip"), text: z.string() }),
   z.object({ type: z.literal("warn"), text: z.string() }),
+  /** The whole rule in one sentence ("Запам'ятай просте правило"). */
+  z.object({ type: z.literal("rule"), text: z.string() }),
+  /** Where a Ukrainian habit leads to the wrong English form. */
+  z.object({ type: z.literal("trap"), text: z.string() }),
+  /** A word that looks like a Ukrainian one but means something else. */
+  z.object({
+    type: z.literal("falseFriend"),
+    items: z.array(z.object({ en: z.string(), means: z.string(), not: z.string() })).min(1),
+  }),
+  /** American vs British spelling, words or pronunciation. The course uses American English. */
+  z.object({ type: z.literal("variant"), text: z.string() }),
   z.object({ type: z.literal("examples"), items: z.array(Example).min(1) }),
   z.object({
     type: z.literal("table"),
@@ -185,12 +196,27 @@ export type Block = z.infer<typeof BlockSchema>;
 
 /* ------------------------------- Lesson ------------------------------- */
 
+/** Opening scene: a short dialogue where a learner makes a typical mistake. */
+export const DialogueSchema = z.object({
+  title: z.string().min(1),
+  /** One or two sentences in Ukrainian: who talks and what to listen for. */
+  setting: z.string().min(1),
+  lines: z
+    .array(z.object({ speaker: z.string().min(1), en: z.string().min(1), uk: z.string().min(1) }))
+    .min(4),
+  /** "Де заминка?": which line has the mistake and why. */
+  snag: z.string().min(1),
+});
+export type Dialogue = z.infer<typeof DialogueSchema>;
+
 export const LessonSchema = z.object({
   id: z.string().regex(/^[a-z0-9]+-\d{2}$/),
   level: LevelId,
   title: z.string(),
   /** What the learner can do after the lesson ("can-do" statement). */
   goal: z.string(),
+  /** "Після уроку ти зможеш…": a checklist shown first and revisited at the end. */
+  goals: z.array(z.string().min(1)).min(2).max(6).optional(),
   minutes: z.number().int().min(10).max(40),
   grammar: z.string(),
   vocabulary: z.string(),
@@ -217,6 +243,17 @@ export const LessonSchema = z.object({
     prompt: z.string().trim().min(1),
     phrases: z.array(Example).min(3),
   }),
+  /** "Коротко про головне" and a bridge to the next lesson. */
+  summary: z
+    .object({ points: z.array(z.string().min(1)).min(3), bridge: z.string().min(1).optional() })
+    .optional(),
+  /** "Перевір себе": questions answered aloud, without looking at the rule. */
+  selfCheck: z
+    .array(z.object({ q: z.string().min(1), a: z.string().min(1) }))
+    .min(3)
+    .max(6)
+    .optional(),
+  dialogue: DialogueSchema.optional(),
   listening: z
     .array(
       z.object({
