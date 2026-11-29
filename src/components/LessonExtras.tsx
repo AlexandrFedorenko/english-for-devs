@@ -171,7 +171,7 @@ export function DialogueView({ dialogue }: { dialogue: Dialogue }) {
               {line.speaker}
             </span>
             <span>
-              <span lang="en" className="en block text-lg">
+              <span lang="en" data-uk={line.uk} className="en block text-lg">
                 {line.en}
               </span>
               {translation && <span className="block text-sm text-muted">{line.uk}</span>}

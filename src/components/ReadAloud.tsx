@@ -107,7 +107,8 @@ export function ReadAloud({ text, title }: { text: string; title: string }) {
         </label>
       </div>
       <p className="text-sm text-muted">
-        Натисни на речення, щоб почути його окремо, і повтори вголос.
+        Натисни на речення, щоб почути його окремо, і повтори вголос. Виділи незнайоме слово, щоб
+        додати його в картки.
       </p>
       <div aria-live="polite">
         {unavailable && <p className="text-sm text-warn">{speechUnavailable}</p>}
@@ -132,10 +133,12 @@ export function ReadAloud({ text, title }: { text: string; title: string }) {
                   type="button"
                   aria-current={playing === index ? "true" : undefined}
                   onClick={() => {
+                    // Selecting a word to save it should not start the audio.
+                    if (!window.getSelection()?.isCollapsed) return;
                     setPractice(index);
                     play(index, index);
                   }}
-                  className={`inline min-h-11 cursor-pointer rounded-sm px-1 text-start hover:bg-accent-soft ${
+                  className={`inline min-h-11 cursor-pointer rounded-sm select-text px-1 text-start hover:bg-accent-soft ${
                     playing === index
                       ? "bg-accent-soft text-accent underline underline-offset-4"
                       : "text-ink"

@@ -51,7 +51,7 @@ export default async function PersonalCardsPage({ searchParams }: PageProps<"/ca
         <h1 className="text-3xl font-semibold">Мої картки</h1>
         <p className="text-muted">
           Зберігай слова й фрази з роботи, читання чи розмов. Вони потрапляють до спільної черги
-          FSRS.
+          FSRS. В уроці можна просто виділити слово в тексті або натиснути «+» біля прикладу.
         </p>
         <div className="flex flex-wrap gap-2">
           <Link href="/cards/personal?new=1" className="btn btn-primary">

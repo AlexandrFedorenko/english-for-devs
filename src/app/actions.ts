@@ -233,3 +233,30 @@ export async function acceptOwnAnswer(lessonId: string, exerciseId: string, answ
     revalidatePath("/");
   });
 }
+
+/** One-click save from a lesson: a phrase with its translation, optionally the sentence it came from. */
+export async function quickSaveCard(input: {
+  en: string;
+  uk: string;
+  example?: string;
+  exampleUk?: string;
+}): Promise<"saved" | "duplicate" | string> {
+  const fields = PersonalCardFields.safeParse({
+    en: input.en,
+    uk: input.uk,
+    example: input.example ?? "",
+    exampleUk: input.example ? (input.exampleUk ?? "") : "",
+    note: "",
+  });
+  if (!fields.success) {
+    return (
+      fields.error.issues.find((issue) => issue.code === "custom")?.message ??
+      "Вкажи слово англійською та переклад."
+    );
+  }
+  const result = await guard(async () => savePersonalCard(fields.data));
+  if (!result.ok) return result.error;
+  if (result.data === "duplicate") return "duplicate";
+  revalidatePath("/cards", "layout");
+  return "saved";
+}

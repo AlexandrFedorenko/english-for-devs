@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SelectionSaver } from "@/components/SelectionSaver";
 import { SiteHeader } from "@/components/SiteNav";
 import { initializeTheme } from "@/lib/theme";
 import "./globals.css";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
           {children}
         </main>
+        <SelectionSaver />
       </body>
     </html>
   );

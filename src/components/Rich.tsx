@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Block } from "@/content/types";
+import { SaveCardButton } from "./SaveCardButton";
 import { SpeakButton } from "./Speak";
 
 /** Minimal inline markup used in lesson texts: **bold** and ~~wrong form~~. */
@@ -99,14 +100,17 @@ export function Blocks({
                 {b.items.map((ex) => (
                   <li key={ex.en} className="flex items-start gap-3">
                     <div className="min-w-0 flex-1">
-                      <div lang="en" className="en text-lg">
+                      <div lang="en" data-uk={ex.uk} className="en text-lg">
                         {ex.en}
                       </div>
                       <div className="text-sm text-muted">{ex.uk}</div>
                     </div>
-                    {audioExamples && (
-                      <SpeakButton text={ex.en} label={`Прослухати приклад: ${ex.en}`} />
-                    )}
+                    <span className="flex gap-1">
+                      {audioExamples && (
+                        <SpeakButton text={ex.en} label={`Прослухати приклад: ${ex.en}`} />
+                      )}
+                      <SaveCardButton en={ex.en} uk={ex.uk} />
+                    </span>
                   </li>
                 ))}
               </ul>
