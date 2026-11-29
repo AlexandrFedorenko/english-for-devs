@@ -3,6 +3,8 @@ import { a2Speaking } from "./speaking/a2";
 import { aiTopics } from "./speaking/ai";
 import { b1Speaking } from "./speaking/b1";
 import { b2Speaking } from "./speaking/b2";
+import { c1Speaking } from "./speaking/c1";
+import { c2Speaking } from "./speaking/c2";
 import { FEEDBACK, LEARNER } from "./speaking/kit";
 import type { SpeakingMode, SpeakingTopic } from "./types";
 
@@ -18,6 +20,8 @@ export const speakingTopics: SpeakingTopic[] = [
   ...a2Speaking,
   ...b1Speaking,
   ...b2Speaking,
+  ...c1Speaking,
+  ...c2Speaking,
   ...aiTopics,
 ];
 

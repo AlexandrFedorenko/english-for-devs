@@ -8,7 +8,7 @@ import type { LevelId, SpeakingTopic } from "../types";
  * topic file only states what is specific to the scenario.
  */
 
-export const speakingLevels = ["a1", "a2", "b1", "b2"] as const;
+export const speakingLevels = ["a1", "a2", "b1", "b2", "c1", "c2"] as const;
 export type SpeakingLevel = (typeof speakingLevels)[number];
 
 export const speakingCategories = [
@@ -30,6 +30,8 @@ const PACE: Record<SpeakingLevel, string> = {
   a2: "Speak slowly and clearly, in short sentences with common words. If I do not understand, say it again in an easier way.",
   b1: "Speak at a natural but clear pace and use everyday vocabulary; explain an idiom if you use one.",
   b2: "Speak at a natural pace, as you would to a colleague, with natural idiomatic language.",
+  c1: "Speak at full natural speed, as to a fluent colleague, with idioms, humour and some fast, reduced speech.",
+  c2: "Speak exactly as you would to an educated native speaker: full speed, idioms, irony, understatement and subtle shifts of tone.",
 };
 
 const CORRECTION: Record<SpeakingLevel, string> = {
@@ -37,9 +39,11 @@ const CORRECTION: Record<SpeakingLevel, string> = {
   a2: "When I make a mistake, say the correct sentence, ask me to repeat it, then continue the conversation. If I am stuck, help me with the first words of the sentence. If I say something in Ukrainian, give me the English phrase and ask me to repeat it.",
   b1: "Do not interrupt me for minor slips. Correct me only when a mistake makes the meaning unclear, when it is in the target language of this session, or when I repeat it: say the correct version, ask me to repeat it, then continue. Silently note the other mistakes for the final feedback.",
   b2: "Do not interrupt me for minor slips. Correct me during the conversation only when a mistake changes the meaning or is in the target language of this session: say the correct version, ask me to repeat it, then continue. Silently note everything else, including unnatural wording and a too-direct tone, for the final feedback.",
+  c1: "Do not interrupt me. Keep a silent list of mistakes, unnatural collocations, register slips and places where a native speaker would phrase it more elegantly, and give it to me in the final feedback with better versions.",
+  c2: "Do not interrupt me. Hold me to a near-native standard: in the final feedback, point out anything that sounds non-native — collocations, register, rhythm, tone, idiom use — and give the most natural alternative for each.",
 };
 
-const MINUTES: Record<SpeakingLevel, number> = { a1: 10, a2: 10, b1: 12, b2: 15 };
+const MINUTES: Record<SpeakingLevel, number> = { a1: 10, a2: 10, b1: 12, b2: 15, c1: 15, c2: 20 };
 
 /** The closing part shared by scenario prompts and practice modes. */
 export const FEEDBACK =

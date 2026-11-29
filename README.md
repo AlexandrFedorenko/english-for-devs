@@ -1,6 +1,6 @@
 # Help English
 
-A personal, local-first English course for Ukrainian speakers (A0 → C2) with an IT bias.
+A personal, local-first English course for Ukrainian speakers from zero to C2, with an IT bias.
 Runs as a desktop app on macOS and Windows 10/11, or as a web app.
 One place for the daily 20–30 minutes: a rule, exercises with instant checking, flashcards
 with spaced repetition, reading, a ready-made speaking prompt and listening links.
@@ -9,24 +9,24 @@ The interface and all explanations are in Ukrainian.
 
 ## What is inside
 
-| Area                  | What it does                                                                                                                                                                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Lessons**           | Five steps: rule → exercises → words → reading → speaking & listening                                                                                                                                                                                        |
-| **Exercises**         | Multiple choice, gap fill, sentence building, translation, dictation, free writing                                                                                                                                                                           |
-| **Checking**          | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes                                                                                    |
-| **Flashcards**        | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day)                                                                                                                                                                |
-| **Word packs**        | Thematic vocabulary on top of lesson words (680 words in 34 packs: 200 for A1, 140 for A2, 160 for B1 and 180 for B2, including three AI packs — basics, agents and RAG, quality and release); a pack can be added to the flashcard deck                     |
-| **Phrasebook**        | 119 ready-made phrases in 11 packs by situation (stand-up, calls, code review, small talk, explaining AI to non-technical people, discussing agents and evals in the team); a pack can be added to the flashcard deck                                        |
-| **Speaking practice** | 84 stand-alone role-play scenarios for ChatGPT voice mode (A1–B2: work, interviews, clients, travel, small talk, plus 16 on AI systems and agents) with useful phrases and a copy-ready prompt, plus six universal practice formats and a short how-to guide |
-| **Tenses**            | One card per tense: forms, uses, markers, typical mistakes, contrast with Ukrainian, a short drill; plus "which of the two" tables                                                                                                                           |
-| **Reference**         | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions                                                                                                                                                                        |
-| **Level tests**       | A final test per level with a pass mark and a list of lessons to repeat                                                                                                                                                                                      |
+| Area                  | What it does                                                                                                                                                                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lessons**           | Five steps: rule → exercises → words → reading → speaking & listening                                                                                                                                                                                   |
+| **Exercises**         | Multiple choice, gap fill, sentence building, translation, dictation, free writing                                                                                                                                                                      |
+| **Checking**          | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes                                                                               |
+| **Flashcards**        | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day)                                                                                                                                                           |
+| **Word packs**        | Thematic vocabulary on top of lesson words (680 words in 34 packs: 200 for A1, 140 for A2, 160 for B1 and 180 for B2, including three AI packs — basics, agents and RAG, quality and release); a pack can be added to the flashcard deck                |
+| **Phrasebook**        | 119 ready-made phrases in 11 packs by situation (stand-up, calls, code review, small talk, explaining AI to non-technical people, discussing agents and evals in the team); a pack can be added to the flashcard deck                                   |
+| **Speaking practice** | 104 stand-alone role-play scenarios for ChatGPT voice mode (A1–C2: work, interviews, clients, travel, small talk, plus AI systems and agents) with useful phrases and a copy-ready prompt, plus six universal practice formats and a short how-to guide |
+| **Tenses**            | One card per tense: forms, uses, markers, typical mistakes, contrast with Ukrainian, a short drill; plus "which of the two" tables                                                                                                                      |
+| **Reference**         | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions                                                                                                                                                                   |
+| **Level tests**       | A final test per level with a pass mark and a list of lessons to repeat                                                                                                                                                                                 |
 
-Course map: 133 lessons across A0–C2 (`src/content/levels.ts`). 109 lessons of A0–B2 are written,
-and each of those levels ends with a final test. C1 (12 lessons), C2 (9) and three new A0/B2
-lessons are planned; see [docs/curriculum-plan.md](docs/curriculum-plan.md) for the plan based on
-four reference books and the new lesson format (goals, opening dialogue, rule in one sentence,
-traps, summary, self-check).
+Course map: all 133 lessons across A0–C2 are written (`src/content/levels.ts`): A0 (9), A1 (24),
+A2 (26), B1 (27), B2 (26), C1 (12) and C2 (9), and every level ends with a final test. Every lesson
+follows the book-based format: goals, an opening dialogue with a mistake to spot, the rule in one
+sentence, traps for Ukrainian speakers, a summary with a bridge to the next lesson and a self-check.
+See [docs/curriculum-plan.md](docs/curriculum-plan.md) for what each reference book contributed.
 
 **Voice.** English is read aloud by an offline neural voice (Kokoro-82M on ONNX Runtime) with six
 American and British voices to choose from in **Налаштування**; dialogues use two voices.
