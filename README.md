@@ -21,6 +21,11 @@ The interface and all explanations are in Ukrainian.
 | **Tenses**            | One card per tense: forms, uses, markers, typical mistakes, contrast with Ukrainian, a short drill; plus "which of the two" tables                                                                                                                      |
 | **Reference**         | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions                                                                                                                                                                   |
 | **Level tests**       | A final test per level with a pass mark and a list of lessons to repeat                                                                                                                                                                                 |
+| **Checkpoints**       | A short test after every four lessons, built from those lessons' exercises; B2–C2 level tests add scored listening and reading and self-checked writing and speaking                                                                                    |
+| **Placement test**    | Six questions per level from A0 to C2; suggests the lesson to start from                                                                                                                                                                                |
+| **Pronunciation**     | Say a phrase aloud: Whisper base.en recognizes it offline and highlights unclear words; listen-and-repeat pauses in dialogues and texts                                                                                                                 |
+| **Own answers**       | "Мій варіант теж правильний" accepts a correct alternative answer from then on                                                                                                                                                                          |
+| **Desktop extras**    | Daily reminder with today's plan, tray icon, launch at login, sync through a cloud folder, DMG and Windows installer, update check                                                                                                                      |
 
 Course map: all 133 lessons across A0–C2 are written (`src/content/levels.ts`): A0 (9), A1 (24),
 A2 (26), B1 (27), B2 (26), C1 (12) and C2 (9), and every level ends with a final test. Every lesson
@@ -70,19 +75,19 @@ npm run voice:fetch
 
 ### Desktop app (macOS and Windows)
 
-| Command                     | Result in `build/desktop/`                                    |
-| --------------------------- | ------------------------------------------------------------- |
-| `npm run desktop:build`     | macOS app for this Mac + `Help-English-macOS-<arch>.zip`      |
-| `npm run desktop:build:win` | Windows 10/11 x64 app folder + `Help-English-Windows-x64.zip` |
-| `npm run desktop:build:all` | both                                                          |
+| Command                     | Result in `build/desktop/`                                 |
+| --------------------------- | ---------------------------------------------------------- |
+| `npm run desktop:build`     | macOS app, `Help-English-macOS-<arch>.dmg` and `.zip`      |
+| `npm run desktop:build:win` | Windows app, `Help-English-Setup-<version>.exe` and `.zip` |
+| `npm run desktop:build:all` | both                                                       |
 
 Both are built from a Mac: the server runs on Electron's own Node, and the only native module
 (ONNX Runtime for the voice) ships prebuilt binaries for each platform.
 
-- **macOS:** unzip and move `Help English.app` to Applications. The app is signed ad hoc, so on
-  another Mac open it the first time with right-click → Open.
-- **Windows:** unzip anywhere (for example `Documents`), open the folder and run
-  `Help English.exe`; pin it to the taskbar. The app is not signed, so SmartScreen may ask once:
+- **macOS:** open the `.dmg` and drag Help English to Applications. The app is signed ad hoc, so
+  on another Mac open it the first time with right-click → Open.
+- **Windows:** run `Help-English-Setup-<version>.exe`; it installs for the current user and adds
+  Start menu and desktop shortcuts. The portable `.zip` also works. The app is not signed, so SmartScreen may ask once:
   More info → Run anyway.
 
 Closing the window quits the app completely. Progress is saved after every action in the
@@ -194,3 +199,9 @@ a content test guarantees that no word is repeated between lessons and packs.
 - Flashcards test production (Ukrainian → English) inside a sentence, one target per card.
 - Wrong exercises come back once at the end of the set.
 - Listening links point to graded material with transcripts (British Council LearnEnglish, ELLLO).
+
+### Updates
+
+Once the project has a GitHub repository, set `"helpEnglish": { "releases": "owner/repo" }` in
+`package.json` and attach the DMG and Setup files to a GitHub release with a version tag
+(`v0.2.0`). The app checks the latest release once a day and offers the download page.
