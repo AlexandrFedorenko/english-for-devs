@@ -1,4 +1,5 @@
 import { drills, type LessonExtras } from "../extras";
+import { tip, warn } from "../kit";
 
 const say = (speaker: string, en: string, uk: string) => ({ speaker, en, uk });
 
@@ -969,6 +970,11 @@ export const b1Extras: Record<string, LessonExtras> = {
     ),
   },
   "b1-13": {
+    addTheory: [
+      tip(
+        "Не все «робиться» — пасив. Про розклад кажуть активом: **The office opens at nine**, the store closes at eight (не ~~is opened~~: це звучить так, ніби хтось щоранку відмикає двері). І ~~What was happened?~~ — помилка: happen не буває в пасиві, правильно **What happened?**",
+      ),
+    ],
     goals: [
       "описувати процеси й системи пасивом: **The data is stored in the EU.**;",
       "будувати Present і Past Simple Passive;",
@@ -1178,6 +1184,11 @@ export const b1Extras: Record<string, LessonExtras> = {
     ),
   },
   "b1-16": {
+    addTheory: [
+      warn(
+        "Переказуючи заборону, **not** ставимо перед **to**: «Не запізнюйся», — сказала вона → **She asked me not to be late** / **She told me not to be late**. Не ~~She asked me don't be late~~.",
+      ),
+    ],
     goals: [
       "переказувати запитання: **He asked if we could start earlier.**;",
       "ставити прямий порядок слів у непрямому запитанні;",
@@ -1399,6 +1410,11 @@ export const b1Extras: Record<string, LessonExtras> = {
     ),
   },
   "b1-19": {
+    addTheory: [
+      tip(
+        "Після прийменника — **-ing**, і **to** в **look forward to** теж прийменник: **I'm looking forward to seeing you** (не ~~to see~~). Так само **be used to working**, **object to waiting**.",
+      ),
+    ],
     goals: [
       "розрізняти **stop doing / stop to do**, **remember doing / remember to do**, **try doing / try to do**;",
       "обирати форму за змістом;",

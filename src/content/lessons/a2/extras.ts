@@ -1382,6 +1382,11 @@ export const a2Extras: Record<string, LessonExtras> = {
     ),
   },
   "a2-22": {
+    addTheory: [
+      warn(
+        "Три типові помилки: ~~the office where we visited~~ — visit уже має об'єкт, тож **the office we visited** (where — лише коли «де»: the office where we work). ~~the city where I live there~~ — where вже означає «там», there зайве. ~~Everything what you need~~ — після everything, all, the only thing ставимо **that** або нічого: **Everything (that) you need is here.**",
+      ),
+    ],
     goals: [
       "уточнювати, про кого чи що йдеться: **the user who reported the bug**;",
       "обирати who, which, that, where;",
