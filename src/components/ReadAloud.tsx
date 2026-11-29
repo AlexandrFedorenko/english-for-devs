@@ -108,7 +108,7 @@ export function ReadAloud({ text, title }: { text: string; title: string }) {
       </div>
       <p className="text-sm text-muted">
         Натисни на речення, щоб почути його окремо, і повтори вголос. Виділи незнайоме слово, щоб
-        додати його в картки.
+        перекласти його, прослухати чи додати в словник.
       </p>
       <div aria-live="polite">
         {unavailable && <p className="text-sm text-warn">{speechUnavailable}</p>}

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { assessments, AssessmentSkill, TaskRating } from "@/content/assessment";
 import { PracticeSkill } from "@/content/practice";
 import { LevelId } from "@/content/types";
+import { lookup } from "@/lib/glossary";
 import { saveSkillAssessment, saveWeeklyCheck } from "@/lib/learning-progress";
 import {
   PersonalCardFields,
@@ -259,4 +260,12 @@ export async function quickSaveCard(input: {
   if (result.data === "duplicate") return "duplicate";
   revalidatePath("/cards", "layout");
   return "saved";
+}
+
+/** Translations the course already knows for a selected word or phrase. */
+export async function lookupTranslation(text: string): Promise<string[]> {
+  const parsed = z.string().max(160).safeParse(text);
+  if (!parsed.success) return [];
+  const result = await guard(async () => lookup(parsed.data));
+  return result.ok ? result.data : [];
 }

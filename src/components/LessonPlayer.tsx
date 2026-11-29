@@ -15,7 +15,6 @@ import { ExerciseView, type Outcome } from "./ExerciseView";
 import { DialogueView, Goals, LessonSummary } from "./LessonExtras";
 import { PronounceCheck } from "./PronounceCheck";
 import { ReadAloud } from "./ReadAloud";
-import { SaveCardButton } from "./SaveCardButton";
 import { Blocks } from "./Rich";
 import { SpeakButton } from "./Speak";
 
@@ -525,10 +524,7 @@ function LessonConversation({
                   </p>
                   <p className="text-sm text-muted">{phrase.uk}</p>
                 </div>
-                <span className="flex gap-1">
-                  <SpeakButton text={phrase.en} />
-                  <SaveCardButton en={phrase.en} uk={phrase.uk} />
-                </span>
+                <SpeakButton text={phrase.en} />
               </li>
             ))}
           </ul>
