@@ -66,15 +66,35 @@ try {
       !path.basename(file).startsWith(".env") &&
       file !== path.join(standalone, "data") &&
       // Image optimisation is off, so the platform-specific sharp binaries are not needed.
-      !/node_modules[\\/](sharp|@img)([\\/]|$)/.test(path.relative(standalone, file)),
+      !/node_modules[\\/](sharp|@img)([\\/]|$)/.test(path.relative(standalone, file)) &&
+      // The speech runtime binaries are added per target below.
+      !/node_modules[\\/]onnxruntime-node[\\/]bin([\\/]|$)/.test(path.relative(standalone, file)),
   });
   await cp(path.join(root, ".next", "static"), path.join(server, ".next", "static"), {
     recursive: true,
   });
   await cp(path.join(root, "public"), path.join(server, "public"), { recursive: true });
+  const voiceModel = path.join(root, "models", "kokoro");
+  if (existsSync(path.join(voiceModel, "model.onnx"))) {
+    await cp(voiceModel, path.join(server, "models", "kokoro"), { recursive: true });
+  } else {
+    console.warn("No voice model: run `npm run voice:fetch` for the neural voice.");
+  }
 
   for (const target of targets) {
     const isMac = target.platform === "darwin";
+    // Only this platform's ONNX Runtime goes into the app.
+    const ortBin = ["onnxruntime-node", "bin", "napi-v6", target.platform, target.arch];
+    const ortTarget = path.join(server, "node_modules", ...ortBin);
+    await rm(path.join(server, "node_modules", "onnxruntime-node", "bin"), {
+      recursive: true,
+      force: true,
+    });
+    if (existsSync(path.join(root, "node_modules", ...ortBin))) {
+      await cp(path.join(root, "node_modules", ...ortBin), ortTarget, { recursive: true });
+    } else {
+      console.warn(`No ONNX Runtime for ${target.platform}-${target.arch}: system voice only.`);
+    }
     const [bundle] = await packager({
       dir: desktop,
       name: "Help English",

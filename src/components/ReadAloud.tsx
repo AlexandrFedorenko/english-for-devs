@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { readingLines } from "@/lib/lesson-reading";
-import { speak, SpeakerIcon, speechUnavailable } from "./Speak";
+import { prefetchSpeech, speak, SpeakerIcon, speechUnavailable } from "./Speak";
 
 export function ReadAloud({ text, title }: { text: string; title: string }) {
   const [slow, setSlow] = useState(false);
@@ -20,6 +20,7 @@ export function ReadAloud({ text, title }: { text: string; title: string }) {
 
     function playSentence(index: number) {
       setPlaying(index);
+      if (index < through) prefetchSpeech(sentences[index + 1].text, slow ? 0.7 : 1);
       cancel.current = speak(sentences[index].text, slow ? 0.7 : 1, (result) => {
         if (result === "ended" && index < through) {
           playSentence(index + 1);

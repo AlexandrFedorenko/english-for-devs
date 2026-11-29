@@ -14,10 +14,13 @@
     "check": "npm run lint && npm run typecheck && npm run test",
     "desktop:build": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs",
     "desktop:build:win": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs --win",
-    "desktop:build:all": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs --mac --win"
+    "desktop:build:all": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs --mac --win",
+    "voice:fetch": "node scripts/fetch-voice-model.mjs"
   },
   "dependencies": {
     "next": "16.3.8",
+    "onnxruntime-node": "^1.31.1",
+    "phonemizer": "^1.2.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "server-only": "^0.0.1",

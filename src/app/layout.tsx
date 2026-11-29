@@ -39,7 +39,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   Help English
                 </span>
               </Link>
-              <ThemeToggle />
+              <div className="flex items-center gap-2">
+                <Link href="/settings" className="btn">
+                  Налаштування
+                </Link>
+                <ThemeToggle />
+              </div>
             </div>
             <SiteNav />
           </div>

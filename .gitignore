@@ -46,3 +46,6 @@ next-env.d.ts
 
 # purchased books used as course reference (copyrighted, never commit)
 /books/
+
+# neural voice model, downloaded by npm run voice:fetch
+/models/
