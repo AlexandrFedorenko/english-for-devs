@@ -1,11 +1,13 @@
 import { m } from "../lessons/kit";
 import type { LevelTest } from "../types";
+import { c2Exam } from "./exams";
 import { tc, tg, tt } from "./kit";
 
 /** Final test of level C2: tone, precision, editing, literary reading, legal English, mediation, humour, public speaking. */
 export const c2Test: LevelTest = {
   level: "c2",
   passPercent: 80,
+  exam: c2Exam,
   questions: [
     tc(
       "t1",

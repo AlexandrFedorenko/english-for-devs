@@ -1,11 +1,13 @@
 import { m } from "../lessons/kit";
 import type { LevelTest } from "../types";
+import { b2Exam } from "./exams";
 import { tc, tg, tt } from "./kit";
 
 /** Final test of level B2: perfect tenses, past modals, mixed conditionals, causatives, clauses, emphasis, inversion, style. */
 export const b2Test: LevelTest = {
   level: "b2",
   passPercent: 80,
+  exam: b2Exam,
   questions: [
     tg(
       "t1",

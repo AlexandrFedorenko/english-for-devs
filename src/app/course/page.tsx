@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { connection } from "next/server";
 import { lessons, levels, tests } from "@/content";
+import { checkpointAfter } from "@/content/checkpoints";
 import { getLessonProgress, getTestResults } from "@/lib/progress";
 
 export const metadata = { title: "Курс · Help English" };
@@ -71,16 +73,60 @@ export default async function CoursePage() {
                         </span>
                       </div>
                     );
+                    const checkpoint = checkpointAfter.get(p.id);
+                    const checkpointBest = checkpoint
+                      ? results
+                          .filter((r) => r.level === checkpoint.id)
+                          .reduce(
+                            (m, r) => Math.max(m, Math.round((r.correct / r.total) * 100)),
+                            -1,
+                          )
+                      : -1;
                     return (
-                      <li key={p.id} className="border-t border-line first:border-t-0">
-                        {ready ? (
-                          <Link href={`/lesson/${p.id}`} className="block hover:bg-accent-soft">
-                            {row}
-                          </Link>
-                        ) : (
-                          <div className="opacity-60">{row}</div>
+                      <Fragment key={p.id}>
+                        <li className="border-t border-line first:border-t-0">
+                          {ready ? (
+                            <Link href={`/lesson/${p.id}`} className="block hover:bg-accent-soft">
+                              {row}
+                            </Link>
+                          ) : (
+                            <div className="opacity-60">{row}</div>
+                          )}
+                        </li>
+                        {checkpoint && (
+                          <li className="border-t border-line bg-accent-soft/40">
+                            <Link
+                              href={`/checkpoint/${checkpoint.id}`}
+                              className="flex items-center gap-4 px-4 py-3 hover:bg-accent-soft"
+                            >
+                              <span className="w-14 shrink-0 font-mono text-xs text-accent">
+                                ✓ {checkpoint.number}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="font-semibold">
+                                  Контрольна {checkpoint.number}
+                                </span>
+                                <span className="block text-sm text-muted">
+                                  {checkpoint.test.questions.length} завдань за уроками{" "}
+                                  {checkpoint.lessonIds[0].toUpperCase()}–
+                                  {checkpoint.lessonIds[
+                                    checkpoint.lessonIds.length - 1
+                                  ].toUpperCase()}
+                                </span>
+                              </span>
+                              <span
+                                className={`shrink-0 text-sm ${
+                                  checkpointBest >= checkpoint.test.passPercent
+                                    ? "font-semibold text-good"
+                                    : "text-muted"
+                                }`}
+                              >
+                                {checkpointBest >= 0 ? `${checkpointBest}%` : "Пройти"}
+                              </span>
+                            </Link>
+                          </li>
                         )}
-                      </li>
+                      </Fragment>
                     );
                   })}
                 </ul>
@@ -90,9 +136,14 @@ export default async function CoursePage() {
             {test && (
               <div className="card flex flex-wrap items-center justify-between gap-4 p-4">
                 <div>
-                  <div className="font-semibold">Граматика й лексика · {lv.code}</div>
+                  <div className="font-semibold">
+                    Тест рівня {lv.code}
+                    {test.exam ? " · у форматі іспиту" : ""}
+                  </div>
                   <p className="text-sm text-muted">
-                    {test.questions.length} запитань, прохідний бал {test.passPercent}%.
+                    {test.questions.length} запитань з граматики й лексики
+                    {test.exam ? ", аудіювання, читання, письмо й говоріння" : ""}, прохідний бал{" "}
+                    {test.passPercent}%.
                     {best >= 0 && ` Найкращий результат: ${best}%.`}
                   </p>
                 </div>

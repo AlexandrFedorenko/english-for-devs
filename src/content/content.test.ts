@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkText } from "@/lib/check";
+import { checkpoints } from "./checkpoints";
 import {
   cards,
   courseOrder,
@@ -273,6 +274,48 @@ describe("word packs", () => {
       const key = c.en.toLowerCase();
       expect(seen.get(key), `"${c.en}" is in both ${seen.get(key)} and ${c.id}`).toBeUndefined();
       seen.set(key, c.id);
+    }
+  });
+});
+
+describe("checkpoints", () => {
+  it("cover every written lesson exactly once, about every four lessons", () => {
+    const covered = checkpoints.flatMap((c) => c.lessonIds);
+    expect(new Set(covered).size).toBe(covered.length);
+    expect(covered.length).toBe(lessons.size);
+    for (const c of checkpoints) {
+      expect(c.lessonIds.length, c.id).toBeGreaterThanOrEqual(2);
+      expect(c.lessonIds.length, c.id).toBeLessThanOrEqual(5);
+      expect(
+        c.lessonIds.every((id) => lessons.get(id)?.level === c.level),
+        c.id,
+      ).toBe(true);
+    }
+  });
+
+  it("have enough unique questions from each of their lessons", () => {
+    for (const c of checkpoints) {
+      const ids = c.test.questions.map((q) => q.id);
+      expect(new Set(ids).size, c.id).toBe(ids.length);
+      expect(ids.length, c.id).toBeGreaterThanOrEqual(8);
+      for (const lessonId of c.lessonIds) {
+        expect(
+          c.test.questions.some((q) => q.topic === lessonId),
+          `${c.id} ${lessonId}`,
+        ).toBe(true);
+      }
+    }
+  });
+});
+
+describe("exam parts", () => {
+  it("exist for B2, C1 and C2 with answers in range", () => {
+    for (const level of ["b2", "c1", "c2"] as const) {
+      const exam = tests.get(level)?.exam;
+      expect(exam, level).toBeDefined();
+      for (const q of [...exam!.listening.questions, ...exam!.reading.questions]) {
+        expect(q.answer, q.id).toBeLessThan(q.options.length);
+      }
     }
   });
 });

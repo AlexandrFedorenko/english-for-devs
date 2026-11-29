@@ -290,9 +290,27 @@ export type Level = z.infer<typeof LevelSchema>;
 
 /* ----------------------------- Level test ----------------------------- */
 
+/** Exam-style part of a level test (B2+): listening and reading are scored, writing and speaking self-checked. */
+export const ExamSchema = z.object({
+  listening: z.object({ text: z.string().min(1), questions: z.array(ChoiceExercise).min(2) }),
+  reading: z.object({
+    title: z.string().min(1),
+    text: z.string().min(1),
+    questions: z.array(ChoiceExercise).min(2),
+  }),
+  writing: z.object({
+    task: z.string().min(1),
+    minWords: z.number().int().positive(),
+    checks: z.array(z.string().min(1)).min(2),
+  }),
+  speaking: z.object({ task: z.string().min(1), checks: z.array(z.string().min(1)).min(2) }),
+});
+export type Exam = z.infer<typeof ExamSchema>;
+
 export const LevelTestSchema = z.object({
   level: LevelId,
   passPercent: z.number().min(50).max(100),
+  exam: ExamSchema.optional(),
   questions: z
     .array(
       z.discriminatedUnion("type", [

@@ -1,11 +1,13 @@
 import { m } from "../lessons/kit";
 import type { LevelTest } from "../types";
+import { c1Exam } from "./exams";
 import { tc, tg, tt } from "./kit";
 
 /** Final test of level C1: register, nominalisation, hedging, summarising, data, argument, cohesion, spoken English, idioms, careers, negotiation. */
 export const c1Test: LevelTest = {
   level: "c1",
   passPercent: 80,
+  exam: c1Exam,
   questions: [
     tc(
       "t1",

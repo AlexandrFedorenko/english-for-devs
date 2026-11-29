@@ -199,7 +199,7 @@ export async function submitTest(
   weak: string[],
 ): Promise<void> {
   saveTestResult(
-    LevelId.parse(level),
+    z.union([LevelId, z.string().regex(/^(a0|a1|a2|b1|b2|c1|c2)-cp\d{1,2}$/)]).parse(level),
     z.number().int().min(0).parse(correct),
     z.number().int().positive().parse(total),
     z.array(z.string().max(40)).max(50).parse(weak),
