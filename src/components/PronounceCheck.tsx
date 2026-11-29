@@ -97,7 +97,20 @@ export function PronounceCheck({ text }: { text: string }) {
           const samples = await toSamples(new Blob(chunks, { type: rec.mimeType }));
           const asr = await loadRecognizer();
           const output = await asr(samples);
-          const heard = (Array.isArray(output) ? output[0]?.text : output.text)?.trim() ?? "";
+          const raw = (Array.isArray(output) ? output[0]?.text : output.text) ?? "";
+          // Whisper marks silence and noise as [BLANK_AUDIO], (music) and similar.
+          const heard = raw
+            .replace(/\[[^\]]*\]|\([^)]*\)/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+          if (!heard) {
+            setState({
+              kind: "error",
+              message:
+                "Нічого не почуто. Говори трохи голосніше або перевір, який мікрофон обрано в системі.",
+            });
+            return;
+          }
           setState({ kind: "result", heard, ...compareSpeech(text, heard) });
         } catch (error) {
           console.error(error);

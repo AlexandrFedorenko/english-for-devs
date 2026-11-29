@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { DesktopSettings } from "@/components/DesktopSettings";
 import { VoiceSettings } from "@/components/VoiceSettings";
 import { speechAvailable } from "@/lib/tts/engine";
 
@@ -12,6 +13,7 @@ export default async function SettingsPage() {
       <section className="card space-y-4 p-6">
         <VoiceSettings neuralInstalled={speechAvailable()} />
       </section>
+      <DesktopSettings />
       <section className="card space-y-2 p-6">
         <h2 className="font-semibold">Прогрес і резервні копії</h2>
         <p>

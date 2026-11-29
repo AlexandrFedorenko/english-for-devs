@@ -2,11 +2,15 @@ import {
   app,
   BrowserWindow,
   dialog,
+  ipcMain,
   Menu,
+  nativeImage,
+  Notification,
   screen,
   session,
   shell,
   systemPreferences,
+  Tray,
   utilityProcess,
 } from "electron";
 import { appendFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
@@ -44,6 +48,7 @@ let mainWindow;
 let quitting = false;
 let restarting = false;
 let settings = {};
+let tray;
 
 /* ------------------------------- Logging ------------------------------- */
 
@@ -352,7 +357,12 @@ function createWindow() {
     title: "Help English",
     backgroundColor: "#0b0e14",
     icon: isMac ? undefined : path.join(import.meta.dirname, "icon.png"),
-    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
+    webPreferences: {
+      sandbox: true,
+      contextIsolation: true,
+      nodeIntegration: false,
+      preload: path.join(import.meta.dirname, "preload.cjs"),
+    },
   });
   if (settings.window?.maximized) mainWindow.maximize();
   mainWindow.webContents.on("will-navigate", (event, url) => {
@@ -367,7 +377,15 @@ function createWindow() {
     openExternal(url);
     return { action: "deny" };
   });
-  mainWindow.on("close", rememberBounds);
+  mainWindow.on("close", (event) => {
+    rememberBounds();
+    // With reminders on, closing the window keeps the app in the tray / menu bar.
+    if (settings.reminder?.enabled && !quitting) {
+      event.preventDefault();
+      mainWindow.hide();
+      if (isMac) app.dock?.hide();
+    }
+  });
   return mainWindow.loadFile(path.join(import.meta.dirname, "loading.html"));
 }
 
@@ -429,12 +447,119 @@ function buildMenu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
 
+/* ------------------------- Reminders and tray -------------------------- */
+
+const DEFAULT_REMINDER = { enabled: false, time: "19:00" };
+
+function showWindow() {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  if (isMac) app.dock?.show();
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  mainWindow.focus();
+}
+
+function updateTray() {
+  const wanted = Boolean(settings.reminder?.enabled);
+  if (!wanted) {
+    tray?.destroy();
+    tray = undefined;
+    return;
+  }
+  if (tray) return;
+  const icon = nativeImage
+    .createFromPath(path.join(import.meta.dirname, "icon.png"))
+    .resize({ width: isMac ? 18 : 16, height: isMac ? 18 : 16 });
+  tray = new Tray(icon);
+  tray.setToolTip("Help English");
+  tray.setContextMenu(
+    Menu.buildFromTemplate([
+      { label: "Відкрити Help English", click: showWindow },
+      { type: "separator" },
+      { label: "Вийти", click: () => app.quit() },
+    ]),
+  );
+  tray.on("click", showWindow);
+}
+
+async function remind() {
+  let body = "Час для англійської: кілька хвилин сьогодні.";
+  try {
+    const today = await (await fetch(`${origin}/api/today`)).json();
+    const parts = [];
+    if (today.cards) parts.push(`карток: ${today.cards}`);
+    if (today.mistakes) parts.push(`помилок на повторення: ${today.mistakes}`);
+    if (today.nextLesson) parts.push(`урок ${today.nextLesson}`);
+    body = parts.length ? `Сьогодні: ${parts.join(", ")}.` : body;
+    if (today.streak > 1) body += ` Не перервіть серію: ${today.streak} дн. поспіль!`;
+  } catch (error) {
+    log(`Reminder summary failed: ${error.message}`);
+  }
+  const notification = new Notification({ title: "Help English", body });
+  notification.on("click", showWindow);
+  notification.show();
+}
+
+/** Checks once a minute whether today's reminder is due. */
+function startReminderClock() {
+  setInterval(() => {
+    const reminder = settings.reminder;
+    if (!reminder?.enabled) return;
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const hhmm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const today = stamp(now).slice(0, 10);
+    if (hhmm >= reminder.time && settings.lastReminder !== today) {
+      settings.lastReminder = today;
+      saveSettings();
+      void remind();
+    }
+  }, 60_000);
+}
+
+function preferences() {
+  return {
+    reminder: { ...DEFAULT_REMINDER, ...settings.reminder },
+    openAtLogin: app.getLoginItemSettings().openAtLogin,
+    syncFolder: settings.syncFolder ?? null,
+    lastSync: settings.lastSync ?? null,
+  };
+}
+
+function registerIpc() {
+  ipcMain.handle("preferences:get", (event) => {
+    if (!sameOrigin(event.senderFrame?.url ?? "")) return null;
+    return preferences();
+  });
+  ipcMain.handle("preferences:set", (event, changes) => {
+    if (!sameOrigin(event.senderFrame?.url ?? "")) return null;
+    if (changes?.reminder) {
+      const time = /^([01]\d|2[0-3]):[0-5]\d$/.test(changes.reminder.time ?? "")
+        ? changes.reminder.time
+        : DEFAULT_REMINDER.time;
+      settings.reminder = { enabled: Boolean(changes.reminder.enabled), time };
+      // A changed time today should still fire today.
+      if (settings.lastReminder === stamp().slice(0, 10)) delete settings.lastReminder;
+      saveSettings();
+      updateTray();
+    }
+    if (typeof changes?.openAtLogin === "boolean") {
+      app.setLoginItemSettings({ openAtLogin: changes.openAtLogin });
+    }
+    if (changes?.testReminder) void remind();
+    return preferences();
+  });
+}
+
 /* -------------------------------- Start -------------------------------- */
 
 async function start() {
   await loadSettings();
   log(`Starting ${app.getVersion()} on ${process.platform}-${process.arch}`);
   buildMenu();
+  registerIpc();
+  updateTray();
+  startReminderClock();
   // Clipboard for "copy prompt" and the microphone for the pronunciation check, only for the course.
   session.defaultSession.setPermissionRequestHandler((_contents, permission, callback, details) => {
     if (!sameOrigin(details.requestingUrl)) return callback(false);
@@ -470,12 +595,8 @@ if (!app.requestSingleInstanceLock()) {
     applicationName: "Help English",
     copyright: "Особистий курс англійської",
   });
-  app.on("second-instance", () => {
-    if (!mainWindow || mainWindow.isDestroyed()) return;
-    if (mainWindow.isMinimized()) mainWindow.restore();
-    mainWindow.show();
-    mainWindow.focus();
-  });
+  app.on("second-instance", showWindow);
+  app.on("activate", showWindow);
   app.on("before-quit", () => {
     quitting = true;
     server?.kill();

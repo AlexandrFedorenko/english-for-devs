@@ -46,7 +46,7 @@ try {
   const desktop = path.join(staging, "desktop");
   const server = path.join(staging, "server");
   await mkdir(desktop);
-  for (const name of ["main.mjs", "loading.html", "icon.png"]) {
+  for (const name of ["main.mjs", "preload.cjs", "loading.html", "icon.png"]) {
     await copyFile(path.join(root, "desktop", name), path.join(desktop, name));
   }
   await writeFile(
