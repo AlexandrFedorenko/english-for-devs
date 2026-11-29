@@ -225,3 +225,8 @@ export function SpeakerIcon() {
     </svg>
   );
 }
+
+/** Time to repeat a phrase aloud after hearing it: about half a second per word, at least 1.5 s. */
+export function repeatPause(text: string): number {
+  return Math.max(1500, text.trim().split(/\s+/).length * 550);
+}

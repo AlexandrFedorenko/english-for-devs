@@ -2,17 +2,25 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { readingLines } from "@/lib/lesson-reading";
-import { prefetchSpeech, speak, SpeakerIcon, speechUnavailable } from "./Speak";
+import { prefetchSpeech, repeatPause, speak, SpeakerIcon, speechUnavailable } from "./Speak";
 
 export function ReadAloud({ text, title }: { text: string; title: string }) {
   const [slow, setSlow] = useState(false);
+  const [shadow, setShadow] = useState(false);
+  const pauseTimer = useRef<number | undefined>(undefined);
   const [playing, setPlaying] = useState<number | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   const cancel = useRef<(() => void) | undefined>(undefined);
   const lines = useMemo(() => readingLines(text), [text]);
   const sentences = lines.flat();
 
-  useEffect(() => () => cancel.current?.(), []);
+  useEffect(
+    () => () => {
+      cancel.current?.();
+      window.clearTimeout(pauseTimer.current);
+    },
+    [],
+  );
 
   function play(from: number, through: number) {
     cancel.current?.();
@@ -23,7 +31,20 @@ export function ReadAloud({ text, title }: { text: string; title: string }) {
       if (index < through) prefetchSpeech(sentences[index + 1].text, slow ? 0.7 : 1);
       cancel.current = speak(sentences[index].text, slow ? 0.7 : 1, (result) => {
         if (result === "ended" && index < through) {
-          playSentence(index + 1);
+          if (shadow) {
+            // Listen-and-repeat: leave time to say the sentence aloud before the next one.
+            setPlaying(index);
+            pauseTimer.current = window.setTimeout(
+              () => playSentence(index + 1),
+              repeatPause(sentences[index].text) / (slow ? 0.8 : 1),
+            );
+            cancel.current = () => {
+              window.clearTimeout(pauseTimer.current);
+              setPlaying(null);
+            };
+          } else {
+            playSentence(index + 1);
+          }
         } else {
           setPlaying(null);
           setUnavailable(result === "unavailable");
@@ -68,6 +89,18 @@ export function ReadAloud({ text, title }: { text: string; title: string }) {
             }}
           />
           Повільний темп
+        </label>
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 px-2 text-sm">
+          <input
+            type="checkbox"
+            className="size-4 accent-accent"
+            checked={shadow}
+            onChange={(event) => {
+              cancel.current?.();
+              setShadow(event.target.checked);
+            }}
+          />
+          Пауза, щоб повторити
         </label>
       </div>
       <p className="text-sm text-muted">

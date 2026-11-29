@@ -4,7 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import type { Dialogue, Lesson } from "@/content/types";
 import { voiceForSpeaker } from "@/lib/tts/voices";
 import { Rich } from "./Rich";
-import { getVoiceChoice, prefetchSpeech, speak, SpeakButton, SpeakerIcon } from "./Speak";
+import {
+  getVoiceChoice,
+  prefetchSpeech,
+  repeatPause,
+  speak,
+  SpeakButton,
+  SpeakerIcon,
+} from "./Speak";
 
 /* -------------------------------- Goals ------------------------------- */
 
@@ -61,10 +68,19 @@ export function Goals({ lesson, review = false }: { lesson: Lesson; review?: boo
 export function DialogueView({ dialogue }: { dialogue: Dialogue }) {
   const [playing, setPlaying] = useState<number | null>(null);
   const [translation, setTranslation] = useState(false);
+  /** Listen-and-repeat: a pause after each line to say it aloud. */
+  const [shadow, setShadow] = useState(false);
+  const pauseTimer = useRef<number | undefined>(undefined);
   const stop = useRef<(() => void) | undefined>(undefined);
   const speakers = [...new Set(dialogue.lines.map((line) => line.speaker))];
 
-  useEffect(() => () => stop.current?.(), []);
+  useEffect(
+    () => () => {
+      stop.current?.();
+      window.clearTimeout(pauseTimer.current);
+    },
+    [],
+  );
 
   function voiceFor(speaker: string) {
     const choice = getVoiceChoice();
@@ -83,8 +99,14 @@ export function DialogueView({ dialogue }: { dialogue: Dialogue }) {
         line.en,
         0.95,
         (result) => {
-          if (result === "ended" && index < through) step(index + 1);
-          else setPlaying(null);
+          if (result === "ended" && index < through) {
+            if (!shadow) return step(index + 1);
+            pauseTimer.current = window.setTimeout(() => step(index + 1), repeatPause(line.en));
+            stop.current = () => {
+              window.clearTimeout(pauseTimer.current);
+              setPlaying(null);
+            };
+          } else setPlaying(null);
         },
         voiceFor(line.speaker),
       );
@@ -123,6 +145,18 @@ export function DialogueView({ dialogue }: { dialogue: Dialogue }) {
         <button type="button" className="btn" onClick={() => setTranslation(!translation)}>
           {translation ? "Сховати переклад" : "Показати переклад"}
         </button>
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 px-2 text-sm">
+          <input
+            type="checkbox"
+            className="size-4 accent-accent"
+            checked={shadow}
+            onChange={(event) => {
+              stop.current?.();
+              setShadow(event.target.checked);
+            }}
+          />
+          Пауза, щоб повторити
+        </label>
       </div>
       <ol className="space-y-2">
         {dialogue.lines.map((line, i) => (
