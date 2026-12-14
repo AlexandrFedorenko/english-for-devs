@@ -49,5 +49,8 @@
   "engines": {
     "node": ">=22.13"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "helpEnglish": {
+    "releases": "AlexandrFedorenko/english-for-devs"
+  }
 }

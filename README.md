@@ -7,9 +7,9 @@
 **A local-first English course for Ukrainian speakers, from zero to C2, with an IT bias.**
 Desktop app for macOS and Windows, or a web app you run yourself.
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
-[![Desktop builds](https://github.com/OWNER/REPO/actions/workflows/desktop.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/desktop.yml)
-[![Latest release](https://img.shields.io/github/v/release/OWNER/REPO?display_name=tag&sort=semver)](https://github.com/OWNER/REPO/releases/latest)
+[![CI](https://github.com/AlexandrFedorenko/english-for-devs/actions/workflows/ci.yml/badge.svg)](https://github.com/AlexandrFedorenko/english-for-devs/actions/workflows/ci.yml)
+[![Desktop builds](https://github.com/AlexandrFedorenko/english-for-devs/actions/workflows/desktop.yml/badge.svg)](https://github.com/AlexandrFedorenko/english-for-devs/actions/workflows/desktop.yml)
+[![Latest release](https://img.shields.io/github/v/release/AlexandrFedorenko/english-for-devs?display_name=tag&sort=semver)](https://github.com/AlexandrFedorenko/english-for-devs/releases/latest)
 
 ![macOS](https://img.shields.io/badge/macOS-Apple_Silicon-000000?logo=apple&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
@@ -64,7 +64,7 @@ on your computer: no accounts, no servers, no tracking.
 
 ## Download
 
-Ready builds are attached to every [release](https://github.com/OWNER/REPO/releases/latest).
+Ready builds are attached to every [release](https://github.com/AlexandrFedorenko/english-for-devs/releases/latest).
 
 | Platform                  | File                                                        |
 | ------------------------- | ----------------------------------------------------------- |
