@@ -52,3 +52,10 @@ next-env.d.ts
 
 # ONNX Runtime Web files, copied from node_modules by scripts/copy-ort.mjs
 /public/ort/
+
+# local tooling and agent notes
+/.claude/
+/CLAUDE.md
+/AGENTS.md
+/.idea/
+/.vscode/

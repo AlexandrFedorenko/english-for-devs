@@ -10,6 +10,7 @@ export async function generateMetadata({ params }: PageProps<"/lesson/[id]">) {
   return { title: lesson ? `${lesson.title} · Help English` : "Help English" };
 }
 
+/** One lesson, played step by step by LessonPlayer. */
 export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) {
   await connection();
   const { id } = await params;

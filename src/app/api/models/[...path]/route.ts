@@ -20,7 +20,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   ) {
     return new Response("Not found", { status: 404 });
   }
-  const file = path.join(ROOT(), ...parts);
+  // Scoped to the models folder above; tell the bundler not to trace the whole project.
+  const file = path.join(/* turbopackIgnore: true */ ROOT(), ...parts);
   try {
     const data = await fs.readFile(file);
     return new Response(new Uint8Array(data), {

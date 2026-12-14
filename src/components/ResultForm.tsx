@@ -2,6 +2,7 @@
 
 import { useActionState, useState, type ReactNode } from "react";
 
+/** Form bound to a server action that returns an error message or null; shows the error and a pending state. */
 export function ResultForm({
   action,
   label,
@@ -30,6 +31,7 @@ export function ResultForm({
   );
 }
 
+/** Text area for a written answer; `save` sends it with the form as `response`. */
 export function TaskResponse({
   label,
   placeholder,

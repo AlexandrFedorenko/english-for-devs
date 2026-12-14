@@ -1,5 +1,6 @@
 import { TaskRating, taskRatings } from "@/content/assessment";
 
+/** Self-rating radio buttons: independently / with support / not yet. */
 export function TaskRatingFields() {
   return (
     <fieldset className="space-y-2">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+/** Copies text (usually a ChatGPT prompt) to the clipboard. */
 export function CopyButton({
   text,
   label,

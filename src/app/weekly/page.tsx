@@ -20,6 +20,7 @@ const formatWeek = new Intl.DateTimeFormat("uk-UA", {
   timeZone: "UTC",
 });
 
+/** Weekly challenge: a short written or spoken task, one result per week. */
 export default async function WeeklyPage({ searchParams }: PageProps<"/weekly">) {
   const query = await searchParams;
   const week = weekKey();
@@ -121,8 +122,8 @@ export default async function WeeklyPage({ searchParams }: PageProps<"/weekly">)
           </ul>
         </section>
       )}
-      <Link href="/" className="btn">
-        До плану на сьогодні
+      <Link href="/homework" className="btn">
+        До домашніх завдань
       </Link>
     </div>
   );

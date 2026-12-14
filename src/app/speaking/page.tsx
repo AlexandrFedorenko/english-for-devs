@@ -92,6 +92,7 @@ function TopicCard({ topic }: { topic: SpeakingTopic }) {
   );
 }
 
+/** Speaking scenarios and practice formats with ready ChatGPT voice-mode prompts. */
 export default function SpeakingPage() {
   const byLevel = speakingLevels.map((level) => ({ level, groups: groupsOf(level) }));
 

@@ -6,6 +6,7 @@ import { getDeckIds } from "@/lib/progress";
 
 export const metadata = { title: "Фрази · Help English" };
 
+/** Phrasebook packs by situation; a pack can be added to the flashcards. */
 export default async function PhrasesPage() {
   await connection();
   const deck = getDeckIds();

@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+/** Practice skills tracked on the dashboard. */
 export const PracticeSkill = z.enum(["listening", "reading", "writing", "speaking", "fluency"]);
 export type PracticeSkill = z.infer<typeof PracticeSkill>;
 

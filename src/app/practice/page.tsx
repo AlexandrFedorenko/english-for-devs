@@ -167,6 +167,7 @@ function FluencyPractice({ lesson }: { lesson: Lesson }) {
   );
 }
 
+/** Practice by skill (reading, listening, writing, speaking, fluency) at a chosen level. */
 export default async function PracticePage({ searchParams }: PageProps<"/practice">) {
   const query = await searchParams;
   const skill = PracticeSkill.safeParse(query.skill).data ?? "listening";

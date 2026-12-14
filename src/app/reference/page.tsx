@@ -3,6 +3,7 @@ import { reference } from "@/content";
 
 export const metadata = { title: "Правила · Help English" };
 
+/** „Learn by heart“ tables: irregular verbs, tense map, prepositions. */
 export default function ReferencePage() {
   return (
     <div className="space-y-8">

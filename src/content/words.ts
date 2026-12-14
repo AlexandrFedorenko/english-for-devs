@@ -1519,6 +1519,7 @@ const wordPacksA1: WordPack[] = [
   },
 ];
 
+/** Thematic word packs (A1 and the combined list of all packs). */
 export const wordPacks: WordPack[] = [
   ...wordPacksA1,
   ...wordPacksA2,

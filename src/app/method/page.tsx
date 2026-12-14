@@ -110,6 +110,7 @@ const methods = [
   },
 ];
 
+/** „Як вчитися“: the learning techniques behind the course and their sources. */
 export default function MethodPage() {
   return (
     <article className="max-w-3xl space-y-8">

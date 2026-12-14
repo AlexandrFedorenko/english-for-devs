@@ -2,6 +2,7 @@
   "name": "help-english",
   "version": "0.1.0",
   "private": true,
+  "description": "Local-first English course for Ukrainian speakers, A0 to C2, as a desktop and web app.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -12,9 +13,9 @@
     "test:watch": "vitest",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "desktop:build": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs",
-    "desktop:build:win": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs --win",
-    "desktop:build:all": "HELP_ENGLISH_DESKTOP_BUILD=1 npm run build -- --webpack && node desktop/build.mjs --mac --win",
+    "desktop:build": "node desktop/build.mjs",
+    "desktop:build:win": "node desktop/build.mjs --win",
+    "desktop:build:all": "node desktop/build.mjs --mac --win",
     "voice:fetch": "node scripts/fetch-voice-model.mjs",
     "predev": "node scripts/copy-ort.mjs",
     "prebuild": "node scripts/copy-ort.mjs"
@@ -47,5 +48,6 @@
   },
   "engines": {
     "node": ">=22.13"
-  }
+  },
+  "license": "UNLICENSED"
 }

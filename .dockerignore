@@ -1,6 +1,13 @@
 node_modules
 .next
 .git
+.github
+.claude
 data
+build
+books
+models
+public/ort
+*.tsbuildinfo
 .env*
 !.env.example

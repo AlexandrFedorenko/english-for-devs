@@ -6,6 +6,7 @@ import { submitMistakeReview } from "@/app/actions";
 import type { MistakeItem } from "@/lib/progress";
 import { ExerciseView, type Outcome } from "./ExerciseView";
 
+/** Runs one batch of mistake-review exercises and records each result. */
 export function MistakeReview({ items, lexicon }: { items: MistakeItem[]; lexicon: string[] }) {
   // Keep the starting set visible even when a save refreshes the server-side queue.
   const [batch] = useState(items);

@@ -75,3 +75,21 @@ export const checkpointById: ReadonlyMap<string, Checkpoint> = new Map(
 export const checkpointAfter: ReadonlyMap<string, Checkpoint> = new Map(
   checkpoints.map((c) => [c.lessonIds[c.lessonIds.length - 1], c]),
 );
+
+export function findReadyCheckpoint(
+  completed: ReadonlySet<string>,
+  results: readonly { level: string; correct: number; total: number }[],
+  lessonId?: string,
+) {
+  return checkpoints.find(
+    ({ id, lessonIds, test }) =>
+      (!lessonId || lessonIds.includes(lessonId)) &&
+      lessonIds.every((lesson) => completed.has(lesson)) &&
+      !results.some(
+        (result) =>
+          result.level === id &&
+          result.total > 0 &&
+          Math.round((result.correct / result.total) * 100) >= test.passPercent,
+      ),
+  );
+}

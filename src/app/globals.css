@@ -219,3 +219,93 @@
     transform: none;
   }
 }
+
+/* The drawer slides independently of the page and keeps its trigger in place. */
+html {
+  scrollbar-gutter: stable;
+}
+
+html:has(.site-header[data-menu-open="true"]) {
+  overflow: hidden;
+}
+
+.site-menu-layer {
+  position: fixed;
+  inset: calc(3.5rem + 1px) 0 0;
+  z-index: 35;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0ms linear var(--dur);
+}
+
+.site-menu-layer[data-open="true"] {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0ms;
+}
+
+.site-menu-backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 48%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.site-menu-drawer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: min(18rem, 85vw);
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--border);
+  padding: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transform: translateX(calc(-100% - 2rem));
+  transition: transform 320ms var(--ease-out);
+}
+
+.site-menu-layer[data-open="true"] .site-menu-backdrop {
+  opacity: 1;
+}
+
+.site-menu-layer[data-open="true"] .site-menu-drawer {
+  transform: translateX(0);
+}
+
+.site-menu-layer:not([data-open="true"]) .site-menu-drawer {
+  transition-duration: var(--dur);
+}
+
+.menu-icon path {
+  transform-origin: 12px 12px;
+  transition:
+    transform var(--dur) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.site-header[data-menu-open="true"] .menu-icon-top {
+  transform: rotate(45deg) translateY(6px);
+}
+
+.site-header[data-menu-open="true"] .menu-icon-middle {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.site-header[data-menu-open="true"] .menu-icon-bottom {
+  transform: rotate(-45deg) translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-layer,
+  .site-menu-backdrop,
+  .site-menu-drawer,
+  .menu-icon path {
+    transition: none;
+  }
+}

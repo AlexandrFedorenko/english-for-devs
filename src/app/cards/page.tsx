@@ -13,9 +13,21 @@ const STATE_LABEL: Record<number, string> = {
   [State.Relearning]: "вивчається знову",
 };
 
-export default async function CardsPage() {
+/** Flashcard review (FSRS) and an overview of the learner's deck. */
+export default async function CardsPage({ searchParams }: PageProps<"/cards">) {
   await connection();
   const queue = getReviewQueue();
+  if ((await searchParams).mode === "quick") {
+    return (
+      <div className="mx-auto max-w-2xl space-y-6">
+        <header className="space-y-2">
+          <h1 className="text-3xl">Коротке повторення</h1>
+          <p className="text-muted">До п’яти карток із твоєї черги.</p>
+        </header>
+        <CardReview key="quick" initialQueue={queue.slice(0, 5)} quick />
+      </div>
+    );
+  }
   const deck = getDeck();
   // Server component: reading the clock once per request is intended.
   const now = new Date().getTime();
@@ -39,7 +51,7 @@ export default async function CardsPage() {
       </header>
 
       <div className="mx-auto max-w-2xl">
-        <CardReview initialQueue={queue} />
+        <CardReview key="full" initialQueue={queue} />
       </div>
 
       <section className="space-y-3">

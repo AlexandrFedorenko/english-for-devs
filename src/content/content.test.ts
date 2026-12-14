@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkText } from "@/lib/check";
-import { checkpoints } from "./checkpoints";
+import { checkpoints, findReadyCheckpoint } from "./checkpoints";
 import {
   cards,
   courseOrder,
@@ -279,6 +279,20 @@ describe("word packs", () => {
 });
 
 describe("checkpoints", () => {
+  it("offers a check after the whole block and keeps it available until it is passed", () => {
+    const [checkpoint] = checkpoints;
+    const completed = new Set(checkpoint.lessonIds.slice(0, -1));
+    expect(findReadyCheckpoint(completed, [])).toBeUndefined();
+    completed.add(checkpoint.lessonIds.at(-1)!);
+    const weakAttempt = { level: checkpoint.id, correct: 4, total: 10 };
+    expect(findReadyCheckpoint(completed, [weakAttempt], checkpoint.lessonIds[0])?.id).toBe(
+      checkpoint.id,
+    );
+    expect(findReadyCheckpoint(completed, [weakAttempt])?.id).toBe(checkpoint.id);
+    expect(
+      findReadyCheckpoint(completed, [weakAttempt, { ...weakAttempt, correct: 7 }]),
+    ).toBeUndefined();
+  });
   it("cover every written lesson exactly once, about every four lessons", () => {
     const covered = checkpoints.flatMap((c) => c.lessonIds);
     expect(new Set(covered).size).toBe(covered.length);

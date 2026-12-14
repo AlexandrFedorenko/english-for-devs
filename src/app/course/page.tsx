@@ -7,6 +7,7 @@ import { getLessonProgress, getTestResults } from "@/lib/progress";
 
 export const metadata = { title: "Курс · Help English" };
 
+/** Course map A0–C2 with progress per level and lesson. */
 export default async function CoursePage() {
   await connection();
   const progress = getLessonProgress();

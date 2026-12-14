@@ -3,6 +3,7 @@
 import { useTransition } from "react";
 import { learnPack } from "@/app/actions";
 
+/** Adds a word or phrase pack to the flashcard deck. */
 export function AddPackButton({
   packId,
   added,

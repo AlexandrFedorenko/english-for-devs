@@ -1,207 +1,226 @@
+<div align="center">
+
+<img src="desktop/icon.png" alt="Help English" width="96" height="96" />
+
 # Help English
 
-A personal, local-first English course for Ukrainian speakers from zero to C2, with an IT bias.
-Runs as a desktop app on macOS and Windows 10/11, or as a web app.
-One place for the daily 20–30 minutes: a rule, exercises with instant checking, flashcards
-with spaced repetition, reading, a ready-made speaking prompt and listening links.
+**A local-first English course for Ukrainian speakers, from zero to C2, with an IT bias.**
+Desktop app for macOS and Windows, or a web app you run yourself.
 
-The interface and all explanations are in Ukrainian.
+[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![Desktop builds](https://github.com/OWNER/REPO/actions/workflows/desktop.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/desktop.yml)
+[![Latest release](https://img.shields.io/github/v/release/OWNER/REPO?display_name=tag&sort=semver)](https://github.com/OWNER/REPO/releases/latest)
 
-## What is inside
+![macOS](https://img.shields.io/badge/macOS-Apple_Silicon-000000?logo=apple&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-built--in-003B57?logo=sqlite&logoColor=white)
+![Node](https://img.shields.io/badge/Node-%E2%89%A522.13-5FA04E?logo=nodedotjs&logoColor=white)
 
-| Area                  | What it does                                                                                                                                                                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Lessons**           | Five steps: rule → exercises → words → reading → speaking & listening                                                                                                                                                                                   |
-| **Exercises**         | Multiple choice, gap fill, sentence building, translation, dictation, free writing                                                                                                                                                                      |
-| **Checking**          | Deterministic: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, and authored explanations for predictable mistakes                                                                               |
-| **Flashcards**        | Words from finished lessons, scheduled by FSRS (90% target retention, max 10 new cards a day)                                                                                                                                                           |
-| **Word packs**        | Thematic vocabulary on top of lesson words (680 words in 34 packs: 200 for A1, 140 for A2, 160 for B1 and 180 for B2, including three AI packs — basics, agents and RAG, quality and release); a pack can be added to the flashcard deck                |
-| **Phrasebook**        | 119 ready-made phrases in 11 packs by situation (stand-up, calls, code review, small talk, explaining AI to non-technical people, discussing agents and evals in the team); a pack can be added to the flashcard deck                                   |
-| **Speaking practice** | 104 stand-alone role-play scenarios for ChatGPT voice mode (A1–C2: work, interviews, clients, travel, small talk, plus AI systems and agents) with useful phrases and a copy-ready prompt, plus six universal practice formats and a short how-to guide |
-| **Tenses**            | One card per tense: forms, uses, markers, typical mistakes, contrast with Ukrainian, a short drill; plus "which of the two" tables                                                                                                                      |
-| **Reference**         | Things to learn by heart: irregular verbs grouped by pattern, tense map, prepositions                                                                                                                                                                   |
-| **Level tests**       | A final test per level with a pass mark and a list of lessons to repeat                                                                                                                                                                                 |
-| **Checkpoints**       | A short test after every four lessons, built from those lessons' exercises; B2–C2 level tests add scored listening and reading and self-checked writing and speaking                                                                                    |
-| **Placement test**    | Six questions per level from A0 to C2; suggests the lesson to start from                                                                                                                                                                                |
-| **Pronunciation**     | Say a phrase aloud: Whisper base.en recognizes it offline and highlights unclear words; listen-and-repeat pauses in dialogues and texts                                                                                                                 |
-| **Own answers**       | "Мій варіант теж правильний" accepts a correct alternative answer from then on                                                                                                                                                                          |
-| **Desktop extras**    | Daily reminder with today's plan, tray icon, launch at login, sync through a cloud folder, DMG and Windows installer, update check                                                                                                                      |
+</div>
 
-Course map: all 133 lessons across A0–C2 are written (`src/content/levels.ts`): A0 (9), A1 (24),
-A2 (26), B1 (27), B2 (26), C1 (12) and C2 (9), and every level ends with a final test. Every lesson
-follows the book-based format: goals, an opening dialogue with a mistake to spot, the rule in one
-sentence, traps for Ukrainian speakers, a summary with a bridge to the next lesson and a self-check.
-See [docs/curriculum-plan.md](docs/curriculum-plan.md) for what each reference book contributed.
+---
 
-**Voice.** English is read aloud by an offline neural voice (Kokoro-82M on ONNX Runtime) with six
-American and British voices to choose from in **Налаштування**; dialogues use two voices.
-Clips are cached on disk. Without the model the app falls back to the best system voice.
+One place for the daily 20–30 minutes: a rule, exercises with instant checking, flashcards with
+spaced repetition, reading, listening with an offline neural voice, a pronunciation check and a
+ready-made speaking prompt. The interface and all explanations are in Ukrainian. Everything runs
+on your computer: no accounts, no servers, no tracking.
 
-**Writing feedback** compares your text with a sample and gives a ready-to-paste request for a
-detailed ChatGPT review; every lesson also has a ChatGPT conversation prompt.
+## Contents
 
-**Today** combines recall, the next course lesson, and one suggested practice. The suggestion
-uses the least practiced skill over the last seven days. **Practice** works across A0–B2 and
-includes reading, listening, writing, conversation, and timed retelling. Use the level and
-material controls to revisit a topic. Mark each practice when finished to record it in SQLite.
+- [Features](#features)
+- [Download](#download)
+- [Run from source](#run-from-source)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [Design decisions](#design-decisions)
+- [Continuous integration and releases](#continuous-integration-and-releases)
+- [Your data](#your-data)
+- [Adding a lesson](#adding-a-lesson)
+- [Method and sources](#method-and-sources)
 
-**Mistake review** uses existing wrong answers from lesson exercises to build batches of up to
-five. A correct answer schedules another review after 1, 3 and 7 days, with a similar exercise
-from the lesson when available. An incorrect review restarts that sequence. Reviews are stored
-in SQLite. Unfinished lessons retain their active step, exercise progress, and current writing
-draft in the browser. Completing the lesson clears that browser session.
+## Features
 
-**Skill check** saves a suggested practice level separately for listening, reading, writing,
-and speaking. Reading and listening use two comprehension questions. For writing and speaking,
-rate your own work using the criteria on the page. **Weekly challenge** alternates a short
-written and spoken task. It opens on Monday in the Kyiv time zone and keeps one result per week
-in SQLite, with the latest eight visible in the history.
+| Area               | What it does                                                                                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Course**         | 133 lessons A0–C2 (A0 9, A1 24, A2 26, B1 27, B2 26, C1 12, C2 9); every level ends with a final test                                           |
+| **Lessons**        | Goals → dialogue with a mistake to spot → rule → exercises → words → reading → speaking and listening → summary and self-check                  |
+| **Exercises**      | Multiple choice, gap fill, sentence building, translation, dictation, free writing                                                              |
+| **Checking**       | Deterministic and local: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, authored hints |
+| **Flashcards**     | FSRS scheduling (90% target retention, up to 10 new cards a day); lesson words, word packs, phrases and your own cards in one queue             |
+| **Word packs**     | 680 words in 34 thematic packs (A1–B2, including three AI packs)                                                                                |
+| **Phrasebook**     | 119 phrases in 11 packs by situation: stand-up, calls, code review, small talk, explaining AI                                                   |
+| **Speaking**       | 104 role-play scenarios A1–C2 with a copy-ready prompt for ChatGPT voice mode                                                                   |
+| **Mistake review** | Wrong answers come back after 1, 3 and 7 days, with a similar exercise when available                                                           |
+| **Tests**          | Placement test, a checkpoint after every four lessons, level tests; B2–C2 add listening, reading, writing and speaking                          |
+| **Homework**       | Weekly writing or speaking challenge, ready checkpoints and reviews due today                                                                   |
+| **Voice**          | Offline neural voice (Kokoro-82M, six US and UK voices) with an on-disk cache; falls back to the system voice                                   |
+| **Pronunciation**  | Say a phrase aloud: Whisper base.en recognises it offline and highlights unclear words                                                          |
+| **Reference**      | Tense guide with contrasts, irregular verbs, prepositions                                                                                       |
+| **Desktop extras** | Daily reminder with today's plan, tray icon, launch at login, sync through a cloud folder, backup and restore, update check                     |
 
-**Personal cards** add your own English words or phrases to the shared FSRS queue. Add a
-Ukrainian recall cue and optionally a sentence with one occurrence of the target. The queue
-hides the target in that sentence until you reveal the answer. Archiving pauses reviews and
-keeps the schedule. Editing the example or note keeps the schedule, while changing the word
-or recall cue resets it.
+## Download
 
-## Run
+Ready builds are attached to every [release](https://github.com/OWNER/REPO/releases/latest).
 
-Requires Node 22.13+ (the app uses the SQLite built into Node). After cloning, download the
-voice model once (about 90 MB; optional, the app works without it):
+| Platform                  | File                                                        |
+| ------------------------- | ----------------------------------------------------------- |
+| macOS 12+ (Apple Silicon) | `Help-English-macOS-arm64.dmg` (or the `.zip`)              |
+| Windows 10/11 (x64)       | `Help-English-Setup-<version>.exe` (or the portable `.zip`) |
+
+The apps are not signed with a paid developer certificate, so the system asks once:
+
+- **macOS:** open the `.dmg`, drag Help English to Applications, then right-click the app →
+  **Open**. On macOS 15+ use **System Settings → Privacy & Security → Open Anyway**.
+- **Windows:** SmartScreen may show a warning: **More info → Run anyway**. The installer is per
+  user and adds Start menu and desktop shortcuts.
+
+## Run from source
+
+Requirements: **Node.js 22.13+** (the app uses the SQLite module built into Node) and npm.
 
 ```bash
 npm install
-npm run voice:fetch
+npm run voice:fetch   # optional: offline voice and speech models, about 170 MB
+npm run dev           # http://localhost:3000
 ```
 
-### Desktop app (macOS and Windows)
+Without the models the app still works: it reads aloud with the system voice, and the
+pronunciation check needs the Whisper model.
 
-| Command                     | Result in `build/desktop/`                                 |
-| --------------------------- | ---------------------------------------------------------- |
-| `npm run desktop:build`     | macOS app, `Help-English-macOS-<arch>.dmg` and `.zip`      |
-| `npm run desktop:build:win` | Windows app, `Help-English-Setup-<version>.exe` and `.zip` |
-| `npm run desktop:build:all` | both                                                       |
-
-Both are built from a Mac: the server runs on Electron's own Node, and the only native module
-(ONNX Runtime for the voice) ships prebuilt binaries for each platform.
-
-- **macOS:** open the `.dmg` and drag Help English to Applications. The app is signed ad hoc, so
-  on another Mac open it the first time with right-click → Open.
-- **Windows:** run `Help-English-Setup-<version>.exe`; it installs for the current user and adds
-  Start menu and desktop shortcuts. The portable `.zip` also works. The app is not signed, so SmartScreen may ask once:
-  More info → Run anyway.
-
-Closing the window quits the app completely. Progress is saved after every action in the
-per-user data folder (`~/Library/Application Support/Help English` or
-`%APPDATA%\Help English`): the SQLite database, a daily automatic copy (last 14 kept in
-`backups/`), the voice cache, window size and a log file. **Файл → Зберегти резервну копію** and
-**Файл → Відновити з копії** move progress between computers.
-
-### Web app
-
-```bash
-npm run dev            # http://localhost:3000
-```
-
-Or with Docker:
+**Docker** (web version, progress in `./data`):
 
 ```bash
 docker compose up --build   # http://localhost:3000
 ```
 
-Progress is stored in one SQLite file, `data/app.db` (git-ignored). Copy it to back up; delete it to start over.
+**Desktop app** from source (results in `build/desktop/`):
+
+```bash
+npm run desktop:build       # macOS app for this Mac: .dmg and .zip
+npm run desktop:build:win   # Windows: Setup .exe and .zip (on macOS or Windows)
+npm run desktop:build:all   # both, from a Mac
+```
 
 ## Scripts
 
-| Command                            | Purpose                           |
-| ---------------------------------- | --------------------------------- |
-| `npm run dev` / `build` / `start`  | Next.js                           |
-| `npm run check`                    | lint + typecheck + tests          |
-| `npm run test`                     | unit tests and content validation |
-| `npm run format`                   | Prettier                          |
-| `npm run voice:fetch`              | download the neural voice model   |
-| `npm run desktop:build[:win/:all]` | desktop apps                      |
+| Command                               | Purpose                                                  |
+| ------------------------------------- | -------------------------------------------------------- |
+| `npm run dev` / `build` / `start`     | Next.js development server, production build and server  |
+| `npm run check`                       | Lint, typecheck and tests: run before every commit       |
+| `npm run lint`                        | ESLint                                                   |
+| `npm run typecheck`                   | Route types and `tsc --noEmit`                           |
+| `npm test`                            | Unit tests and content validation (Vitest)               |
+| `npm run format`                      | Prettier                                                 |
+| `npm run voice:fetch`                 | Download the offline voice and speech-recognition models |
+| `npm run desktop:build[:win \| :all]` | Desktop apps                                             |
 
-## Architecture
+## Project structure
 
-```
+```text
 src/
-  content/            learning material as typed data (versioned in git)
-    types.ts          Zod schemas: Lesson, Exercise, Card, LevelTest…
-    levels.ts         full course map A0–C2
-    lessons/<level>/  one file per lesson
-    tests/            final test per level
-    tenses.ts         tense guide and contrasts
-    words.ts          thematic word packs
-    phrases.ts        phrasebook packs
-    speaking.ts       speaking modes and guide; scenarios in speaking/<level>.ts
-    reference.ts      "learn by heart" tables
-    index.ts          registry + derived lookups
+  app/                  Next.js routes, server actions (actions.ts) and API routes
+    api/speech/         neural voice: text → WAV
+    api/models/         serves the Whisper model to the browser
+    api/today/          today's plan for the desktop reminder
+  components/           React components
+    exercise/           answer inputs, free writing, feedback
+    lesson/             lesson content steps: words, reading, practice
+  content/              the course as typed data, validated by Zod
+    types.ts            schemas: Lesson, Exercise, Card, LevelTest…
+    levels.ts           course map A0–C2
+    lessons/<level>/    lessons, one unit per file
+    tests/              level tests and exams
+    speaking/           speaking scenarios per level
+    index.ts            registry and derived lookups
   lib/
-    check.ts          answer checking (pure, unit-tested)
-    srs.ts            FSRS scheduling wrapper
-    db.ts             SQLite connection + migrations
-    progress.ts       all reads/writes of personal progress
-    tts/              offline neural voice: phonemes, ONNX inference, disk cache
-  app/                routes, server actions, /api/speech
-desktop/              Electron shell (main.mjs) and packaging (build.mjs)
-scripts/              voice model download
-docs/                 curriculum plan
-  components/         lesson player, exercise views, card review, test runner
+    check.ts            answer checking (pure, unit-tested)
+    srs.ts              FSRS scheduling
+    db.ts               SQLite connection and migrations
+    progress/           personal progress: lessons, cards, mistakes, tests, stats
+    tts/                offline neural voice: phonemes, ONNX inference, disk cache
+desktop/
+  main.mjs              Electron entry point
+  app/                  server process, window, menu, backup, sync, reminders, updates
+  build.mjs             packaging: .app/.dmg, Windows installer and .zip
+scripts/                model download, ONNX Runtime Web copy
+docs/                   curriculum plan and book cross-check
+.github/workflows/      CI and desktop builds
 ```
 
-Design decisions:
+## Design decisions
 
 - **Content is code.** Lessons are TypeScript objects validated by Zod, so a broken lesson fails
-  `npm test` instead of failing in front of the learner. Tests also assert that every exercise
+  `npm test` instead of failing in front of the learner. Tests also check that every exercise
   accepts its own answers and rejects its own listed mistakes.
-- **Progress is data.** Only personal state lives in SQLite; the two never mix, so content can be
-  updated with `git pull` without touching progress.
+- **Progress is data.** Only personal state lives in SQLite. Content and progress never mix, so
+  the course can be updated without touching progress. Ids of published lessons and cards never
+  change.
 - **Local and deterministic.** Everything with a known answer is checked locally and instantly.
   Free writing is compared with a sample; a detailed review is one copy-paste away in ChatGPT.
+- **One codebase, two shells.** The desktop app runs the same Next.js standalone server inside
+  Electron's own Node (no extra runtime) on a fixed local port.
+
+## Continuous integration and releases
+
+| Workflow                                       | When                          | What                                           |
+| ---------------------------------------------- | ----------------------------- | ---------------------------------------------- |
+| [`ci.yml`](.github/workflows/ci.yml)           | push to `main`, pull requests | lint, typecheck, tests, production build       |
+| [`desktop.yml`](.github/workflows/desktop.yml) | tag `v*`, or run manually     | macOS (Apple Silicon) and Windows (x64) builds |
+
+To publish a release:
+
+```bash
+npm version patch            # or minor / major: updates package.json and creates the tag
+git push --follow-tags
+```
+
+The desktop workflow checks that the tag matches `package.json`, builds both apps, and attaches
+the `.dmg`, `.exe` and `.zip` files to a GitHub release. Installed apps check the latest release
+of the repository once a day and offer the download page.
+
+## Your data
+
+| Where            | Path                                                                 |
+| ---------------- | -------------------------------------------------------------------- |
+| Desktop, macOS   | `~/Library/Application Support/Help English`                         |
+| Desktop, Windows | `%APPDATA%\Help English`                                             |
+| Web / Docker     | `data/app.db` (set `DATABASE_PATH` to change it, see `.env.example`) |
+
+The desktop folder holds the SQLite database, daily automatic copies (the last 14 in `backups/`),
+the voice cache, window settings and a log. **Файл → Зберегти резервну копію** and
+**Файл → Відновити з копії** move progress between computers; **Папка синхронізації** keeps two
+computers in step through iCloud Drive, Dropbox, Google Drive or OneDrive.
+
+Unfinished lessons keep their step, answers and writing draft in the browser until the lesson
+is completed.
 
 ## Adding a lesson
 
-1. Copy an existing file in `src/content/lessons/`, keep the id from `levels.ts` (e.g. `a1-01`).
-2. Register it in `src/content/index.ts`.
-3. Run `npm test` — the content tests will point at anything inconsistent.
+1. Add the lesson to a file in `src/content/lessons/<level>/`; use the id planned in
+   `src/content/levels.ts` (for example `a1-01`).
+2. Register the file in `src/content/index.ts` if it is new.
+3. Run `npm test`: the content tests point at anything inconsistent.
 
 For gap and translation exercises, list predictable wrong answers in `mistakes` with a short
 reason: that is what makes feedback specific instead of just "wrong".
 
-## Method
+## Method and sources
 
-The **Як вчитися** page links nine techniques to exercises and sources, including Paul Nation's
-[Four Strands](https://doi.org/10.2167/illt039.0), research on
-[retrieval](https://doi.org/10.1126/science.1152408) and
+The **Як вчитися** page links each technique to the exercises that use it and to its source,
+including Paul Nation's [Four Strands](https://doi.org/10.2167/illt039.0), research on
+[retrieval practice](https://doi.org/10.1126/science.1152408) and
 [spaced practice](https://doi.org/10.1111/lang.12479), and the
 [CEFR self-assessment grid](https://europass.europa.eu/en/common-european-framework-reference-language-skills).
-The dashboard counts days practiced by skill. Use a fresh task without a sample to check what
-you can do independently. In-app listening uses the offline neural voice and links to recordings
-for additional practice. Written drafts stay on the page during practice.
 
-The syllabus was cross-checked against the contents of English File 4th edition
-(Elementary to Intermediate), the CEFR grammar lists at test-english.com and the
-British Council LearnEnglish level pages. Lesson design follows what Busuu documents
-about its own method: one communicative goal per lesson, language taught in chunks,
-controlled practice (gap fill, multiple choice, dictation, reordering) before free
-practice (writing with feedback), and vocabulary review driven by how well each item
-is remembered.
-
-Vocabulary target: the Oxford 3000 puts about 900 words at A1, 800 at A2 and 700 at B1.
-Lessons alone give roughly 12 words each, so thematic word packs are added on top of them;
-a content test guarantees that no word is repeated between lessons and packs.
-
-- Grammar order follows the CEFR progression used by mainstream coursebooks
-  (English File, Essential Grammar in Use / English Grammar in Use) and the British Council
-  level syllabus; vocabulary is biased towards everyday IT work.
+- Grammar order follows the CEFR progression of mainstream coursebooks and the British Council
+  level syllabus; vocabulary is biased towards everyday IT work (Oxford 3000 targets per level).
 - Explanations contrast English with Ukrainian where learners predictably transfer the wrong
   pattern (missing _to be_, articles, word order in questions, _свій_).
 - Flashcards test production (Ukrainian → English) inside a sentence, one target per card.
-- Wrong exercises come back once at the end of the set.
-- Listening links point to graded material with transcripts (British Council LearnEnglish, ELLLO).
-
-### Updates
-
-Once the project has a GitHub repository, set `"helpEnglish": { "releases": "owner/repo" }` in
-`package.json` and attach the DMG and Setup files to a GitHub release with a version tag
-(`v0.2.0`). The app checks the latest release once a day and offers the download page.
+- All texts, dialogues and exercises are original. Reference books shaped the structure and
+  order of topics only; see [docs/curriculum-plan.md](docs/curriculum-plan.md) and
+  [docs/book-check.md](docs/book-check.md).

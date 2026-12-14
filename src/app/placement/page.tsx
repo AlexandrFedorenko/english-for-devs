@@ -4,6 +4,7 @@ import { PLACEMENT_PASS, PLACEMENT_PER_LEVEL, placement } from "@/content/placem
 
 export const metadata = { title: "З чого почати · Help English" };
 
+/** Placement test: six questions per level, suggests the lesson to start from. */
 export default function PlacementPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">

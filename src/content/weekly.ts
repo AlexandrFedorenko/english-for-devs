@@ -208,6 +208,7 @@ const tasks: Record<LevelId, readonly WeeklyTask[]> = {
   ],
 };
 
+/** Task of the week for a level; writing and speaking alternate by week. */
 export function getWeeklyTask(week: string, level: LevelId) {
   const ordinal = Math.floor(Date.parse(week) / (7 * 24 * 60 * 60 * 1000));
   const levelTasks = tasks[level];

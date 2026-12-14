@@ -7,6 +7,7 @@ import { getDb } from "./db";
 import { exampleMatches } from "./personal-card-text";
 import { newCard, serialize } from "./srs";
 
+/** Validation of a personal card as submitted by the form. */
 export const PersonalCardFields = z
   .object({
     en: z.string().trim().min(1).max(160).regex(/[a-z]/i),

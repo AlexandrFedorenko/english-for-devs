@@ -7,6 +7,7 @@ import { getPersonalCard, getPersonalCards } from "@/lib/personal-cards";
 
 export const metadata = { title: "Мої картки · Help English" };
 
+/** The learner's own cards: add, edit and archive. */
 export default async function PersonalCardsPage({ searchParams }: PageProps<"/cards/personal">) {
   const query = await searchParams;
   const editId = typeof query.edit === "string" ? query.edit : undefined;

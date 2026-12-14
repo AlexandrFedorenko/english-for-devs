@@ -11,6 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/checkpoint/[id]">
   };
 }
 
+/** Checkpoint test after every four lessons, built from their exercises. */
 export default async function CheckpointPage({ params }: PageProps<"/checkpoint/[id]">) {
   const checkpoint = checkpointById.get((await params).id);
   if (!checkpoint) notFound();

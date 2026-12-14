@@ -1,0 +1,89 @@
+name: Desktop builds
+
+# Builds the macOS and Windows apps.
+#   - on every push of a version tag (v1.2.3): builds and publishes a GitHub release;
+#   - manually (Actions → Desktop builds → Run workflow): builds and keeps the
+#     files as workflow artifacts only.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS (Apple Silicon)
+            os: macos-latest
+            target: --mac=arm64
+          - name: Windows (x64)
+            os: windows-latest
+            target: --win=x64
+    env:
+      HELP_ENGLISH_RELEASES: ${{ github.repository }}
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check that the tag matches package.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - name: Cache offline voice and speech models
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: models-${{ hashFiles('scripts/fetch-voice-model.mjs') }}
+
+      - run: npm run voice:fetch
+
+      - name: Build the desktop app
+        run: node desktop/build.mjs ${{ matrix.target }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: help-english-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            build/desktop/*.dmg
+            build/desktop/*.zip
+            build/desktop/*.exe
+
+  release:
+    name: GitHub release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

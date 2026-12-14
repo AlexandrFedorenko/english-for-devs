@@ -13,6 +13,7 @@ interface AssessmentResult {
   correct: number | null;
 }
 
+/** Latest skill-check result per skill (listening, reading, writing, speaking). */
 export function getSkillAssessments() {
   const rows = getDb()
     .prepare(

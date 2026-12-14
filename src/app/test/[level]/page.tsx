@@ -4,6 +4,7 @@ import { TestRunner } from "@/components/TestRunner";
 import { levels, lexicon, lessons, tests } from "@/content";
 import { LevelId } from "@/content/types";
 
+/** Final test of a level with a pass mark and lessons to repeat. */
 export default async function TestPage({ params }: PageProps<"/test/[level]">) {
   const parsed = LevelId.safeParse((await params).level);
   const test = parsed.success ? tests.get(parsed.data) : undefined;

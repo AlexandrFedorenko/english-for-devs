@@ -14,6 +14,7 @@ interface Props {
   titles: Record<string, string>;
 }
 
+/** Runs the placement test level by level and suggests where to start. */
 export function PlacementRunner({ sections, pass, order, lexicon, titles }: Props) {
   const lex = useMemo(() => new Set(lexicon), [lexicon]);
   const [section, setSection] = useState(0);

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+/** Timer for timed retelling: the same story told again in shorter rounds. */
 export function RetellTimer({ rounds }: { rounds: number[] }) {
   const [round, setRound] = useState(0);
   const [remaining, setRemaining] = useState(rounds[0]);

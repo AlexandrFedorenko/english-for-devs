@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { emptyLessonSession, readLessonSession } from "./lesson-session";
+import {
+  emptyLessonSession,
+  findLessonResume,
+  lessonSessionKey,
+  readLessonSession,
+} from "./lesson-session";
 
 describe("unfinished lesson", () => {
   const signature = "working-lesson";
@@ -25,5 +30,21 @@ describe("unfinished lesson", () => {
     ]) {
       expect(readLessonSession(raw, signature, 3)).toEqual(empty);
     }
+  });
+
+  it("resumes older saved work and prefers the most recently opened unfinished lesson", () => {
+    const candidates = ["a0-01", "a0-02"].map((id) => ({ id, title: id, signature, total: 3 }));
+    const data = new Map([[lessonSessionKey("a0-01"), JSON.stringify({ ...empty, step: 3 })]]);
+    const storage = { getItem: (key: string) => data.get(key) ?? null };
+    expect(findLessonResume(candidates, storage)).toMatchObject({ id: "a0-01", step: 3 });
+
+    data.set(lessonSessionKey("a0-02"), JSON.stringify({ ...empty, updatedAt: 100 }));
+    expect(findLessonResume(candidates, storage)).toMatchObject({ id: "a0-02", step: 0 });
+    data.set(
+      lessonSessionKey("a0-02"),
+      JSON.stringify({ ...empty, signature: "obsolete", updatedAt: 200 }),
+    );
+    expect(findLessonResume(candidates, storage)).toMatchObject({ id: "a0-01", step: 3 });
+    expect(findLessonResume(candidates.slice(1), storage)).toBeUndefined();
   });
 });

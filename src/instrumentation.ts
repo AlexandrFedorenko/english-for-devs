@@ -1,3 +1,4 @@
+/** Next.js start-up hook: loads the offline voice model in the background. */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   const { warmUpSpeech } = await import("@/lib/tts/engine");

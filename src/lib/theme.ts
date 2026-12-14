@@ -1,3 +1,4 @@
+/** Theme choice in localStorage; `initializeTheme` runs before paint to avoid a flash. */
 export const themeStorageKey = "help-english:theme";
 
 export const initializeTheme = `

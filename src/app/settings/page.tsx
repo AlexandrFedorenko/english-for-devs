@@ -5,6 +5,7 @@ import { speechAvailable } from "@/lib/tts/engine";
 
 export const metadata = { title: "Налаштування · Help English" };
 
+/** Settings: voice, theme and, in the desktop app, reminders and sync. */
 export default async function SettingsPage() {
   await connection();
   return (

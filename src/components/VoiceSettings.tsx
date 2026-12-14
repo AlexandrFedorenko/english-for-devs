@@ -7,6 +7,7 @@ import { getVoiceChoice, setVoiceChoice, speak, type VoiceChoice } from "./Speak
 const sample = "Hi! I'm your English voice. Let's practise a little every day.";
 const subscribe = () => () => {};
 
+/** Voice picker: the offline neural voices or the system voice, with a sample. */
 export function VoiceSettings({ neuralInstalled }: { neuralInstalled: boolean }) {
   const saved = useSyncExternalStore(subscribe, getVoiceChoice, () => null);
   const [choice, setChoice] = useState<VoiceChoice | null>(null);

@@ -6,6 +6,7 @@ import { lessons, lexicon, tenseContrasts, tenses } from "@/content";
 
 export const metadata = { title: "Часи · Help English" };
 
+/** Tense guide: one card per tense and „which of the two“ contrasts. */
 export default function TensesPage() {
   const lex = [...lexicon];
 

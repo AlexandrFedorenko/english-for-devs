@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { assessments, AssessmentSkill, TaskRating } from "@/content/assessment";
+import { findReadyCheckpoint } from "@/content/checkpoints";
 import { PracticeSkill } from "@/content/practice";
 import { LevelId } from "@/content/types";
 import { lookup } from "@/lib/glossary";
@@ -17,7 +18,9 @@ import {
   addPack,
   completeLesson,
   completePractice,
+  getLessonProgress,
   getReviewQueue,
+  getTestResults,
   rateCard,
   recordAttempt,
   recordMistakeReview,
@@ -45,6 +48,7 @@ const Attempt = z.object({
   answer: z.string().max(4000),
 });
 
+/** Records one exercise attempt; wrong ones feed the mistake review. */
 export async function logAttempt(input: z.infer<typeof Attempt>): Promise<void> {
   const a = Attempt.parse(input);
   recordAttempt(a.lessonId, a.exerciseId, a.verdict, a.answer);
@@ -67,9 +71,15 @@ export async function submitMistakeReview(
   });
 }
 
-export async function finishLesson(lessonId: string, score: number): Promise<void> {
+export async function finishLesson(lessonId: string, score: number) {
   completeLesson(z.string().parse(lessonId), z.number().min(0).max(100).parse(score));
+  const checkpoint = findReadyCheckpoint(
+    new Set(getLessonProgress().keys()),
+    getTestResults(),
+    lessonId,
+  );
   revalidatePath("/", "layout");
+  return { checkpointId: checkpoint?.id };
 }
 
 export async function finishPractice(skill: string): Promise<void> {

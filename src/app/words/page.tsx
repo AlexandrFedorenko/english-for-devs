@@ -6,6 +6,7 @@ import { getDeckIds } from "@/lib/progress";
 
 export const metadata = { title: "Слова · Help English" };
 
+/** Thematic word packs on top of lesson words; a pack can be added to the flashcards. */
 export default async function WordsPage() {
   await connection();
   const deck = getDeckIds();

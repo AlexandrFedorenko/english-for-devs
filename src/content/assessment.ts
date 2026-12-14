@@ -2,6 +2,7 @@ import { z } from "zod";
 import { PracticeSkill } from "./practice";
 import { levelIds, type LevelId } from "./types";
 
+/** Skills measured by the skill check (all practice skills except fluency). */
 export const AssessmentSkill = PracticeSkill.exclude(["fluency"]);
 export type AssessmentSkill = z.infer<typeof AssessmentSkill>;
 

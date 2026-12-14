@@ -12,6 +12,7 @@ import { getNextLessonId } from "@/lib/progress";
 
 export const metadata = { title: "Самоперевірка · Help English" };
 
+/** Skill check: a suggested level per skill from short tasks and self-rating. */
 export default async function AssessmentPage({ searchParams }: PageProps<"/assessment">) {
   const query = await searchParams;
   const skill = AssessmentSkill.safeParse(query.skill).data ?? "listening";

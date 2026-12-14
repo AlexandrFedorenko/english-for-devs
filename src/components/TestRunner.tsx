@@ -5,7 +5,8 @@ import { useMemo, useState, useTransition } from "react";
 import { submitTest } from "@/app/actions";
 import type { ChoiceExercise, Exam, LevelTest, TestQuestion } from "@/content/types";
 import { CopyButton } from "./CopyButton";
-import { ExerciseView, writingReviewPrompt, type Outcome } from "./ExerciseView";
+import { ExerciseView, type Outcome } from "./ExerciseView";
+import { writingReviewPrompt } from "./exercise/Write";
 import { Rich } from "./Rich";
 import { SpeakButton } from "./Speak";
 
@@ -50,6 +51,7 @@ function itemsOf(test: LevelTest): Item[] {
   ];
 }
 
+/** Runs a level test or checkpoint and shows the score and lessons to repeat. */
 export function TestRunner({
   test,
   lexicon,

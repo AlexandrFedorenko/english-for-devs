@@ -120,6 +120,7 @@ const testList: LevelTest[] = [a0Test, a1Test, a2Test, b1Test, b2Test, c1Test, c
 export { levels, phrasePacks, reference, tenseContrasts, tenses, wordPacks };
 export { speakingCategories, speakingGuide, speakingLevels, speakingModes, speakingTopics };
 
+/** Content registry: every lesson by id, plus derived lookups. */
 export const lessons: ReadonlyMap<string, Lesson> = new Map(lessonList.map((x) => [x.id, x]));
 export const tests: ReadonlyMap<LevelId, LevelTest> = new Map(testList.map((x) => [x.level, x]));
 

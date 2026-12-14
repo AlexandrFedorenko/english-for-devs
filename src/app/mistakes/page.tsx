@@ -5,6 +5,7 @@ import { getMistakeQueue } from "@/lib/progress";
 
 export const metadata = { title: "Робота над помилками · Help English" };
 
+/** Mistake review: wrong answers from lessons come back on a 1-3-7 day schedule. */
 export default async function MistakesPage() {
   await connection();
   const items = getMistakeQueue();

@@ -29,8 +29,16 @@ function cloze(card: DeckCard): string {
   return `${card.example.slice(0, i)}_____${card.example.slice(i + card.en.length)}`;
 }
 
-export function CardReview({ initialQueue }: { initialQueue: ReviewItem[] }) {
+/** Flashcard session: recall, reveal the answer, rate it with an FSRS grade. */
+export function CardReview({
+  initialQueue,
+  quick = false,
+}: {
+  initialQueue: ReviewItem[];
+  quick?: boolean;
+}) {
   const [queue, setQueue] = useState(initialQueue);
+  const [sessionSize] = useState(initialQueue.length);
   const [revealed, setRevealed] = useState(false);
   const [typed, setTyped] = useState("");
   const [reviewed, setReviewed] = useState(0);
@@ -45,6 +53,27 @@ export function CardReview({ initialQueue }: { initialQueue: ReviewItem[] }) {
   }, [revealed, card]);
 
   if (!item || !card) {
+    if (quick) {
+      return (
+        <section aria-label="Підсумок повторення" className="card space-y-3 p-6">
+          <h2 className="text-xl">Коротке повторення завершено</h2>
+          <p role="status" className="text-muted">
+            {reviewed > 0 ? `Повторено карток: ${reviewed}.` : "Зараз немає карток до повторення."}
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/" className="btn btn-primary">
+              До плану на сьогодні
+            </Link>
+            <Link
+              href="/cards"
+              className="px-2 py-2 text-sm text-accent underline underline-offset-4"
+            >
+              До всіх карток
+            </Link>
+          </div>
+        </section>
+      );
+    }
     return (
       <div className="card space-y-3 p-8 text-center">
         <div className="eyebrow">На сьогодні все</div>
@@ -69,7 +98,13 @@ export function CardReview({ initialQueue }: { initialQueue: ReviewItem[] }) {
       setError(false);
       try {
         const next = await gradeCard(card.id, grade, item.reps, item.revision);
-        setQueue(next.queue);
+        if (quick) {
+          // Keep the initial selection, and leave reappearing cards for the full queue.
+          const remaining = new Set(queue.slice(next.applied ? 1 : 0).map(({ card }) => card.id));
+          setQueue(next.queue.filter(({ card }) => remaining.has(card.id)));
+        } else {
+          setQueue(next.queue);
+        }
         setRevealed(false);
         setTyped("");
         if (next.applied) setReviewed((n) => n + 1);
@@ -81,7 +116,9 @@ export function CardReview({ initialQueue }: { initialQueue: ReviewItem[] }) {
   return (
     <div className="space-y-4">
       <div className="flex justify-between text-sm text-muted">
-        <span>Залишилось: {queue.length}</span>
+        <span>
+          {quick ? `Повторено: ${reviewed} з ${sessionSize}` : `Залишилось: ${queue.length}`}
+        </span>
         {item.isNew && <span className="font-medium text-accent">нова картка</span>}
       </div>
 

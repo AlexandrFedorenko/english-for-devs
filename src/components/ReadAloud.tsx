@@ -5,6 +5,7 @@ import { readingLines } from "@/lib/lesson-reading";
 import { PronounceCheck } from "./PronounceCheck";
 import { prefetchSpeech, repeatPause, speak, SpeakerIcon, speechUnavailable } from "./Speak";
 
+/** Reads a text aloud sentence by sentence, with pauses to repeat after the voice. */
 export function ReadAloud({ text, title }: { text: string; title: string }) {
   const [slow, setSlow] = useState(false);
   const [shadow, setShadow] = useState(false);

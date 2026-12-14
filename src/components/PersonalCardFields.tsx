@@ -31,6 +31,7 @@ const fields = [
   { name: "note", label: "Нотатка", maxLength: 500, lang: "uk", placeholder: "" },
 ] as const;
 
+/** Fields of a personal card with a live check that the example contains the target. */
 export function PersonalCardFields({ initial }: { initial?: PersonalCardInput }) {
   const [values, setValues] = useState<PersonalCardInput>(
     initial ?? { en: "", uk: "", example: "", exampleUk: "", note: "" },
