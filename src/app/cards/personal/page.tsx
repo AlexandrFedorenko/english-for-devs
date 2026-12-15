@@ -59,6 +59,9 @@ export default async function PersonalCardsPage({ searchParams }: PageProps<"/ca
           <Link href="/cards/personal?new=1" className="btn btn-primary">
             Додати свою картку
           </Link>
+          <Link href="/words/mine" className="btn">
+            Вчити в тренажері
+          </Link>
           <Link href="/cards" className="btn">
             До повторення
           </Link>
@@ -66,7 +69,11 @@ export default async function PersonalCardsPage({ searchParams }: PageProps<"/ca
       </header>
       {query.saved === "1" && (
         <p role="status" className="font-medium text-good">
-          Картку збережено.
+          Картку збережено. Вона вже чекає в{" "}
+          <Link href="/words/mine" className="underline underline-offset-4">
+            тренажері «Мої слова»
+          </Link>
+          .
         </p>
       )}
       {active.length === 0 ? (

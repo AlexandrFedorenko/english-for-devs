@@ -1,7 +1,10 @@
+import { JumpNav } from "@/components/JumpNav";
 import { Blocks } from "@/components/Rich";
 import { reference } from "@/content";
 
 export const metadata = { title: "Правила · Help English" };
+
+const LEVEL_ORDER = ["a0", "a1", "a2", "b1", "b2", "c1", "c2"];
 
 /** „Learn by heart“ tables: irregular verbs, tense map, prepositions. */
 export default function ReferencePage() {
@@ -15,18 +18,17 @@ export default function ReferencePage() {
         </p>
       </div>
 
-      <nav className="card p-4" aria-label="Зміст довідника">
-        <ul className="grid gap-1 sm:grid-cols-2">
-          {reference.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="text-accent underline underline-offset-4">
-                {s.title}
-              </a>
-              <span className="ml-2 font-mono text-xs text-muted">{s.level.toUpperCase()}</span>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <JumpNav
+        label="Зміст довідника"
+        rows={LEVEL_ORDER.filter((level) => reference.some((s) => s.level === level)).map(
+          (level) => ({
+            label: level.toUpperCase(),
+            links: reference
+              .filter((s) => s.level === level)
+              .map((s) => ({ href: `#${s.id}`, title: s.title })),
+          }),
+        )}
+      />
 
       {reference.map((s) => (
         <section key={s.id} id={s.id} className="scroll-mt-6 space-y-3 border-t border-line pt-6">

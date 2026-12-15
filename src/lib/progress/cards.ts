@@ -37,7 +37,8 @@ export interface ReviewItem {
   revision: number;
 }
 
-function newCardsDoneToday(now: Date): number {
+/** New cards first studied since midnight; the daily limit counts these. */
+export function newCardsDoneToday(now: Date): number {
   const start = new Date(now);
   start.setHours(0, 0, 0, 0);
   const row = getDb()

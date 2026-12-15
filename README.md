@@ -41,6 +41,7 @@ on your computer: no accounts, no servers, no tracking.
 - [Your data](#your-data)
 - [Adding a lesson](#adding-a-lesson)
 - [Method and sources](#method-and-sources)
+- [Credits](#credits)
 
 ## Features
 
@@ -52,6 +53,7 @@ on your computer: no accounts, no servers, no tracking.
 | **Checking**       | Deterministic and local: accepted answers, contraction-aware normalisation, typo tolerance that never forgives a grammar ending, authored hints |
 | **Flashcards**     | FSRS scheduling (90% target retention, up to 10 new cards a day); lesson words, word packs, phrases and your own cards in one queue             |
 | **Word packs**     | 680 words in 34 thematic packs (A1–B2, including three AI packs)                                                                                |
+| **Word trainer**   | Learn a word in four steps (picture, sound, typed word, typed sentence), then five games and a list of missed words; 0–3 stars per pack         |
 | **Phrasebook**     | 119 phrases in 11 packs by situation: stand-up, calls, code review, small talk, explaining AI                                                   |
 | **Speaking**       | 104 role-play scenarios A1–C2 with a copy-ready prompt for ChatGPT voice mode                                                                   |
 | **Mistake review** | Wrong answers come back after 1, 3 and 7 days, with a similar exercise when available                                                           |
@@ -116,6 +118,7 @@ npm run desktop:build:all   # both, from a Mac
 | `npm test`                            | Unit tests and content validation (Vitest)               |
 | `npm run format`                      | Prettier                                                 |
 | `npm run voice:fetch`                 | Download the offline voice and speech-recognition models |
+| `npm run pictures:fetch`              | Download and check the word pictures (Fluent Emoji 3D)   |
 | `npm run desktop:build[:win \| :all]` | Desktop apps                                             |
 
 ## Project structure
@@ -135,10 +138,12 @@ src/
     lessons/<level>/    lessons, one unit per file
     tests/              level tests and exams
     speaking/           speaking scenarios per level
+    pictures/           word → picture map and the SVG check
     index.ts            registry and derived lookups
   lib/
     check.ts            answer checking (pure, unit-tested)
     srs.ts              FSRS scheduling
+    word-trainer.ts     word trainer: guided typing, game rounds, pack stars (pure)
     db.ts               SQLite connection and migrations
     progress/           personal progress: lessons, cards, mistakes, tests, stats
     tts/                offline neural voice: phonemes, ONNX inference, disk cache
@@ -161,6 +166,12 @@ docs/                   curriculum plan and book cross-check
   change.
 - **Local and deterministic.** Everything with a known answer is checked locally and instantly.
   Free writing is compared with a sample; a detailed review is one copy-paste away in ChatGPT.
+- **Pictures only where they help.** Concrete words get a 3D picture from Microsoft's Fluent
+  Emoji (a 256×256 PNG, shipped with the app). A word the learner adds gets one too when an emoji
+  has its name: it is fetched once from the pinned Fluent repository and kept on disk. Abstract
+  words keep the translation only, because a vague picture teaches the wrong
+  meaning. Word games never change the FSRS schedule: only flashcards and the first time a word
+  is learned are graded.
 - **One codebase, two shells.** The desktop app runs the same Next.js standalone server inside
   Electron's own Node (no extra runtime) on a fixed local port.
 
@@ -213,7 +224,8 @@ reason: that is what makes feedback specific instead of just "wrong".
 The **Як вчитися** page links each technique to the exercises that use it and to its source,
 including Paul Nation's [Four Strands](https://doi.org/10.2167/illt039.0), research on
 [retrieval practice](https://doi.org/10.1126/science.1152408) and
-[spaced practice](https://doi.org/10.1111/lang.12479), and the
+[spaced practice](https://doi.org/10.1111/lang.12479),
+[dual coding](https://doi.org/10.1037/h0084295) (a word with a picture), and the
 [CEFR self-assessment grid](https://europass.europa.eu/en/common-european-framework-reference-language-skills).
 
 - Grammar order follows the CEFR progression of mainstream coursebooks and the British Council
@@ -224,3 +236,9 @@ including Paul Nation's [Four Strands](https://doi.org/10.2167/illt039.0), resea
 - All texts, dialogues and exercises are original. Reference books shaped the structure and
   order of topics only; see [docs/curriculum-plan.md](docs/curriculum-plan.md) and
   [docs/book-check.md](docs/book-check.md).
+
+## Credits
+
+Word pictures are [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (3D style),
+© Microsoft Corporation, licensed under MIT; see
+[public/pictures/LICENSE.txt](public/pictures/LICENSE.txt).

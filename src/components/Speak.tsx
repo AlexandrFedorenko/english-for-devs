@@ -71,16 +71,41 @@ export function prefetchSpeech(text: string, rate = 0.9, voice?: VoiceId) {
 /* ------------------------------ System voice ---------------------------- */
 
 const QUALITY = /premium|enhanced|natural|neural|siri/i;
+/**
+ * macOS lists its joke voices as ordinary en-US voices (Albert, Bad News,
+ * Bells, Zarvox…). Picked by accident they sing, whisper or sound like a
+ * robot, so they are never used.
+ */
+const NOVELTY =
+  /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|pipe organ|princess|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+/** Clear everyday voices of macOS, Windows, Android and Chrome, best first. */
+const GOOD = [
+  /^ava\b/i,
+  /^samantha\b/i,
+  /^allison\b/i,
+  /^zoe\b/i,
+  /^alex\b/i,
+  /^tom\b/i,
+  /^evan\b/i,
+  /^microsoft (aria|jenny|guy|ava|andrew|emma|brian)/i,
+  /^google us english/i,
+  /^daniel\b/i,
+  /^serena\b/i,
+  /^microsoft (zira|david)/i,
+];
 
 function systemVoice(synth: SpeechSynthesis) {
-  const voices = synth.getVoices().filter((v) => /^en(?:-|_|$)/i.test(v.lang));
-  return (
-    voices.find((v) => /en[-_]US/i.test(v.lang) && QUALITY.test(v.name)) ??
-    voices.find((v) => QUALITY.test(v.name)) ??
-    voices.find((v) => /en[-_]US/i.test(v.lang) && v.localService) ??
-    voices.find((v) => v.localService) ??
-    voices[0]
-  );
+  const voices = synth
+    .getVoices()
+    .filter((v) => /^en(?:-|_|$)/i.test(v.lang) && !NOVELTY.test(v.name));
+  const us = voices.filter((v) => /en[-_]US/i.test(v.lang));
+  const rank = (v: SpeechSynthesisVoice) => {
+    const i = GOOD.findIndex((re) => re.test(v.name));
+    return (i === -1 ? GOOD.length : i) - (QUALITY.test(v.name) ? GOOD.length + 1 : 0);
+  };
+  const best = (list: SpeechSynthesisVoice[]) =>
+    list.length ? list.reduce((a, b) => (rank(b) < rank(a) ? b : a)) : undefined;
+  return best(us) ?? best(voices);
 }
 
 function speakWithSystem(text: string, rate: number, finish: (result: SpeechResult) => void) {

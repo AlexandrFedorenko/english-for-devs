@@ -8,6 +8,7 @@ import { checkText } from "@/lib/check";
 import { exampleMatches } from "@/lib/personal-card-text";
 import type { ReviewItem } from "@/lib/progress";
 import { speak, SpeakButton } from "./Speak";
+import { WordPicture } from "./words/WordPicture";
 
 const GRADES = [
   { grade: 1, label: "Не згадав", cls: "hover:border-bad" },
@@ -123,9 +124,12 @@ export function CardReview({
       </div>
 
       <div className="card space-y-5 p-6 sm:p-8">
-        <div>
-          <div className="eyebrow">Як це англійською?</div>
-          <p className="mt-1 text-2xl font-semibold">{card.uk}</p>
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">Як це англійською?</div>
+            <p className="mt-1 text-2xl font-semibold">{card.uk}</p>
+          </div>
+          {card.picture && <WordPicture src={card.picture} size={72} eager className="shrink-0" />}
         </div>
         {/* A phrase card has no separate example: the phrase itself is recalled. */}
         {card.example !== card.en && (

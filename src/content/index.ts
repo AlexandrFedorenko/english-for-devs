@@ -54,6 +54,7 @@ import { b1Extras } from "./lessons/b1/extras";
 import { withExtras, type LessonExtras } from "./lessons/extras";
 import { levels } from "./levels";
 import { phrasePacks } from "./phrases";
+import { pictureFor } from "./pictures";
 import { reference } from "./reference";
 import {
   speakingCategories,
@@ -129,13 +130,21 @@ export const courseOrder: string[] = levels.flatMap((lv) =>
   lv.units.flatMap((u) => u.lessons.map((p) => p.id)),
 );
 
-/** A flashcard plus where it comes from: a lesson id, a phrase pack id or a word pack id. */
-export type DeckCard = Card & { source: string };
+/**
+ * A flashcard plus where it comes from (a lesson id, a phrase pack id or a word
+ * pack id) and, for picturable words, the URL of its picture.
+ */
+export type DeckCard = Card & { source: string; picture?: string };
+
+const withPicture = (card: Card, source: string): DeckCard => {
+  const picture = pictureFor(card.en);
+  return picture ? { ...card, source, picture } : { ...card, source };
+};
 
 /** Every flashcard in the app: lesson vocabulary, word packs and phrasebook entries. */
 export const cards: ReadonlyMap<string, DeckCard> = new Map([
-  ...lessonList.flatMap((ls) => ls.cards.map((c) => [c.id, { ...c, source: ls.id }] as const)),
-  ...wordPacks.flatMap((pack) => pack.words.map((c) => [c.id, { ...c, source: pack.id }] as const)),
+  ...lessonList.flatMap((ls) => ls.cards.map((c) => [c.id, withPicture(c, ls.id)] as const)),
+  ...wordPacks.flatMap((pack) => pack.words.map((c) => [c.id, withPicture(c, pack.id)] as const)),
   ...phrasePacks.flatMap((pack) =>
     pack.phrases.map(
       (p) =>

@@ -26,6 +26,9 @@ import {
   recordMistakeReview,
   saveTestResult,
   acceptAnswer,
+  isWordCard,
+  learnWord,
+  recordWordResult,
   setSetting,
 } from "@/lib/progress";
 import type { Grade } from "@/lib/srs";
@@ -162,6 +165,25 @@ export async function gradeCard(cardId: string, grade: number, reps: number, rev
   );
   revalidatePath("/", "layout");
   return { applied, queue: getReviewQueue(now) };
+}
+
+/* ------------------------------ Word trainer ----------------------------- */
+
+const WordCardId = z.string().max(100).refine(isWordCard, "Unknown word");
+
+/**
+ * A word finished in the trainer's learn mode. No page revalidation: the
+ * trainer keeps its own state, and every page that shows progress is dynamic.
+ */
+export async function learnTrainerWord(cardId: string, errors: number) {
+  return guard(async () =>
+    learnWord(WordCardId.parse(cardId), z.number().int().min(0).max(1000).parse(errors)),
+  );
+}
+
+/** One answer in a word game; misses feed the "words with mistakes" list. */
+export async function recordTrainerAnswer(cardId: string, correct: boolean) {
+  return guard(async () => recordWordResult(WordCardId.parse(cardId), z.boolean().parse(correct)));
 }
 
 const PersonalCardId = z.string().regex(/^personal:[a-f0-9-]{36}$/);
