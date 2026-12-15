@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { phonemize } from "./text";
+import { dataPath } from "../db";
+import { phonemize, speakable } from "./text";
 import type { VoiceId } from "./voices";
 
 /**
@@ -26,12 +27,7 @@ const STYLE_SIZE = 256;
 const MAX_TOKENS = 510;
 
 const modelDir = () => process.env.TTS_MODEL_DIR ?? path.join(process.cwd(), "models", "kokoro");
-const cacheDir = () =>
-  process.env.TTS_CACHE_DIR ??
-  path.join(
-    path.dirname(process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "x")),
-    "voice-cache",
-  );
+const cacheDir = () => process.env.TTS_CACHE_DIR ?? dataPath("voice-cache");
 
 const state = globalThis as unknown as {
   __tts?: Promise<Model>;
@@ -122,8 +118,10 @@ function wav(samples: Float32Array): Buffer {
 }
 
 /** A WAV clip of `text`, from the disk cache when it was made before. */
-export async function speech(text: string, voice: VoiceId, speed: number): Promise<Buffer> {
-  const key = createHash("sha256").update(`v1|${voice}|${speed}|${text}`).digest("hex");
+export async function speech(raw: string, voice: VoiceId, speed: number): Promise<Buffer> {
+  const text = speakable(raw);
+  // v2: fp16 model and the full stop above; clips made by the 8-bit model are not reused.
+  const key = createHash("sha256").update(`v2|${voice}|${speed}|${text}`).digest("hex");
   const file = path.join(cacheDir(), key.slice(0, 2), `${key}.wav`);
   try {
     return await fs.readFile(file);

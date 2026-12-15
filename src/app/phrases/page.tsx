@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { AddPackButton } from "@/components/AddPackButton";
+import { JumpNav } from "@/components/JumpNav";
 import { SpeakButton } from "@/components/Speak";
 import { phrasePacks } from "@/content";
 import { getDeckIds } from "@/lib/progress";
@@ -22,17 +23,18 @@ export default async function PhrasesPage() {
         </p>
       </div>
 
-      <nav className="card p-4" aria-label="Набори фраз">
-        <ul className="flex flex-wrap gap-x-5 gap-y-1">
-          {phrasePacks.map((p) => (
-            <li key={p.id}>
-              <a href={`#${p.id}`} className="text-accent underline underline-offset-4">
-                {p.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <JumpNav
+        label="Набори фраз"
+        rows={[
+          {
+            links: phrasePacks.map((p) => ({
+              href: `#${p.id}`,
+              title: p.title,
+              count: p.phrases.length,
+            })),
+          },
+        ]}
+      />
 
       {phrasePacks.map((pack) => {
         const added = pack.phrases.filter((p) => deck.has(p.id)).length;

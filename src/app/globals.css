@@ -126,6 +126,44 @@
     transform: translateY(-1px);
   }
 
+  /* Contents of a long page: one link per section, in rows of JumpNav. */
+  .chip {
+    @apply inline-flex min-h-9 items-center gap-2 px-3 py-1.5 text-sm;
+    --chip-outline: color-mix(in srgb, var(--text) 16%, transparent);
+    --chip-blade: 6px;
+    background-color: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--chip-outline);
+    clip-path: polygon(
+      var(--chip-blade) 0,
+      100% 0,
+      100% calc(100% - var(--chip-blade)),
+      calc(100% - var(--chip-blade)) 100%,
+      0 100%,
+      0 var(--chip-blade)
+    );
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .chip:hover,
+  .chip:focus-visible {
+    --chip-outline: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .chip:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .chip-count {
+    @apply font-mono text-xs text-muted;
+  }
+
+  .chip:hover .chip-count {
+    color: var(--cyan);
+  }
+
   .input {
     @apply min-h-11 w-full rounded-md border border-line bg-surface-2 px-3 py-2 font-en text-lg;
   }
@@ -203,6 +241,54 @@
   }
 }
 
+/* Word trainer: letter slots of guided typing. */
+.guide-slot {
+  display: inline-block;
+  min-width: 0.62em;
+  border-bottom: 2px solid transparent;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.guide-slot[data-state="todo"] {
+  border-bottom-color: var(--border);
+}
+
+.guide-slot[data-state="current"] {
+  border-bottom-color: var(--cyan);
+}
+
+.guide-slot[data-state="pale"] {
+  color: color-mix(in srgb, var(--text) 32%, transparent);
+  border-bottom-color: var(--border);
+}
+
+.guide-slot[data-wrong="true"] {
+  animation: guide-wrong 220ms ease-out;
+  border-bottom-color: var(--error);
+}
+
+@keyframes guide-wrong {
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* Word trainer: a new picture pops in. */
+.word-pop {
+  animation: word-pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@keyframes word-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
 @keyframes practice-intro {
   from {
     opacity: 0;
@@ -211,7 +297,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .practice-intro {
+  .practice-intro,
+  .word-pop,
+  .guide-slot[data-wrong="true"] {
     animation: none;
   }
 

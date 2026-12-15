@@ -1,4 +1,5 @@
 import { CopyButton } from "@/components/CopyButton";
+import { JumpNav } from "@/components/JumpNav";
 import { SpeakButton } from "@/components/Speak";
 import {
   speakingCategories,
@@ -108,29 +109,31 @@ export default function SpeakingPage() {
         </p>
       </div>
 
-      <nav className="card space-y-3 p-4" aria-label="Розділи сторінки">
-        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-          <span className="eyebrow w-8 shrink-0">Старт</span>
-          <a href="#guide" className="text-accent underline underline-offset-4">
-            Як займатися
-          </a>
-          <a href="#modes" className="text-accent underline underline-offset-4">
-            Універсальні формати
-          </a>
-        </div>
-        {byLevel.map(({ level, groups }) => (
-          <div key={level} className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-            <a href={`#${level}`} className="eyebrow w-8 shrink-0 underline underline-offset-4">
-              {level.toUpperCase()}
-            </a>
-            {groups.map((g) => (
-              <a key={g.id} href={`#${g.id}`} className="text-accent underline underline-offset-4">
-                {g.category} · {g.topics.length}
-              </a>
-            ))}
-          </div>
-        ))}
-      </nav>
+      <JumpNav
+        label="Розділи сторінки"
+        columns={speakingCategories.filter((c) =>
+          byLevel.some(({ groups }) => groups.some((g) => g.category === c)),
+        )}
+        rows={[
+          {
+            label: "Старт",
+            links: [
+              { href: "#guide", title: "Як займатися" },
+              { href: "#modes", title: "Універсальні формати" },
+            ],
+          },
+          ...byLevel.map(({ level, groups }) => ({
+            label: level.toUpperCase(),
+            labelHref: `#${level}`,
+            links: groups.map((g) => ({
+              href: `#${g.id}`,
+              title: g.category,
+              count: g.topics.length,
+              column: g.category,
+            })),
+          })),
+        ]}
+      />
 
       <section id="guide" className="scroll-mt-6 space-y-3 border-t border-line pt-6">
         <h2 className="text-2xl font-semibold">Як займатися</h2>

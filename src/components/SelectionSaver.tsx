@@ -186,7 +186,11 @@ export function SelectionSaver() {
     });
     setSaving(false);
     if (result === "saved" || result === "duplicate") {
-      setMessage(result === "saved" ? "Додано в словник ✓" : "Це слово вже є в словнику ✓");
+      setMessage(
+        result === "saved"
+          ? "Додано ✓ Чекає в тренажері «Мої слова»"
+          : "Це слово вже є в словнику ✓",
+      );
       window.getSelection()?.removeAllRanges();
       window.setTimeout(close, 1400);
     } else {

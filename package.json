@@ -17,19 +17,20 @@
     "desktop:build:win": "node desktop/build.mjs --win",
     "desktop:build:all": "node desktop/build.mjs --mac --win",
     "voice:fetch": "node scripts/fetch-voice-model.mjs",
+    "pictures:fetch": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-pictures.mjs",
     "predev": "node scripts/copy-ort.mjs",
     "prebuild": "node scripts/copy-ort.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^3.8.1",
-    "next": "16.3.8",
+    "next": "16.5.2",
     "onnxruntime-node": "^1.31.1",
     "phonemizer": "^1.2.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "server-only": "^0.0.1",
     "ts-fsrs": "^5.4.2",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.0",
@@ -40,7 +41,7 @@
     "electron": "^45.5.0",
     "electron-builder": "^26.18.0",
     "eslint": "^9",
-    "eslint-config-next": "16.3.8",
+    "eslint-config-next": "16.5.2",
     "prettier": "^3.9.9",
     "tailwindcss": "^4",
     "typescript": "^5",
@@ -52,5 +53,12 @@
   "license": "UNLICENSED",
   "helpEnglish": {
     "releases": "AlexandrFedorenko/english-for-devs"
+  },
+  "overrides": {
+    "sharp": "^0.35.6",
+    "tar": "^8.1.9",
+    "@electron/osx-sign": {
+      "isbinaryfile": "^5.0.7"
+    }
   }
 }

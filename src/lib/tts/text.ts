@@ -79,6 +79,17 @@ function normalize(text: string): string {
     .trim();
 }
 
+/**
+ * A word or a heading said on its own gets a full stop. Without one Kokoro
+ * reads it as an unfinished phrase: the pitch hangs up and the last sound is
+ * dragged out or clipped. With it the word ends with the falling tone of a
+ * dictionary recording.
+ */
+export function speakable(text: string): string {
+  const trimmed = text.trim();
+  return /[.!?…;:]["'”’»)]*$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
 const PUNCTUATION = ';:,.!?¡¿—…"«»“”(){}[]';
 const PUNCTUATION_RUN = new RegExp(
   `(\\s*[${PUNCTUATION.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}]+\\s*)+`,

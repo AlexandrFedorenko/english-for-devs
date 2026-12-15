@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { DeckCard } from "@/content";
+import { pictureForAny } from "@/content/pictures";
 import { normalize } from "./check";
 import { getDb } from "./db";
 import { exampleMatches } from "./personal-card-text";
@@ -55,7 +56,9 @@ export function getPersonalCard(id: string): PersonalCard | undefined {
 }
 
 export function toDeckCard(card: PersonalCard): DeckCard {
+  const picture = pictureForAny(card.en);
   return {
+    ...(picture && { picture }),
     id: card.id,
     en: card.en,
     uk: card.uk,

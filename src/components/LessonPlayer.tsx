@@ -99,6 +99,11 @@ function ResumableLesson({ lesson, lexicon, nextLessonId, alreadyDone }: Props) 
             >
               {finished.checkpointId ? "Пройти контрольну" : "Повторити картки"}
             </Link>
+            {lesson.cards.length > 0 && (
+              <Link href={`/words/${lesson.id}`} className="btn">
+                Потренувати слова
+              </Link>
+            )}
             {nextLessonId && (
               <Link href={`/lesson/${nextLessonId}`} className="btn">
                 Наступний урок

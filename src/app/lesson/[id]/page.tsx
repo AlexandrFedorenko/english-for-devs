@@ -28,6 +28,14 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
         <p className="mt-1 text-sm text-muted">
           Граматика: {lesson.grammar}. Лексика: {lesson.vocabulary}.
         </p>
+        {lesson.cards.length > 0 && (
+          <Link
+            href={`/words/${lesson.id}`}
+            className="mt-2 inline-block text-sm text-accent underline underline-offset-4"
+          >
+            Тренажер слів уроку ({lesson.cards.length})
+          </Link>
+        )}
       </div>
       <LessonPlayer
         lesson={withAcceptedAnswers(lesson)}

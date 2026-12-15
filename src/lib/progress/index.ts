@@ -10,3 +10,4 @@ export * from "./mistakes";
 export * from "./settings";
 export * from "./stats";
 export * from "./tests";
+export * from "./words";

@@ -202,10 +202,23 @@ const MIGRATIONS: string[] = [
     PRIMARY KEY (lesson_id, exercise_id, answer)
   );
   `,
+  `
+  CREATE TABLE word_mistakes (
+    card_id     TEXT PRIMARY KEY,
+    misses      INTEGER NOT NULL,
+    streak      INTEGER NOT NULL DEFAULT 0,
+    last_missed TEXT NOT NULL
+  );
+  `,
 ];
 
 export function databasePath(): string {
   return process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "app.db");
+}
+
+/** Folder next to the database for the app's own files (voice clips, pictures). */
+export function dataPath(...parts: string[]): string {
+  return path.join(path.dirname(databasePath()), ...parts);
 }
 
 function open(): Db {

@@ -16,9 +16,13 @@ const voices = ["af_heart", "af_bella", "am_michael", "am_puck", "bf_emma", "bm_
 
 const files = [
   {
-    url: `${base}/onnx/model_quantized.onnx`,
+    // fp16, not the 8-bit model: the 8-bit one adds audible artefacts to short
+    // words ("bread" comes out as "breddy"). fp16 sounds like the full fp32
+    // model at half its size, at the same speed on the CPU. An older 8-bit
+    // model.onnx fails the checksum and is replaced on the next run.
+    url: `${base}/onnx/model_fp16.onnx`,
     to: "model.onnx",
-    sha256: "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+    sha256: "ba4527a874b42b21e35f468c10d326fdff3c7fc8cac1f85e9eb6c0dfc35c334a",
   },
   { url: `${base}/tokenizer.json`, to: "tokenizer.json" },
   ...voices.map((v) => ({ url: `${base}/voices/${v}.bin`, to: `voices/${v}.bin` })),
