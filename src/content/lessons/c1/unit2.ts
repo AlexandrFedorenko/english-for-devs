@@ -303,7 +303,7 @@ const c1_07: Lesson = {
   },
   listening: [
     bc(
-      "listening/b2/talking-about-rumors",
+      "listening/b2/talking-about-rumours",
       "Talking about rumors",
       "аудіювання B2",
       "Невимушена розмова колег: випиши заповнювачі й скорочення, які почуєш.",
@@ -614,7 +614,7 @@ const c1_08: Lesson = {
         "c1-08-r2",
         "Why does the meeting leader send a summary?",
         [
-          "To practise writing",
+          "To practice writing",
           "So decisions don't depend on how well everyone followed",
           "Because the CEO asks",
         ],
@@ -634,7 +634,7 @@ const c1_08: Lesson = {
         "Play three colleagues in turn: one British, one Indian, one Australian, each using a few typical expressions of their variety.",
         "Discuss planning a release; when I don't understand an expression, I must ask for clarification politely.",
         "At some point, use a very idiomatic phrase and see if I ask about it; if I don't, check my understanding.",
-        "At the end, ask me to summarise the decisions in clear, simple international English.",
+        "At the end, ask me to summarize the decisions in clear, simple international English.",
       ],
       watch:
         "pretending to understand, impolite clarification (What? I don't understand you), mixing US and UK spelling in a summary, idioms in my own summary",
@@ -1239,7 +1239,7 @@ const c1_10: Lesson = {
     c110(
       "track-record",
       "track record",
-      "досвід успіхів, репутація",
+      "послужний список, підтверджені успіхи",
       "She has a strong track record in fintech.",
       "У неї сильний послужний список у фінтеху.",
     ),
@@ -1288,9 +1288,9 @@ const c1_10: Lesson = {
       focus:
         "action verbs (led, built, cut, launched, automated), quantified results, the STAR structure, confident but polite salary negotiation",
       steps: [
-        "Act as a hiring manager. Ask me to introduce myself in one minute, then ask two behavioural questions (for example, 'Tell me about a time you solved a hard problem').",
+        "Act as a hiring manager. Ask me to introduce myself in one minute, then ask two behavioral questions (for example, 'Tell me about a time you solved a hard problem').",
         "Whenever I am vague or too modest (I tried to help, we did some things), ask me what exactly I did and what the result was in numbers.",
-        "Then ask about my salary expectations and push back once ('That's above our budget'), so I practise negotiating politely.",
+        "Then ask about my salary expectations and push back once ('That's above our budget'), so I practice negotiating politely.",
         "At the end, rate each answer on structure, specificity and confidence, and suggest one stronger phrase for each.",
       ],
       watch:
@@ -1975,7 +1975,7 @@ const c1_12: Lesson = {
       topic:
         "presenting the main idea of a technical article or blog post I wrote (or would write) at an internal meetup, then answering questions",
       focus:
-        "all of C1: register, nominalisation, hedging, describing numbers, argument with concession, cohesion and signposting",
+        "all of C1: register, nominalization, hedging, describing numbers, argument with concession, cohesion and signposting",
       steps: [
         "Ask me to present the main idea of a technical article in three minutes: a strong opening, context, two or three points with numbers, and takeaways.",
         "Then ask three audience questions: one friendly, one skeptical about my data, one asking me to simplify for a non-technical listener.",

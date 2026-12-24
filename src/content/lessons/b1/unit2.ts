@@ -410,7 +410,7 @@ const b1_07: Lesson = {
   },
   listening: [
     bc(
-      "reading/b1/conference-program",
+      "reading/b1/conference-programme",
       "A conference program",
       "читання B1",
       "Програма конференції: зверни увагу на Present Simple для розкладу подій.",

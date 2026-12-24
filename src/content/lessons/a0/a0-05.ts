@@ -323,7 +323,7 @@ export const a0_05: Lesson = {
     title: "My week",
     text: "This is my work week.\n\nOn Monday the team meeting is at ten in the morning. It is one hour. On Tuesday and Thursday the daily call is at nine thirty. It is fifteen minutes.\n\nOn Wednesday the call with our client is at 4 p.m. He is in London, and I am in Ukraine, so it is 2 p.m. in his office.\n\nFriday is my favorite day. The demo is at three, and the weekend is near. The deadline for my task is on Friday too, but I am ready.",
     translation:
-      "Ось мій робочий тиждень.\n\nУ понеділок зустріч команди о десятій ранку. Вона триває годину. У вівторок і четвер щоденний дзвінок о дев’ятій тридцять. Він триває п’ятнадцять хвилин.\n\nУ середу дзвінок із нашим клієнтом о четвертій дня. Він у Лондоні, а я в Україні, тож у його офісі друга дня.\n\nП’ятниця — мій улюблений день. Демо о третій, і вихідні вже близько. Термін мого завдання теж у п’ятницю, але я готовий.",
+      "Ось мій робочий тиждень.\n\nУ понеділок зустріч команди о десятій ранку. Вона триває годину. У вівторок і четвер щоденний дзвінок о дев'ятій тридцять. Він триває п'ятнадцять хвилин.\n\nУ середу дзвінок із нашим клієнтом о четвертій дня. Він у Лондоні, а я в Україні, тож у його офісі друга дня.\n\nП'ятниця — мій улюблений день. Демо о третій, і вихідні вже близько. Термін мого завдання теж у п'ятницю, але я готовий.",
     glossary: [
       { en: "favorite", uk: "улюблений" },
       { en: "so", uk: "тому" },

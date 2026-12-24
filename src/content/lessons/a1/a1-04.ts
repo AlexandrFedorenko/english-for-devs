@@ -261,7 +261,7 @@ export const a1_04: Lesson = {
       uk: "отримувати задоволення",
       ipa: "ɪnˈdʒɔɪ",
       example: "I enjoy my work.",
-      exampleUk: "Мені в радість моя робота.",
+      exampleUk: "Я отримую задоволення від своєї роботи.",
       note: "Сильніше за like. Завжди з об'єктом: I enjoy it.",
     },
     {

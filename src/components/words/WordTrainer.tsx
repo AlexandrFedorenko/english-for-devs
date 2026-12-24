@@ -26,10 +26,10 @@ const MODES: { id: TrainerMode; title: string; hint: string }[] = [
   {
     id: "learn",
     title: "Вчити нові",
-    hint: "Слово, речення з пропуском, потім по памʼяті і на слух",
+    hint: "Слово, речення з пропуском, потім по пам'яті і на слух",
   },
   { id: "pick", title: "Обери значення", hint: "Бачиш слово, обираєш картинку" },
-  { id: "match", title: "Знайди пари", hint: "Зʼєднай слова з картинками" },
+  { id: "match", title: "Знайди пари", hint: "З'єднай слова з картинками" },
   { id: "recall", title: "Згадай слово", hint: "Бачиш картинку, друкуєш слово" },
   { id: "sentence", title: "Встав у речення", hint: "Друкуєш пропущене слово" },
   { id: "dictation", title: "Диктант", hint: "Чуєш речення, друкуєш його" },
@@ -114,12 +114,12 @@ export function WordTrainer({
 
   return (
     <div className="space-y-5">
-      <nav aria-label="Режим тренування" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <nav aria-label="Режим тренування" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {available.map((m) => (
           <button
             key={m.id}
             type="button"
-            className="btn shrink-0"
+            className="btn w-full justify-center px-2 sm:w-auto sm:px-4"
             aria-pressed={m.id === mode}
             aria-current={m.id === mode ? "true" : undefined}
             title={m.hint}

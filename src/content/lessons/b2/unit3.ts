@@ -538,7 +538,7 @@ const b2_13: Lesson = {
       "Огляд складніших пасивних конструкцій: зверни увагу на моделі на кшталт it is said that… і is said to….",
     ),
     bc(
-      "listening/b2/talking-about-rumors",
+      "listening/b2/talking-about-rumours",
       "Talking about rumors",
       "аудіювання B2",
       "Розмова про чутки: слухай, якими словами мовці передають неперевірену інформацію.",

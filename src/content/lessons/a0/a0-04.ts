@@ -311,7 +311,7 @@ export const a0_04: Lesson = {
     title: "Our team",
     text: "This is our team. We are a team of five people.\n\nMarta is our team lead. Her job is hard, but she is very good. Ivan is a backend developer. His code is clean, and his jokes are bad. Olena is our designer. Olena's ideas are always great.\n\nDavid is our client. He is from London. His company is small, but its app is very popular. David's emails are long, and our answers are short.\n\nAnd this is me. My name is Alex, and my desk is near the coffee machine.",
     translation:
-      "Це наша команда. У нас п’ятеро людей.\n\nМарта керує командою. У неї складна робота, але вона добре з нею справляється. Іван — бекенд-розробник. Його код чистий, а жарти погані. Олена — наша дизайнерка. Ідеї Олени завжди чудові.\n\nДевід — наш клієнт. Він із Лондона. Його компанія невелика, але її застосунок дуже популярний. Листи Девіда довгі, а наші відповіді короткі.\n\nА це я. Мене звати Алекс, і мій стіл біля кавомашини.",
+      "Це наша команда. У нас п'ятеро людей.\n\nМарта керує командою. У неї складна робота, але вона добре з нею справляється. Іван — бекенд-розробник. Його код чистий, а жарти погані. Олена — наша дизайнерка. Ідеї Олени завжди чудові.\n\nДевід — наш клієнт. Він із Лондона. Його компанія невелика, але її застосунок дуже популярний. Листи Девіда довгі, а наші відповіді короткі.\n\nА це я. Мене звати Алекс, і мій стіл біля кавомашини.",
     glossary: [
       { en: "team lead", uk: "тімлід" },
       { en: "clean code", uk: "чистий код" },

@@ -653,7 +653,7 @@ const c2_07: Lesson = {
   ],
   reading: {
     title: "Release notes, version 4.2",
-    text: 'Version 4.2 is here, and we are cautiously optimistic that it is our best release yet. Mostly because version 4.1 set the bar refreshingly low.\n\nWhat\'s new: search now returns results that are related to what you searched for. We know. We\'re as surprised as you are.\n\nFixed: the bug where the "Save" button occasionally decided it was a "Delete" button. We\'d like to thank the three users who reported it and apologise to the two who discovered it the hard way.\n\nKnown issues: the dark mode is still slightly darker than intended. Users with a strong preference for seeing things are advised to switch to light mode for now.',
+    text: 'Version 4.2 is here, and we are cautiously optimistic that it is our best release yet. Mostly because version 4.1 set the bar refreshingly low.\n\nWhat\'s new: search now returns results that are related to what you searched for. We know. We\'re as surprised as you are.\n\nFixed: the bug where the "Save" button occasionally decided it was a "Delete" button. We\'d like to thank the three users who reported it and apologize to the two who discovered it the hard way.\n\nKnown issues: the dark mode is still slightly darker than intended. Users with a strong preference for seeing things are advised to switch to light mode for now.',
     translation:
       "Версія 4.2 вийшла, і ми обережно оптимістичні, що це наш найкращий реліз. Здебільшого тому, що версія 4.1 поставила планку приємно низько.\n\nЩо нового: пошук тепер повертає результати, пов'язані з тим, що ви шукали. Знаємо. Ми здивовані не менше за вас.\n\nВиправлено: баг, коли кнопка «Зберегти» іноді вирішувала, що вона — кнопка «Видалити». Дякуємо трьом користувачам, які про нього повідомили, і вибачаємося перед двома, які виявили його на власному гіркому досвіді.\n\nВідомі проблеми: темна тема досі трохи темніша, ніж задумано. Користувачам, які дуже хочуть щось бачити, поки що радимо перейти на світлу тему.",
     glossary: [
@@ -688,9 +688,9 @@ const c2_07: Lesson = {
       level: "c2",
       topic: "office small talk and team banter, full of irony, sarcasm, understatement and puns",
       focus:
-        "recognising and responding to sarcasm, understatement, overstatement, puns and deadpan humor; making safe self-deprecating jokes",
+        "recognizing and responding to sarcasm, understatement, overstatement, puns and deadpan humor; making safe self-deprecating jokes",
       steps: [
-        "Chat with me as a witty British colleague after a tough week; use plenty of understatement and dry humour.",
+        "Chat with me as a witty British colleague after a tough week; use plenty of understatement and dry humor.",
         "Sometimes say something ironic and see if I respond appropriately; if I take it literally, explain the joke afterwards.",
         "Tell me two tech puns and ask me to explain why they're funny.",
         "Ask me to make one self-deprecating joke about my own work, and give feedback on whether it would work in a team.",
@@ -939,7 +939,7 @@ const c2_08: Lesson = {
       "c2-08-e11",
       "Напиши тост на 60–90 секунд (110–150 слів) для команди після запуску великого проєкту: зачіпка, коротка історія, подяка, тост.",
       100,
-      'Can I have everyone\'s attention for a moment? Six months ago, Tom showed me a diagram of this project on a napkin. I said, "That\'s ambitious." What I meant was, "That\'s impossible." Well — here we are. We missed one deadline, broke staging twice and drank an unreasonable amount of coffee. But we also built something our users genuinely love, and we did it without losing our sense of humour, or each other. So thank you: to Priya for the late nights, to Dan for the calm voice during every outage, and to all of you for making the impossible look almost easy. Please raise your glasses — to the napkin, and to the team!',
+      'Can I have everyone\'s attention for a moment? Six months ago, Tom showed me a diagram of this project on a napkin. I said, "That\'s ambitious." What I meant was, "That\'s impossible." Well — here we are. We missed one deadline, broke staging twice and drank an unreasonable amount of coffee. But we also built something our users genuinely love, and we did it without losing our sense of humor, or each other. So thank you: to Priya for the late nights, to Dan for the calm voice during every outage, and to all of you for making the impossible look almost easy. Please raise your glasses — to the napkin, and to the team!',
       "Перевір: зачіпка, особиста історія, самоіронія, конкретні подяки, повернення до зачіпки в тості.",
     ),
   ],
@@ -1374,7 +1374,7 @@ const c2_09: Lesson = {
   ],
   reading: {
     title: "A letter to the learner",
-    text: 'If you are reading this, you have travelled from "I am a developer" to clauses that begin with "Notwithstanding the foregoing". That is a long road, and you walked it one small lesson at a time.\n\nYou may still have an accent. You may still occasionally reach for the wrong preposition. That is fine: so do many native speakers, and none of it stops you from being understood, trusted and, on a good day, admired for how clearly you write.\n\nWhat matters now is what you do next. Read things that are slightly too difficult. Steal phrases from writers you admire. Write in public, where real readers will tell you what works. Speak before you feel ready. And come back to your flashcards, even for five minutes, on the days when you would rather not.\n\nThe course ends here. The language does not.',
+    text: 'If you are reading this, you have traveled from "I am a developer" to clauses that begin with "Notwithstanding the foregoing". That is a long road, and you walked it one small lesson at a time.\n\nYou may still have an accent. You may still occasionally reach for the wrong preposition. That is fine: so do many native speakers, and none of it stops you from being understood, trusted and, on a good day, admired for how clearly you write.\n\nWhat matters now is what you do next. Read things that are slightly too difficult. Steal phrases from writers you admire. Write in public, where real readers will tell you what works. Speak before you feel ready. And come back to your flashcards, even for five minutes, on the days when you would rather not.\n\nThe course ends here. The language does not.',
     translation:
       "Якщо ти це читаєш, ти пройшов шлях від «I am a developer» до пунктів договору, що починаються з «Notwithstanding the foregoing». Це довга дорога, і ти пройшов її маленькими уроками, один за одним.\n\nМожливо, акцент лишився. Можливо, ти ще іноді хапаєшся не за той прийменник. Це нормально: багато носіїв теж, і ніщо з цього не заважає тебе розуміти, довіряти тобі й у вдалий день захоплюватися тим, як ясно ти пишеш.\n\nВажливо, що ти робитимеш далі. Читай те, що трохи заскладне. «Кради» фрази в авторів, якими захоплюєшся. Пиши публічно, де справжні читачі скажуть, що працює. Говори, перш ніж почуваєшся готовим. І повертайся до карток — хоч на п'ять хвилин — у дні, коли не хочеться.\n\nКурс закінчується тут. Мова — ні.",
     glossary: [

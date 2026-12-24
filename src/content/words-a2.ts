@@ -786,7 +786,7 @@ export const wordPacksA2: WordPack[] = [
         "video call",
         "відеодзвінок",
         "Let's have a video call at ten.",
-        "Давайте проведемо відеодзвінок о десятій.",
+        "Проведімо відеодзвінок о десятій.",
       ),
       w(
         "w-a2-meetings:recording",

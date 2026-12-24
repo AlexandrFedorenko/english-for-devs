@@ -907,7 +907,7 @@ const b2_17: Lesson = {
       "наголошувати, підкреслювати",
       "I want to emphasize that nobody is being blamed.",
       "Я хочу наголосити, що нікого не звинувачують.",
-      "Без прийменника: ~~emphasise on~~. Американське написання — emphasize. Іменник: emphasis (put emphasis on).",
+      "Без прийменника: ~~emphasize on~~. Американське написання — emphasize. Іменник: emphasis (put emphasis on).",
       "ˈemfəsaɪz",
     ),
     c17(
@@ -1540,7 +1540,7 @@ const b2_18: Lesson = {
       watch:
         "no inversion after a fronted negative adverbial ('Never I have seen', 'Not only he fixed'), a past form after did ('Rarely did we saw'), 'if' together with inversion ('If had we known'), contracted negatives in inverted conditionals ('Hadn't we known'), 'will' after should ('Should you will need'), 'when' after no sooner, and inversion in the wrong clause after Only after / Not until",
       start:
-        "Let's practise formal English. Here is a sentence from a hosting company's terms of use: 'Under no circumstances should you share your login details with third parties.' How would you say that to a friend?",
+        "Let's practice formal English. Here is a sentence from a hosting company's terms of use: 'Under no circumstances should you share your login details with third parties.' How would you say that to a friend?",
     }),
     phrases: [
       {

@@ -62,7 +62,7 @@ export const SpeakingTopicSchema = z.object({
   title: z.string().min(1),
   /** What the scenario is, in one or two sentences. */
   situation: z.string().min(1),
-  /** What exactly is practised. */
+  /** What exactly is practiced. */
   goals: z.array(z.string().min(1)).min(2).max(4),
   usefulPhrases: z.array(z.object({ en: z.string().min(1), uk: z.string().min(1) })).min(5),
   /** Ready-to-paste, fully self-contained prompt in English. */

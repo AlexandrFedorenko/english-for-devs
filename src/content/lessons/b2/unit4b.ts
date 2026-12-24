@@ -1517,7 +1517,7 @@ const b2_24: Lesson = {
         "a mixed review of B2 grammar: narrative and perfect tenses, past modals (should have, must have, could have), third and mixed conditionals, causative have / get, reporting verbs, participle clauses, cleft sentences, inversion and hedging",
       steps: [
         "Play a team lead. Ask me to present a proposal for a real problem in my project in five parts: problem, options, recommendation, risks, next steps. Interrupt with one critical question after each part.",
-        "Then play an interviewer and ask three behavioural questions, ONE at a time ('Tell me about a time when a release went wrong', 'Describe a decision you disagreed with', 'What would you have done differently?'). Ask me to follow the STAR structure.",
+        "Then play an interviewer and ask three behavioral questions, ONE at a time ('Tell me about a time when a release went wrong', 'Describe a decision you disagreed with', 'What would you have done differently?'). Ask me to follow the STAR structure.",
         "After each answer, ask me to rephrase one of my sentences with a more advanced structure, for example a cleft sentence, an inversion or a participle clause.",
       ],
       watch:

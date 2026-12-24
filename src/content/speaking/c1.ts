@@ -41,7 +41,7 @@ export const c1Speaking: SpeakingTopic[] = [
       "Finish by asking for a one-sentence recommendation with conditions.",
     ],
     focus:
-      "formal register and nominalisation (implementation, migration, the introduction of), hedging (suggest, indicate, appear to, likely), argument structure (admittedly, however, on balance, provided that)",
+      "formal register and nominalization (implementation, migration, the introduction of), hedging (suggest, indicate, appear to, likely), argument structure (admittedly, however, on balance, provided that)",
     start:
       "Thank you for the document. Before we dive in, could you give us the two-minute version of what you're proposing and why?",
     followUps: ["Повтори захист, але так, ніби комісія налаштована скептично до самої ідеї змін."],
@@ -80,7 +80,7 @@ export const c1Speaking: SpeakingTopic[] = [
     focus:
       "narrative tenses (past perfect continuous, past continuous), past modals (must have, could have, should have, needn't have), blameless and diplomatic language",
     start:
-      "Thanks for organising this. Let's start from the beginning — when did we first see something was wrong?",
+      "Thanks for organizing this. Let's start from the beginning — when did we first see something was wrong?",
   }),
   work("summarize-meeting", {
     title: "Підсумувати хаотичну нараду",
@@ -132,7 +132,7 @@ export const c1Speaking: SpeakingTopic[] = [
     ],
     role: "Rachel, a hiring manager at a large tech company, friendly but very structured",
     scenario:
-      "I am interviewing for a senior engineer role. You ask behavioural questions and expect STAR answers with concrete results.",
+      "I am interviewing for a senior engineer role. You ask behavioral questions and expect STAR answers with concrete results.",
     steps: [
       "Ask: 'Tell me about a time you disagreed with a technical decision.'",
       "Ask: 'Tell me about a project that failed and what you learned.'",

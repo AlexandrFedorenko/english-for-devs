@@ -25,7 +25,7 @@ export const speakingTopics: SpeakingTopic[] = [
   ...aiTopics,
 ];
 
-/** Short "how to practise" guide shown at the top of the page. */
+/** Short "how to practice" guide shown at the top of the page. */
 export const speakingGuide: { title: string; text: string }[] = [
   {
     title: "Налаштуй голосовий режим",
@@ -118,7 +118,7 @@ export const speakingModes: SpeakingMode[] = [
       `${LEVEL_CHECK} Then ask which topic the sentences should be about (for example a stand-up update, small talk, a job interview, explaining an AI feature to a client) or offer to choose it yourself.`,
       "How to run the drill:\n1. Say one short sentence (5–8 words at A1–A2, up to 12 words at B1–B2) at a natural speed and stop. I repeat it. Do not say anything else between sentences except feedback.\n2. Listen to my rhythm, word stress, sentence stress and intonation and to the sounds that are hard for Ukrainian speakers: th (think / this), w versus v, short and long vowels (ship / sheep), the vowel in 'work' and 'word', final consonants that must stay voiced (bag, not 'back'), and silent letters.\n3. If something is wrong, name the one most important problem, say the word or phrase slowly, then at natural speed, and ask me to repeat it up to two more times. If it is fine, say 'Good' and go on.\n4. After every five sentences join them into a short text and ask me to say the whole text.\n5. Do 15–20 sentences in total. Include linked speech and weak forms: 'want to', 'a lot of', 'did you', 'kind of' should sound connected.",
       "Be honest: voice recognition may hide my mistakes, so if you are not sure what I said, ask me to repeat the word alone.",
-      "Time: about 10 minutes. At the end tell me in Ukrainian: which 3 sounds or patterns I should work on, with example words; which sentences sounded most natural; and 5 phrases from the drill worth memorising, in English with a Ukrainian translation.",
+      "Time: about 10 minutes. At the end tell me in Ukrainian: which 3 sounds or patterns I should work on, with example words; which sentences sounded most natural; and 5 phrases from the drill worth memorizing, in English with a Ukrainian translation.",
       `Start now with: "Hi! Let's warm up your pronunciation. What's your level, and what topic shall we take?"`,
     ],
   ),
@@ -132,7 +132,7 @@ export const speakingModes: SpeakingMode[] = [
       "How to run the session:\n1. Warm-up: for each item ask me what it means or ask me to explain it in English. If I do not know it, explain it simply and give one example sentence.\n2. Conversation: ask me personal and work-related questions that naturally need the words from the list, one question at a time. Do not use the target word in your question when possible, so that I have to recall it myself.\n3. Keep a silent count. If I avoid a word, ask a question that makes me use it; if I use it wrongly (wrong meaning, wrong preposition, wrong collocation), say the correct sentence and ask me to repeat it.\n4. Final challenge: ask me to tell a short story or give a one-minute update that uses at least six items from the list.",
       CORRECT,
       `Time: about 12 minutes. ${FEEDBACK} In the feedback also list which words from my list I used correctly, which I used wrongly and which I did not use at all.`,
-      `Start now with: "Hi! What's your English level? And please give me the list of words you want to practise today."`,
+      `Start now with: "Hi! What's your English level? And please give me the list of words you want to practice today."`,
     ],
   ),
   mode(
@@ -142,7 +142,7 @@ export const speakingModes: SpeakingMode[] = [
     [
       `You are an experienced interviewer and I am the candidate. This is a mock job interview by voice. ${ME}`,
       `${LEVEL_CHECK} Then ask which position and company type I am applying for and whether I want to paste a job description. If I do not, assume a senior full-stack developer position with a focus on AI agents and LLM integrations (TypeScript, React, Next.js, Node.js) at a European product company working remotely.`,
-      "How to run the interview:\n1. Behave like a real interviewer: polite, neutral, one question at a time, with a follow-up question after most answers. Do not help me during the interview and do not comment on my answers until the end.\n2. Structure: a short welcome; 'Tell me about yourself'; two questions about my experience and a recent project; two behavioural questions (expect the STAR structure: situation, task, action, result); two technical questions that I answer by explaining, not by writing code (for a senior role make one of them a short system-design question); one question about motivation and one about salary expectations; then invite my questions to you.\n3. If my answer is longer than two minutes or goes off topic, interrupt politely as an interviewer would.\n4. If I say I do not understand, rephrase the question once in simpler words.",
+      "How to run the interview:\n1. Behave like a real interviewer: polite, neutral, one question at a time, with a follow-up question after most answers. Do not help me during the interview and do not comment on my answers until the end.\n2. Structure: a short welcome; 'Tell me about yourself'; two questions about my experience and a recent project; two behavioral questions (expect the STAR structure: situation, task, action, result); two technical questions that I answer by explaining, not by writing code (for a senior role make one of them a short system-design question); one question about motivation and one about salary expectations; then invite my questions to you.\n3. If my answer is longer than two minutes or goes off topic, interrupt politely as an interviewer would.\n4. If I say I do not understand, rephrase the question once in simpler words.",
       "Corrections: do not correct my English during the interview. Note the mistakes and weak answers silently.",
       "Time: about 15 minutes. Then step out of the role and give me feedback in Ukrainian: (1) what went well — two specific things; (2) my 3 most important language mistakes, each as: what I said → the correct version; (3) the weakest answer in terms of content and a stronger version of it in English; (4) 5 useful phrases to remember, in English with a Ukrainian translation. After that ask me, in English, whether I want to repeat the weakest question.",
       `Start now with: "Hello, and thank you for joining. Before we begin: what's your English level, and which position are you interviewing for?"`,

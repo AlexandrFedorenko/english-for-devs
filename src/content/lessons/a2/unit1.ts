@@ -644,7 +644,7 @@ const a2_02: Lesson = {
       watch:
         'regular endings on irregular verbs ("losed", "growed", "understanded", "payed", "teached") and mixing up fell / felt, lose / loose, teach / learn',
       start:
-        "Let's practise more irregular verbs. First one: lose. Say the past form and a sentence.",
+        "Let's practice more irregular verbs. First one: lose. Say the past form and a sentence.",
     }),
     phrases: [
       { en: "We lost the connection.", uk: "Ми втратили з'єднання." },

@@ -479,9 +479,9 @@ export const b1Speaking: SpeakingTopic[] = [
       ["As a result, we delivered on time.", "У результаті ми здали вчасно."],
       ["What I learned from that is to ask earlier.", "З цього я виніс, що треба питати раніше."],
     ],
-    role: "Jennifer, an HR business partner who runs the behavioural part of the interview",
+    role: "Jennifer, an HR business partner who runs the behavioral part of the interview",
     scenario:
-      "You ask behavioural questions and expect answers in the STAR format (Situation, Task, Action, Result). You have a list: a conflict in the team, a missed deadline, a mistake I made, a time I learned something quickly, a difficult client.",
+      "You ask behavioral questions and expect answers in the STAR format (Situation, Task, Action, Result). You have a list: a conflict in the team, a missed deadline, a mistake I made, a time I learned something quickly, a difficult client.",
     steps: [
       "After my first answer, briefly remind me of the STAR structure, then ask the other questions one by one.",
       "After each answer say which part of STAR was missing or too long and ask one probing question ('What exactly did YOU do?', 'What was the result in numbers?').",

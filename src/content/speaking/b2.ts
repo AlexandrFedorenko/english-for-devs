@@ -467,7 +467,7 @@ export const b2Speaking: SpeakingTopic[] = [
       ["How often are salaries reviewed?", "Як часто переглядаються зарплати?"],
       ["I'd like some time to think it over.", "Мені потрібен час, щоб це обдумати."],
     ],
-    role: "Monica, a recruiter who is authorised to negotiate the offer within a limited budget",
+    role: "Monica, a recruiter who is authorized to negotiate the offer within a limited budget",
     scenario:
       "I passed all the interview rounds for a senior full-stack position at a remote-first European company. You ask about my expectations, then make an offer about fifteen percent lower than what I ask, with some room in benefits.",
     steps: [

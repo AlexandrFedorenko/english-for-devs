@@ -231,13 +231,13 @@ export default async function PracticePage({ searchParams }: PageProps<"/practic
             </Link>
           ))}
         </nav>
-        <nav aria-label="Рівень" className="flex flex-wrap gap-2">
+        <nav aria-label="Рівень" className="grid grid-cols-7 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
           {levelIds.map((item) => (
             <Link
               key={item}
               href={practiceHref(skill, item)}
               aria-current={item === level ? "page" : undefined}
-              className={`rounded-md px-3 py-1 text-sm font-semibold hover:bg-accent-soft ${item === level ? "bg-accent-soft text-ink" : "text-muted"}`}
+              className={`flex min-h-11 items-center justify-center rounded-md text-sm font-semibold hover:bg-accent-soft sm:min-h-0 sm:px-3 sm:py-1 ${item === level ? "bg-accent-soft text-ink" : "text-muted"}`}
             >
               {item.toUpperCase()}
             </Link>

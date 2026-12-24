@@ -930,7 +930,7 @@ const a1_21: Lesson = {
       watch:
         'regular endings on irregular verbs ("goed", "writed", "sended", "finded", "taked") and the third form instead of the second ("I gone", "I written")',
       start:
-        "Let's practise irregular verbs. First verb: go. Say the past form and a sentence about last week.",
+        "Let's practice irregular verbs. First verb: go. Say the past form and a sentence about last week.",
     }),
     phrases: [
       { en: "I went to the office.", uk: "Я поїхав в офіс." },

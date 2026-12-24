@@ -937,13 +937,13 @@ const b2_05: Lesson = {
   },
   listening: [
     bc(
-      "grammar/b1-b2/past-habits-used-to-would-past-simple",
+      "grammar/b1-b2-grammar/past-habits-used-to-would-past-simple",
       "Past habits: used to, would and the past simple",
       "граматика",
       "Саме тема уроку: коли можна would, а коли тільки used to або Past Simple.",
     ),
     bc(
-      "grammar/b1-b2/different-uses-of-used-to",
+      "grammar/b1-b2-grammar/different-uses-of-used-to",
       "Different uses of 'used to'",
       "граматика",
       "Used to, be used to і get used to поруч — із вправами на розрізнення.",

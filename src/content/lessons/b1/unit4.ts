@@ -429,7 +429,7 @@ const b1_19: Lesson = {
       "Розмова про робочі звички й межі: слухай, що люди перестали або почали робити.",
     ),
     bc(
-      "speaking/b1/asking-favor",
+      "speaking/b1/asking-favour",
       "Asking a favor",
       "говоріння B1",
       "Як попросити когось щось зробити: конструкції з ask / want + to do наживо.",
@@ -1668,7 +1668,7 @@ const b1_22: Lesson = {
       focus:
         "linkers of contrast (however, although, even though, despite, in spite of, whereas), reason (because, because of, since, as, due to) and purpose (to, in order to, so that)",
       steps: [
-        'Play a sceptical manager. Ask me to explain a technical decision I made (for example, why I chose a framework or a tool) and challenge each reason with "But what about…?".',
+        'Play a skeptical manager. Ask me to explain a technical decision I made (for example, why I chose a framework or a tool) and challenge each reason with "But what about…?".',
         "Ask me to name the downsides honestly, so that I use although / despite / however.",
         'Then give me six pairs of short sentences and ask me to join each pair with a linker you name (for example: "It was late. We continued. — use despite").',
       ],
@@ -1739,7 +1739,7 @@ const b1_23: Lesson = {
         ["point out", "вказати, звернути увагу", "note, mention"],
         ["bring up", "порушити (тему)", "raise, mention"],
         ["go over", "пройтися по, переглянути", "review"],
-        ["sort out", "владнати, дати лад", "resolve"],
+        ["sort out", "владнати, навести лад", "resolve"],
         ["deal with", "займатися, давати раду", "handle"],
         ["catch up (on / with)", "надолужити; наздогнати", "—"],
         ["take over", "перейняти (завдання, керування)", "assume control of"],
@@ -1981,9 +1981,9 @@ const b1_23: Lesson = {
     c23(
       "sort-out",
       "sort out",
-      "владнати, дати лад",
+      "владнати, навести лад",
       "We need to sort out the access rights.",
-      "Нам треба дати лад правам доступу.",
+      "Нам треба навести лад із правами доступу.",
       "Подільне: sort it out.",
     ),
     c23(

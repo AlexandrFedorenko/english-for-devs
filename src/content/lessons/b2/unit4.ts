@@ -1000,7 +1000,7 @@ const b2_20: Lesson = {
       watch:
         "'I am not agree' instead of 'I don't agree', 'it seems working' instead of 'it seems to be working', 'he seems that…', 'I afraid' without 'am', 'I'm afraid, but…', 'suggest to do' instead of 'suggest doing', and statements that are too direct for a professional context ('you must', 'this is wrong')",
       start:
-        "Let's practise diplomatic English. I'll give you a very direct sentence, and you make it softer. Here is the first one: 'Your code is too complicated.'",
+        "Let's practice diplomatic English. I'll give you a very direct sentence, and you make it softer. Here is the first one: 'Your code is too complicated.'",
     }),
     phrases: [
       { en: "It seems to be working now.", uk: "Схоже, зараз це працює." },
@@ -1138,7 +1138,7 @@ const b2_21: Lesson = {
       ["The sooner, the better.", "Що швидше, то краще."],
     ),
     warn(
-      "Артикль **the** потрібен в обох частинах, а прикметник стоїть одразу після нього: ~~More you practise, you get better~~, ~~The more the code is complex~~ → **The more** you practise, **the better** you get. **The more complex** the code is…",
+      "Артикль **the** потрібен в обох частинах, а прикметник стоїть одразу після нього: ~~More you practice, you get better~~, ~~The more the code is complex~~ → **The more** you practice, **the better** you get. **The more complex** the code is…",
     ),
     h("As чи like"),
     table(
@@ -1524,7 +1524,7 @@ const b2_21: Lesson = {
       "Саме ця тема: much / far / slightly + компаратив і (not) nearly as… as, з вправами.",
     ),
     bc(
-      "grammar/b1-b2/using-as-like",
+      "grammar/b1-b2-grammar/using-as-like",
       "Using 'as' and 'like'",
       "граматика",
       "Різниця між as і like з прикладами та вправами.",

@@ -32,7 +32,7 @@ export default async function WordsPage() {
         </p>
         <p className="mt-2 max-w-2xl text-muted">
           У тренажері кожного набору слово вчиш у чотири кроки: картинка, звук, слово, речення.
-          Потім закріплюєш в іграх. Зірки показують, наскільки міцно набір у памʼяті.
+          Потім закріплюєш в іграх. Зірки показують, наскільки міцно набір у пам&apos;яті.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href="/words/mine" className="btn btn-primary">

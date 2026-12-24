@@ -136,7 +136,7 @@ export const c2Speaking: SpeakingTopic[] = [
     ],
     role: "Jonathan Reed, the client's in-house lawyer, precise, formal and slightly pedantic",
     scenario:
-      "We are finalising a software development agreement. You propose changes on liability, uptime guarantees and intellectual property.",
+      "We are finalizing a software development agreement. You propose changes on liability, uptime guarantees and intellectual property.",
     steps: [
       "Read out one proposed clause at a time in formal legal English.",
       "Ask me whether we accept it; if I am vague, ask me to be specific.",
@@ -205,7 +205,7 @@ export const c2Speaking: SpeakingTopic[] = [
     steps: [
       "Make small talk full of understatement, sarcasm and deadpan jokes.",
       "Occasionally say something ironic that could be taken literally; if I take it literally, gently explain afterwards.",
-      "Ask me to tell a funny story about my own work, and react with British humour.",
+      "Ask me to tell a funny story about my own work, and react with British humor.",
     ],
     focus:
       "understanding sarcasm, understatement and deadpan humor; responding naturally (tell me about it, living the dream); safe self-deprecating jokes",

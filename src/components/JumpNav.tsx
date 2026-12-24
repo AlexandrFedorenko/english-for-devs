@@ -25,7 +25,8 @@ export interface JumpRow {
 /**
  * With `columns`, rows that share the same sections (levels × categories)
  * become a table on wide screens: one column per section, the count in each
- * cell, so equal sections line up. Narrow screens keep the wrapped links.
+ * cell, so equal sections line up. Narrow screens get only the rows' labels
+ * (the levels) as big buttons: the sections are listed inside each level.
  */
 export function JumpNav({
   label,
@@ -40,9 +41,7 @@ export function JumpNav({
     return (
       <>
         <JumpTable label={label} rows={rows} columns={columns} />
-        <div className="lg:hidden">
-          <JumpList label={label} rows={rows} />
-        </div>
+        <JumpCompact label={label} rows={rows} />
       </>
     );
   }
@@ -123,7 +122,7 @@ function Row({ row, labelled }: { row: JumpRow; labelled: boolean }) {
     <div className={`grid gap-2 py-3 ${labelled ? "sm:grid-cols-[4.5rem_1fr] sm:gap-4" : ""}`}>
       {labelled &&
         (row.labelHref ? (
-          <a href={row.labelHref} className="eyebrow self-start hover:underline sm:pt-2.5">
+          <a href={row.labelHref} className="eyebrow inline-flex min-h-11 items-center self-start hover:underline sm:min-h-0 sm:pt-2.5">
             {row.label}
           </a>
         ) : (
@@ -140,6 +139,29 @@ function Row({ row, labelled }: { row: JumpRow; labelled: boolean }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+function JumpCompact({ label, rows }: { label: string; rows: JumpRow[] }) {
+  const plain = rows.filter((row) => !row.labelHref);
+  const levels = rows.filter((row) => row.labelHref);
+  return (
+    <nav className="card divide-y divide-line px-4 lg:hidden" aria-label={label}>
+      {plain.map((row, i) => (
+        <Row key={row.label ?? i} row={row} labelled />
+      ))}
+      <div className="grid grid-cols-3 gap-2 py-3 sm:grid-cols-6">
+        {levels.map((row) => {
+          const count = row.links.reduce((n, link) => n + (typeof link.count === "number" ? link.count : 0), 0);
+          return (
+            <a key={row.label} href={row.labelHref} className="chip min-h-11 justify-center">
+              <span className="en font-semibold">{row.label}</span>
+              {count > 0 && <span className="chip-count">{count}</span>}
+            </a>
+          );
+        })}
+      </div>
+    </nav>
   );
 }
 

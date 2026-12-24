@@ -429,7 +429,7 @@ export const aiTopics: SpeakingTopic[] = [
     steps: [
       "Ask me for the big picture first, then go deeper into one part at a time: the planning loop, the tools, memory, limits.",
       "Ask 'what if' questions: what if a tool times out, what if the model calls the same tool again and again, what if the context fills up.",
-      "Challenge one design decision: why one agent and not several specialised ones?",
+      "Challenge one design decision: why one agent and not several specialized ones?",
       "Summarize the architecture back to me with one mistake in it, so that I have to correct you.",
     ],
     focus:
@@ -445,7 +445,7 @@ export const aiTopics: SpeakingTopic[] = [
   b2("ai-rag-design", {
     title: "Дизайн RAG: чанки, ембединги, якість пошуку",
     situation:
-      "Асистент по внутрішній базі знань відповідає неточно. Обговорюєш із колегою, як змінити розбиття, пошук і перевірку якості.",
+      "Асистент для внутрішньої бази знань відповідає неточно. Обговорюєш із колегою, як змінити розбиття, пошук і перевірку якості.",
     goals: [
       "Діагностувати проблему: пошук чи генерація",
       "Порівняти підходи й назвати компроміси кожного",

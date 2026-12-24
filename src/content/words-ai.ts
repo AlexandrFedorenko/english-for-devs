@@ -387,7 +387,7 @@ export const wordPacksAi: WordPack[] = [
         "ship behind a flag",
         "випустити під фіче-флагом",
         "Let's ship behind a flag and enable it for the internal team first.",
-        "Випустімо це під прапорцем і спершу ввімкнімо для внутрішньої команди.",
+        "Випустімо це під фіче-флагом і спершу ввімкнімо для внутрішньої команди.",
         "A feature flag — перемикач, що вмикає функцію лише для частини користувачів.",
       ),
       w(

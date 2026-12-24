@@ -310,15 +310,15 @@ const c1_01: Lesson = {
       topic:
         "presenting a technical decision first formally (as in a design doc review) and then casually (as in a team chat)",
       focus:
-        "nominalisation (decision, implementation, failure, availability) with light verbs (carry out, lead to, result in, be driven by), and switching register",
+        "nominalization (decision, implementation, failure, availability) with light verbs (carry out, lead to, result in, be driven by), and switching register",
       steps: [
         "Ask me to describe a technical change my team made or plans to make, in casual spoken English.",
-        "Then ask me to present the same change formally, as if to an architecture review board, using nominalisations.",
+        "Then ask me to present the same change formally, as if to an architecture review board, using nominalizations.",
         "Point out any noun chains that are hard to follow and ask me to rephrase them.",
         "Finish by asking me two challenging questions about the risks, which I should answer formally.",
       ],
       watch:
-        "noun chains of four or more nouns, missing articles before nominalisations (the implementation of), wrong light verbs (make an analysis instead of carry out), a register that is too casual for a review",
+        "noun chains of four or more nouns, missing articles before nominalizations (the implementation of), wrong light verbs (make an analysis instead of carry out), a register that is too casual for a review",
       start:
         "Tell me about a technical change your team made recently — just say it the way you would to a friend.",
     }),
@@ -1141,7 +1141,7 @@ const c1_04: Lesson = {
       "Traffic ___ at 12,000 requests per second on Black Friday.",
       ["peaked"],
       "peak at — досягти піку на рівні.",
-      [m("Пік — peak at.", "topped", "maximised")],
+      [m("Пік — peak at.", "topped", "maximized")],
     ),
     gap(
       "c1-04-e6",
@@ -1269,7 +1269,7 @@ const c1_04: Lesson = {
     glossary: [
       { en: "a decrease of one third", uk: "зменшення на третину" },
       { en: "largely due to", uk: "переважно через" },
-      { en: "stabilise", uk: "стабілізуватися (амер. stabilize)" },
+      { en: "stabilize", uk: "стабілізуватися" },
     ],
     extra: {
       title: "A sales chart",

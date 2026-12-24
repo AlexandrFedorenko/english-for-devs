@@ -115,7 +115,7 @@ export function LearnRound({
           <span className="opacity-25">{"★".repeat(3 - stars)}</span>
         </p>
         <p className="text-lg font-semibold" role="status">
-          {misses === 0 ? "Жодної помилки по памʼяті" : `Помилок по памʼяті: ${misses}`}
+          {misses === 0 ? "Жодної помилки по пам'яті" : `Помилок по пам'яті: ${misses}`}
           {best >= 3 ? ` · найдовша серія: ${best}` : ""}
         </p>
         <ul className="mx-auto grid max-w-md grid-cols-1 gap-2 text-left sm:grid-cols-2">

@@ -695,7 +695,7 @@ const b2_26: Lesson = {
       watch:
         "Dear + first name and surname with a title (Dear Mr. John Smith), an exclamation mark after the greeting, missing 'it' in 'I would appreciate it if', 'look forward to hear', the purpose hidden at the end",
       start:
-        "Let's practise formal emails. Situation one: your client is waiting for a report that will be three days late. How would you start the email?",
+        "Let's practice formal emails. Situation one: your client is waiting for a report that will be three days late. How would you start the email?",
     }),
     phrases: [
       { en: "I am writing to confirm…", uk: "Пишу, щоб підтвердити…" },

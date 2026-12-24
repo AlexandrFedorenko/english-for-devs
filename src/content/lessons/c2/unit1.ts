@@ -293,7 +293,7 @@ const c2_01: Lesson = {
   ],
   reading: {
     title: "Incident communication guide",
-    text: 'When something goes wrong, the facts are the same for everyone, but the message is not. Engineers need the cause and the fix. Customers need to know whether they were affected, whether it is resolved and what we are doing to prevent it. Leadership needs impact and confidence, ideally in a single sentence.\n\nA common mistake is to send the engineering version to customers. Internal details such as service names or blame ("the vendor\'s API is garbage") confuse readers and undermine trust. The opposite mistake is just as damaging: a customer message so cautious that it says nothing ("some users may have experienced issues").\n\nThe best customer messages are specific about impact, honest about the cause in plain language and clear about next steps. They apologise once, sincerely, and then focus on what has changed.',
+    text: 'When something goes wrong, the facts are the same for everyone, but the message is not. Engineers need the cause and the fix. Customers need to know whether they were affected, whether it is resolved and what we are doing to prevent it. Leadership needs impact and confidence, ideally in a single sentence.\n\nA common mistake is to send the engineering version to customers. Internal details such as service names or blame ("the vendor\'s API is garbage") confuse readers and undermine trust. The opposite mistake is just as damaging: a customer message so cautious that it says nothing ("some users may have experienced issues").\n\nThe best customer messages are specific about impact, honest about the cause in plain language and clear about next steps. They apologize once, sincerely, and then focus on what has changed.',
     translation:
       "Коли щось іде не так, факти однакові для всіх, а повідомлення — ні. Інженерам потрібні причина й виправлення. Клієнтам треба знати, чи їх зачепило, чи все вирішено і що ми робимо, щоб запобігти повторенню. Керівництву потрібні вплив і впевненість, в ідеалі — одним реченням.\n\nПоширена помилка — надсилати клієнтам інженерну версію. Внутрішні деталі, як-от назви сервісів чи звинувачення («API постачальника — сміття»), заплутують читачів і підривають довіру. Протилежна помилка так само шкідлива: повідомлення для клієнтів настільки обережне, що нічого не каже («деякі користувачі могли зіткнутися з проблемами»).\n\nНайкращі повідомлення клієнтам конкретні щодо впливу, чесні щодо причини простими словами й ясні щодо наступних кроків. Вони вибачаються один раз, щиро, а потім зосереджуються на тому, що змінилося.",
     glossary: [
@@ -698,7 +698,7 @@ const c2_02: Lesson = {
         "c2-02-r2",
         "What does the author recommend?",
         [
-          "Memorising grammar rules",
+          "Memorizing grammar rules",
           "Noting phrases and checking collocations",
           "Avoiding reading",
         ],
@@ -1051,7 +1051,7 @@ const c2_03: Lesson = {
       level: "c2",
       topic: "editing spoken explanations: saying the same thing shorter, clearer and stronger",
       focus:
-        "removing filler and wordy phrases, strong verbs instead of nominalisations, active voice, rhythm (mixing short and long sentences)",
+        "removing filler and wordy phrases, strong verbs instead of nominalizations, active voice, rhythm (mixing short and long sentences)",
       steps: [
         "Ask me to explain a technical concept from my work in about one minute.",
         "Then ask me to explain the same thing in 30 seconds, and then in one sentence.",
@@ -1351,7 +1351,7 @@ const c2_04: Lesson = {
   ],
   reading: {
     title: "Monday",
-    text: 'Daniel parked in the same spot as always, between the pillar and the recycling bins, and sat for a moment with the engine off. Eight years. Eight years of this car park, this pillar, these bins.\n\nInside, everyone was very pleased about the reorganisation. There would be new teams, new managers, a new open-plan floor with plants. Plants! Someone had clearly thought very hard about plants.\n\nHis new manager, a man of perhaps twenty-six, shook his hand warmly and called him "a real asset". Daniel thanked him. It was, after all, a very nice thing to say to an asset.\n\nAt lunch he ate his sandwich at his new desk, next to a fern, and replied to emails with exclamation marks.',
+    text: 'Daniel parked in the same spot as always, between the pillar and the recycling bins, and sat for a moment with the engine off. Eight years. Eight years of this car park, this pillar, these bins.\n\nInside, everyone was very pleased about the reorganization. There would be new teams, new managers, a new open-plan floor with plants. Plants! Someone had clearly thought very hard about plants.\n\nHis new manager, a man of perhaps twenty-six, shook his hand warmly and called him "a real asset". Daniel thanked him. It was, after all, a very nice thing to say to an asset.\n\nAt lunch he ate his sandwich at his new desk, next to a fern, and replied to emails with exclamation marks.',
     translation:
       "Деніел припаркувався на тому самому місці, що й завжди, між колоною та контейнерами для сміття, і посидів хвилину з вимкненим двигуном. Вісім років. Вісім років цієї парковки, цієї колони, цих контейнерів.\n\nУсередині всі були дуже задоволені реорганізацією. Будуть нові команди, нові керівники, новий опенспейс із рослинами. Рослинами! Хтось явно дуже старанно подумав про рослини.\n\nЙого новий керівник, чоловік років двадцяти шести, тепло потиснув йому руку й назвав його «справжнім активом». Деніел подякував. Зрештою, це дуже мило — сказати таке активу.\n\nЗа обідом він з'їв сендвіч за новим столом поруч із папороттю й відповідав на листи зі знаками оклику.",
     glossary: [

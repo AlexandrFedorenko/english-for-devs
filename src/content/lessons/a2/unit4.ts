@@ -41,7 +41,7 @@ const a2_19: Lesson = {
         ["want, need, would like", "enjoy, like, love, hate, don't mind"],
         ["decide, plan, hope, expect", "finish, stop, keep, avoid"],
         ["agree, refuse, promise, offer", "suggest, recommend, consider"],
-        ["learn, try, manage, forget", "practise, miss, imagine"],
+        ["learn, try, manage, forget", "practice, miss, imagine"],
         ["seem, tend, afford, fail", "give up, carry on, be good at"],
       ],
     ),

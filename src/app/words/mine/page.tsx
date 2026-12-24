@@ -40,7 +40,7 @@ export default async function MyWordsPage() {
         <div className="card space-y-3 p-6">
           <p className="text-lg font-semibold">У картках ще немає слів</p>
           <p className="text-muted">
-            Пройди урок, додай набір слів або своє слово — і вони зʼявляться тут.
+            Пройди урок, додай набір слів або своє слово — і вони з&apos;являться тут.
           </p>
           <div className="flex flex-wrap gap-2">
             <Link href="/cards/personal?new=1" className="btn btn-primary">

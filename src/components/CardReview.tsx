@@ -153,7 +153,7 @@ export function CardReview({
               className="input"
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
-              placeholder="Впиши відповідь або згадай подумки"
+              placeholder="Твоя відповідь"
               aria-label="Слово англійською"
               autoComplete="off"
               autoCapitalize="off"

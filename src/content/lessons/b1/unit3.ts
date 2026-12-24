@@ -1195,7 +1195,7 @@ const b1_15: Lesson = {
       watch:
         "no backshift after 'said' when it is needed ('she said she will come' about a past plan), 'said me' and 'told that' without a listener, 'explained me', unchanged pronouns ('he said I am busy'), and 'tomorrow / yesterday' left unchanged when reporting on a later day",
       start:
-        "Let's practise reporting. I'm your colleague Ivan, and this is what I say at the stand-up: 'I'm fixing the login bug. I'll finish it tomorrow.' Now tell your manager: what did Ivan say?",
+        "Let's practice reporting. I'm your colleague Ivan, and this is what I say at the stand-up: 'I'm fixing the login bug. I'll finish it tomorrow.' Now tell your manager: what did Ivan say?",
     }),
     phrases: [
       { en: "She said that it was ready.", uk: "Вона сказала, що це готово." },
@@ -1596,7 +1596,7 @@ const b1_16: Lesson = {
       "Порядок слів у переказаних запитаннях із вправами.",
     ),
     bc(
-      "speaking/b1/asking-favor",
+      "speaking/b1/asking-favour",
       "Asking a favor",
       "говоріння B1",
       "Відео про ввічливі прохання: зверни увагу на Could you…? і I was wondering if…",
@@ -2353,12 +2353,12 @@ const b1_18: Lesson = {
       steps: [
         "Say ten short statements about yourself, ONE at a time, mixing tenses and positive and negative forms ('I love Fridays.', 'I can't cook.', 'I've never been to Japan.', 'I didn't sleep well.'). I agree with 'So … I' or 'Neither … I', or disagree with a short answer.",
         "Then say ten sentences without a tag, ONE at a time ('You work remotely', 'It isn't difficult', 'Let's begin'), and I repeat each one adding the correct tag.",
-        "Finally have a free small-talk conversation with me in which you often use question tags, so that I practise answering them: 'No, it doesn't' for a negative fact, 'Yes, it does' for a positive one.",
+        "Finally have a free small-talk conversation with me in which you often use question tags, so that I practice answering them: 'No, it doesn't' for a negative fact, 'Yes, it does' for a positive one.",
       ],
       watch:
         "'isn't it' used as a universal tag, the wrong auxiliary in tags and short replies ('So do I' after 'I'm tired'), statement word order ('So I do', 'Neither I can'), a double negative ('Neither don't I'), and answers like 'Yes, it doesn't'",
       start:
-        "Let's practise agreeing. I'll say something about myself, and you answer 'So … I' or 'Neither … I' if it's true for you too. Here is the first one: I love quiet mornings.",
+        "Let's practice agreeing. I'll say something about myself, and you answer 'So … I' or 'Neither … I' if it's true for you too. Here is the first one: I love quiet mornings.",
     }),
     phrases: [
       { en: "It works, doesn't it?", uk: "Воно ж працює, правда?" },

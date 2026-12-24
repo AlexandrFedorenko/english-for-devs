@@ -128,7 +128,34 @@ function ResumableLesson({ lesson, lexicon, nextLessonId, alreadyDone }: Props) 
 
   return (
     <div className="space-y-6">
-      <nav className="flex flex-wrap gap-1 border-b border-line" aria-label="Кроки уроку">
+      {/* Phones: six numbered steps in one row and the current step's name under them. */}
+      <nav className="space-y-2 border-b border-line pb-3 sm:hidden" aria-label="Кроки уроку">
+        <div className="flex gap-1.5">
+          {lessonSteps.map((label, i) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => updateSession({ step: i })}
+              aria-current={step === i ? "step" : undefined}
+              aria-label={`${i + 1}. ${label}`}
+              className={`h-11 flex-1 cursor-pointer rounded-md border text-sm font-semibold tabular-nums ${
+                step === i
+                  ? "border-accent bg-accent/10 text-accent"
+                  : "border-line text-muted hover:text-ink"
+              }`}
+            >
+              {i + 1}
+            </button>
+          ))}
+        </div>
+        <p className="text-sm" aria-hidden="true">
+          <span className="text-muted">
+            Крок {step + 1} з {lessonSteps.length} ·{" "}
+          </span>
+          <span className="font-semibold text-ink">{lessonSteps[step]}</span>
+        </p>
+      </nav>
+      <nav className="hidden flex-wrap gap-1 border-b border-line sm:flex" aria-label="Кроки уроку">
         {lessonSteps.map((label, i) => (
           <button
             key={label}

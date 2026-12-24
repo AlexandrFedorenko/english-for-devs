@@ -3,7 +3,7 @@ import type { LevelTest } from "../types";
 import { c1Exam } from "./exams";
 import { tc, tg, tt } from "./kit";
 
-/** Final test of level C1: register, nominalisation, hedging, summarising, data, argument, cohesion, spoken English, idioms, careers, negotiation. */
+/** Final test of level C1: register, nominalization, hedging, summarizing, data, argument, cohesion, spoken English, idioms, careers, negotiation. */
 export const c1Test: LevelTest = {
   level: "c1",
   passPercent: 80,
@@ -83,7 +83,7 @@ export const c1Test: LevelTest = {
       "CPU usage ___ at 95% during the sale. (досягло піку)",
       ["peaked"],
       "peak at — досягти піку на рівні.",
-      [m("Пік — peaked at.", "topped", "maximised")],
+      [m("Пік — peaked at.", "topped", "maximized")],
     ),
     tg(
       "t9",
