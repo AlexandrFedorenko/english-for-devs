@@ -1,6 +1,6 @@
 {
   "name": "help-english",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Local-first English course for Ukrainian speakers, A0 to C2, as a desktop and web app.",
   "scripts": {
