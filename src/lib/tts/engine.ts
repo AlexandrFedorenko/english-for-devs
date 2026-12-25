@@ -25,6 +25,7 @@ type Model = {
 const SAMPLE_RATE = 24_000;
 const STYLE_SIZE = 256;
 const MAX_TOKENS = 510;
+const STYLE_SHIFTS = [0, 1, -1, 2, -2, 3, -3, 4, 5, 6];
 
 const modelDir = () => process.env.TTS_MODEL_DIR ?? path.join(process.cwd(), "models", "kokoro");
 const cacheDir = () => process.env.TTS_CACHE_DIR ?? dataPath("voice-cache");
@@ -82,16 +83,25 @@ async function synthesize(text: string, voice: VoiceId, speed: number): Promise<
   const ids = [...phonemes].map((char) => vocab.get(char)).filter((id) => id !== undefined);
   const tokens = ids.slice(0, MAX_TOKENS - 2);
   const styles = await voiceStyles(voice);
-  const offset = STYLE_SIZE * Math.min(tokens.length, 509);
-  const result = await session.run({
-    input_ids: new ort.Tensor("int64", BigInt64Array.from([0, ...tokens, 0].map(BigInt)), [
-      1,
-      tokens.length + 2,
-    ]),
-    style: new ort.Tensor("float32", styles.slice(offset, offset + STYLE_SIZE), [1, STYLE_SIZE]),
-    speed: new ort.Tensor("float32", Float32Array.from([speed]), [1]),
-  });
-  return result.waveform.data as Float32Array;
+  // The half-precision model overflows on about one text in twenty and returns
+  // NaN, which plays as silence. The style of a neighbouring length sounds the
+  // same and gets past it.
+  for (const shift of STYLE_SHIFTS) {
+    const row = tokens.length + shift;
+    if (row < 0 || row >= MAX_TOKENS) continue;
+    const offset = STYLE_SIZE * row;
+    const result = await session.run({
+      input_ids: new ort.Tensor("int64", BigInt64Array.from([0, ...tokens, 0].map(BigInt)), [
+        1,
+        tokens.length + 2,
+      ]),
+      style: new ort.Tensor("float32", styles.slice(offset, offset + STYLE_SIZE), [1, STYLE_SIZE]),
+      speed: new ort.Tensor("float32", Float32Array.from([speed]), [1]),
+    });
+    const samples = result.waveform.data as Float32Array;
+    if (!samples.some(Number.isNaN)) return samples;
+  }
+  throw new Error(`The voice model returned no sound for "${text}"`);
 }
 
 function wav(samples: Float32Array): Buffer {
@@ -124,7 +134,9 @@ export async function speech(raw: string, voice: VoiceId, speed: number): Promis
   const key = createHash("sha256").update(`v2|${voice}|${speed}|${text}`).digest("hex");
   const file = path.join(cacheDir(), key.slice(0, 2), `${key}.wav`);
   try {
-    return await fs.readFile(file);
+    const cached = await fs.readFile(file);
+    // Versions up to 0.2.1 could store a silent clip: make it again.
+    if (cached.subarray(44).some((byte) => byte !== 0)) return cached;
   } catch {
     // Not cached yet.
   }
